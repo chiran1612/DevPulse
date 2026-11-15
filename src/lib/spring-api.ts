@@ -5,7 +5,7 @@ export class ApiFailure extends Error { constructor(public status:number,message
 let csrf:string | undefined;
 export async function api<T>(path:string,method='GET',body?:unknown):Promise<T> {
   if(!apiOrigin)throw new ApiFailure(503,'No API address is configured.');
-  if(method!=='GET'&&!csrf){const response=await fetch(`${apiOrigin}/api/v1/auth/csrf`,{credentials:'include'});if(!response.ok)throw new ApiFailure(response.status,'Unable to establish a secure request.');csrf=(await response.json() as {token:string}).token;}
+  if(method!=='GET'){const response=await fetch(`${apiOrigin}/api/v1/auth/csrf`,{credentials:'include'});if(!response.ok)throw new ApiFailure(response.status,'Unable to establish a secure request.');csrf=(await response.json() as {token:string}).token;}
   let response:Response;
   try {response=await fetch(`${apiOrigin}/api/v1${path}`,{method,credentials:'include',headers:{'Content-Type':'application/json',...(csrf?{'X-XSRF-TOKEN':csrf}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});}
   catch {throw new ApiFailure(503,'Cannot reach the DevPulse service. Please try again.');}
