@@ -15,6 +15,7 @@ import { Route as GithubRouteImport } from './routes/github'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as LatestRouteImport } from './routes/latest'
 import { Route as ReleasesRouteImport } from './routes/releases'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SavedRouteImport } from './routes/saved'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as SettingsRouteImport } from './routes/settings'
@@ -51,6 +52,11 @@ const ReleasesRoute = ReleasesRouteImport.update({
   path: '/releases',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SavedRoute = SavedRouteImport.update({
   id: '/saved',
   path: '/saved',
@@ -84,6 +90,7 @@ export interface FileRoutesByFullPath {
   '/history': typeof HistoryRoute
   '/latest': typeof LatestRoute
   '/releases': typeof ReleasesRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/saved': typeof SavedRoute
   '/security': typeof SecurityRoute
   '/settings': typeof SettingsRoute
@@ -97,6 +104,7 @@ export interface FileRoutesByTo {
   '/history': typeof HistoryRoute
   '/latest': typeof LatestRoute
   '/releases': typeof ReleasesRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/saved': typeof SavedRoute
   '/security': typeof SecurityRoute
   '/settings': typeof SettingsRoute
@@ -111,6 +119,7 @@ export interface FileRoutesById {
   '/history': typeof HistoryRoute
   '/latest': typeof LatestRoute
   '/releases': typeof ReleasesRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/saved': typeof SavedRoute
   '/security': typeof SecurityRoute
   '/settings': typeof SettingsRoute
@@ -126,6 +135,7 @@ export interface FileRouteTypes {
     | '/history'
     | '/latest'
     | '/releases'
+    | '/reset-password'
     | '/saved'
     | '/security'
     | '/settings'
@@ -139,6 +149,7 @@ export interface FileRouteTypes {
     | '/history'
     | '/latest'
     | '/releases'
+    | '/reset-password'
     | '/saved'
     | '/security'
     | '/settings'
@@ -152,6 +163,7 @@ export interface FileRouteTypes {
     | '/history'
     | '/latest'
     | '/releases'
+    | '/reset-password'
     | '/saved'
     | '/security'
     | '/settings'
@@ -166,6 +178,7 @@ export interface RootRouteChildren {
   HistoryRoute: typeof HistoryRoute
   LatestRoute: typeof LatestRoute
   ReleasesRoute: typeof ReleasesRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SavedRoute: typeof SavedRoute
   SecurityRoute: typeof SecurityRoute
   SettingsRoute: typeof SettingsRoute
@@ -217,6 +230,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReleasesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/saved': {
       id: '/saved'
       path: '/saved'
@@ -262,6 +282,7 @@ const rootRouteChildren: RootRouteChildren = {
   HistoryRoute: HistoryRoute,
   LatestRoute: LatestRoute,
   ReleasesRoute: ReleasesRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SavedRoute: SavedRoute,
   SecurityRoute: SecurityRoute,
   SettingsRoute: SettingsRoute,
