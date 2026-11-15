@@ -1,5 +1,6 @@
 # DevPulse roadmap
 
+- [x] Add 3,697 line-by-line explanations across 43 DevPulse frontend and Java application files; source equivalence verified, 20 tests passed, and preview selection/save/detail flow verified without runtime errors.
 - [x] Add detailed inline explanations and a reading guide for the frontend and Spring Boot flow; 10 frontend and 10 Java tests passed, code-equivalence checks and preview save/detail flow verified.
 - [x] Phase 1 frontend increment: Interactive dark dashboard, technology selection, search, saved items and mobile navigation; seven tests passed and preview flow verified.
 - [x] Create a separately deployable Java 21 / Spring Boot / PostgreSQL backend, Flyway schema, security and preferences.
