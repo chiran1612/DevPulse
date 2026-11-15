@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep TanStack Start routing and an isolated browser-safe API contract for the separately hosted Spring Boot service; the supported host cannot execute Java.
+- Until a real API is configured, use explicitly labeled sample content and in-memory preview state only; do not simulate authenticated sessions or persistent storage.
+- Share the dashboard layout and preview context across leaf routes so browsing does not reset selected topics or saved items.
