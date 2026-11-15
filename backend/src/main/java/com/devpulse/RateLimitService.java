@@ -3,6 +3,11 @@ import org.springframework.stereotype.Service;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.springframework.http.HttpStatus;
+/**
+ * Per-process, per-IP fixed-minute limiter for authentication and recovery attempts.
+ * Concurrent counters avoid lost increments; expired windows are discarded on checks.
+ * This is not a shared/distributed limiter across multiple deployed Java instances.
+ */
 @Service
 public class RateLimitService {
  private record Window(long minute,AtomicInteger count){}

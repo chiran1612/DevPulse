@@ -2,6 +2,11 @@ package com.devpulse;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.jdbc.core.JdbcTemplate;
 import java.util.*;
+/**
+ * Administrative HTTP endpoints. SecurityConfig requires ADMIN before these methods run.
+ * Reads source configuration and sync history; ingestion does the actual remote fetching.
+ * No endpoint here lets a caller assign themselves a role.
+ */
 @RestController @RequestMapping("/api/v1/admin")
 public class AdminController {
  record Enabled(boolean enabled){}

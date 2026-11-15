@@ -4,6 +4,11 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.dao.DataIntegrityViolationException;
 import java.util.Map;
+/**
+ * Controller-level exception translation: services throw failures, and this advice turns
+ * them into HTTP status codes and safe JSON messages. Security-filter failures are handled
+ * separately in SecurityConfig, before a controller is entered.
+ */
 @RestControllerAdvice
 public class ApiError {
  public static class Failure extends RuntimeException { public final HttpStatus status; public Failure(HttpStatus status,String message){super(message);this.status=status;} }

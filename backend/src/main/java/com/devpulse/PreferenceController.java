@@ -3,6 +3,11 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.security.core.Authentication;
 import jakarta.validation.Valid;
 import java.util.*;
+/**
+ * Validates preference request DTOs and delegates reads/writes for the authenticated
+ * principal. The technology catalogue comes from persisted metadata; preference updates
+ * do not accept another user's ID or any account role.
+ */
 @RestController @RequestMapping("/api/v1")
 public class PreferenceController {
  private final PreferenceService service;public PreferenceController(PreferenceService service){this.service=service;}

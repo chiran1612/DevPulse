@@ -2,6 +2,11 @@ package com.devpulse;
 import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.UUID;
+/**
+ * JPA mapping for a normalized content_items row. Column annotations connect Java names
+ * to SQL names. This is storage state, not the API response; ContentService.Item adds
+ * source names, tags, personalized relevance, and optional repository/release metadata.
+ */
 @Entity @Table(name="content_items")
 public class ContentEntity {
  @Id public UUID id;

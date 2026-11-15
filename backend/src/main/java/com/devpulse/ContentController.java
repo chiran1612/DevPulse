@@ -3,6 +3,11 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.security.core.Authentication;
 import java.util.*;
 import java.time.Instant;
+/**
+ * Read/write API for feed, search, saved items, history, and content details.
+ * Spring Security supplies the principal UUID; clients never choose the owner of a bookmark.
+ * Multiple list URLs share a service, with the request path selecting category/owner filters.
+ */
 @RestController @RequestMapping("/api/v1")
 public class ContentController {
  private final ContentService service;public ContentController(ContentService service){this.service=service;}
