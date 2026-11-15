@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DigestRouteImport } from './routes/digest'
+import { Route as GithubRouteImport } from './routes/github'
+import { Route as HistoryRouteImport } from './routes/history'
+import { Route as LatestRouteImport } from './routes/latest'
+import { Route as ReleasesRouteImport } from './routes/releases'
+import { Route as SavedRouteImport } from './routes/saved'
+import { Route as SecurityRouteImport } from './routes/security'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as TechnologiesRouteImport } from './routes/technologies'
+import { Route as TutorialsRouteImport } from './routes/tutorials'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DigestRoute = DigestRouteImport.update({
+  id: '/digest',
+  path: '/digest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GithubRoute = GithubRouteImport.update({
+  id: '/github',
+  path: '/github',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LatestRoute = LatestRouteImport.update({
+  id: '/latest',
+  path: '/latest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReleasesRoute = ReleasesRouteImport.update({
+  id: '/releases',
+  path: '/releases',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SavedRoute = SavedRouteImport.update({
+  id: '/saved',
+  path: '/saved',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SecurityRoute = SecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TechnologiesRoute = TechnologiesRouteImport.update({
+  id: '/technologies',
+  path: '/technologies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TutorialsRoute = TutorialsRouteImport.update({
+  id: '/tutorials',
+  path: '/tutorials',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/digest': typeof DigestRoute
+  '/github': typeof GithubRoute
+  '/history': typeof HistoryRoute
+  '/latest': typeof LatestRoute
+  '/releases': typeof ReleasesRoute
+  '/saved': typeof SavedRoute
+  '/security': typeof SecurityRoute
+  '/settings': typeof SettingsRoute
+  '/technologies': typeof TechnologiesRoute
+  '/tutorials': typeof TutorialsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/digest': typeof DigestRoute
+  '/github': typeof GithubRoute
+  '/history': typeof HistoryRoute
+  '/latest': typeof LatestRoute
+  '/releases': typeof ReleasesRoute
+  '/saved': typeof SavedRoute
+  '/security': typeof SecurityRoute
+  '/settings': typeof SettingsRoute
+  '/technologies': typeof TechnologiesRoute
+  '/tutorials': typeof TutorialsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/digest': typeof DigestRoute
+  '/github': typeof GithubRoute
+  '/history': typeof HistoryRoute
+  '/latest': typeof LatestRoute
+  '/releases': typeof ReleasesRoute
+  '/saved': typeof SavedRoute
+  '/security': typeof SecurityRoute
+  '/settings': typeof SettingsRoute
+  '/technologies': typeof TechnologiesRoute
+  '/tutorials': typeof TutorialsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/digest'
+    | '/github'
+    | '/history'
+    | '/latest'
+    | '/releases'
+    | '/saved'
+    | '/security'
+    | '/settings'
+    | '/technologies'
+    | '/tutorials'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/digest'
+    | '/github'
+    | '/history'
+    | '/latest'
+    | '/releases'
+    | '/saved'
+    | '/security'
+    | '/settings'
+    | '/technologies'
+    | '/tutorials'
+  id:
+    | '__root__'
+    | '/'
+    | '/digest'
+    | '/github'
+    | '/history'
+    | '/latest'
+    | '/releases'
+    | '/saved'
+    | '/security'
+    | '/settings'
+    | '/technologies'
+    | '/tutorials'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DigestRoute: typeof DigestRoute
+  GithubRoute: typeof GithubRoute
+  HistoryRoute: typeof HistoryRoute
+  LatestRoute: typeof LatestRoute
+  ReleasesRoute: typeof ReleasesRoute
+  SavedRoute: typeof SavedRoute
+  SecurityRoute: typeof SecurityRoute
+  SettingsRoute: typeof SettingsRoute
+  TechnologiesRoute: typeof TechnologiesRoute
+  TutorialsRoute: typeof TutorialsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/digest': {
+      id: '/digest'
+      path: '/digest'
+      fullPath: '/digest'
+      preLoaderRoute: typeof DigestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/github': {
+      id: '/github'
+      path: '/github'
+      fullPath: '/github'
+      preLoaderRoute: typeof GithubRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/latest': {
+      id: '/latest'
+      path: '/latest'
+      fullPath: '/latest'
+      preLoaderRoute: typeof LatestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/releases': {
+      id: '/releases'
+      path: '/releases'
+      fullPath: '/releases'
+      preLoaderRoute: typeof ReleasesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/saved': {
+      id: '/saved'
+      path: '/saved'
+      fullPath: '/saved'
+      preLoaderRoute: typeof SavedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/security': {
+      id: '/security'
+      path: '/security'
+      fullPath: '/security'
+      preLoaderRoute: typeof SecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/technologies': {
+      id: '/technologies'
+      path: '/technologies'
+      fullPath: '/technologies'
+      preLoaderRoute: typeof TechnologiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tutorials': {
+      id: '/tutorials'
+      path: '/tutorials'
+      fullPath: '/tutorials'
+      preLoaderRoute: typeof TutorialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DigestRoute: DigestRoute,
+  GithubRoute: GithubRoute,
+  HistoryRoute: HistoryRoute,
+  LatestRoute: LatestRoute,
+  ReleasesRoute: ReleasesRoute,
+  SavedRoute: SavedRoute,
+  SecurityRoute: SecurityRoute,
+  SettingsRoute: SettingsRoute,
+  TechnologiesRoute: TechnologiesRoute,
+  TutorialsRoute: TutorialsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
