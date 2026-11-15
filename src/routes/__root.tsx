@@ -11,7 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { DevPulseProvider } from '@/components/devpulse-context';
+import { DevPulseProvider } from "@/components/devpulse-context";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -83,7 +83,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "DevPulse — Developer Intelligence" },
-      { name: "description", content: "Your personal developer intelligence hub. Less noise, more signal." },
+      {
+        name: "description",
+        content: "Your personal developer intelligence hub. Less noise, more signal.",
+      },
       { name: "author", content: "DevPulse" },
       { property: "og:title", content: "DevPulse — Developer Intelligence" },
       { property: "og:description", content: "Your personal developer intelligence hub." },
@@ -91,7 +94,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;650;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap' },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;650;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,
@@ -119,13 +125,16 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+// Shared providers stay outside the leaf page: navigating changes Outlet, not workspace ownership.
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <DevPulseProvider><Outlet /></DevPulseProvider>
+      <DevPulseProvider>
+        <Outlet />
+      </DevPulseProvider>
     </QueryClientProvider>
   );
 }
