@@ -1,32 +1,13 @@
-# DevPulse: frontend foundation
+# DevPulse architecture and connection
 
-## Current scope
-This increment is an interactive preview, not a production news or account service. All reading-list entries are explicitly labeled samples; dates, versions and repository statistics are deliberately omitted. Preview preferences and bookmarks live in memory and are not persisted. Authentication and administrator access are not simulated.
+The independent Java service is in `backend/`. See `backend/README.md` for Windows setup, Docker, testing, endpoints, security and known limitations.
 
-## Runtime
-The hosted application uses React, TypeScript, Tailwind, shadcn controls and TanStack Start/Router. React Router and a hosted Java runtime are not supported in this environment. A separately deployed Spring Boot 3 / Java 21 application can provide the requested business logic.
+React uses the browser-safe client `src/lib/spring-api.ts`. Set the non-secret `VITE_API_BASE_URL` to your deployed HTTPS service; local development uses `http://localhost:8090`. The existing interface switches to real accounts, persisted preferences, backend-ranked feed/search, details, bookmarks, GitHub metrics, releases and weekly reading lists when configured. No configured origin means an explicitly labeled sample preview. Live failures never fall back to fabricated news.
 
-## Future API contract
-Use HTTPS and `/api/v1`. Return validated DTOs, never database entities. The browser-safe contract lives in `src/lib/devpulse.ts`. The frontend currently does not issue API calls because no deployment address is available.
+## Layers
 
-- `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`
-- `POST /auth/forgot-password`, `POST /auth/reset-password`
-- `GET /users/me`
-- `GET /technologies`
-- `GET /preferences`, `PUT /preferences`
-- `GET /feed?page=0&size=20&discovery=strict`
-- `GET /content/{id}`
-- `POST /content/{id}/save`, `DELETE /content/{id}/save`
-- `GET /search`, `GET /github/repositories`, `GET /releases`
-- `GET /digests/weekly`
+REST controllers validate DTOs → services implement authentication, preferences, normalization, ingestion, scoring, content and digests → JPA repositories handle user/content entities, while parameterized JdbcTemplate queries handle relational joins and transactional association writes → PostgreSQL. Flyway creates the schema and source/technology metadata, not fake news.
 
-Use a consistent pagination response (`items`, `page`, `size`, `total`) and error response (`code`, `message`, `fieldErrors`, `requestId`). Content DTOs should provide verified `publishedAt`, canonical URL, source, technology tags, importance and relevance explanation. Do not reuse demonstration content as ingestion results.
+JWT sessions are HttpOnly cookies with server-side session revocation. Every mutation obtains a fresh CSRF token. User roles are a separate table, and administration is authorized by Spring Security. Provider credentials stay in the Java host's secret manager, not in browser code or Lovable's unrelated server runtime.
 
-## Backend requirements (not implemented)
-Deploy Spring Boot independently with Spring Security, secure password hashing, refresh-token rotation, rate limiting and explicit CORS for the published frontend origin. Keep secrets in the deployment environment. Profiles need preferences and roles only. Verify role authorization server-side. Use Flyway for normalized PostgreSQL tables and indexes. Ingestion, deduplication, scoring, AI grounding and scheduled digests belong in backend services.
-
-## Development and tests
-Install with `bun install`; local frontend development uses `bun run dev`. Run `bunx vitest run src/test/devpulse.test.ts src/test/app-routing.test.tsx`. Build and deployment are managed by Lovable. No backend tests have been run, and there is no Spring Boot source, Docker stack or Flyway migration in this frontend increment.
-
-## Next prerequisite
-Supply a deployed Spring Boot API address and its OpenAPI contract before enabling live login, persistent saved items or real ingestion. No AI or email calls are made in this preview.
+The Java runtime was installed in the sandbox and tested against local PostgreSQL, but that is not persistent hosting. The browser end-to-end test supplied only the local API origin at test time; no API data or responses were simulated. Published live operation requires deploying Java and setting its real origin. The screenshot/sample preview remains available until then.

@@ -34,3 +34,6 @@ use the editor.
 - Keep the independent Maven backend under backend/ and out of the hosted app server graph; deploy Java separately and configure the browser API origin explicitly.
 - Use live Spring API data when configured; keep sample mode explicitly labeled when no API origin is configured and never fall back to samples on live request failures.
 - Share the dashboard layout and preview context across leaf routes so browsing does not reset selected topics or saved items.
+- Java persistence uses JPA repositories for users/content and parameterized JDBC for relational joins; controllers expose DTOs, never entities.
+- Authenticate Java requests with revocable HttpOnly JWT cookies and fresh CSRF tokens; keep role assignment separate and administrator-only at the database boundary.
+- Never retain backend/target build artifacts in the project after testing; the platform manages ignore rules and binary output exceeds repository limits.
