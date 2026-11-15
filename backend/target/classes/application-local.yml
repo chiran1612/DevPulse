@@ -1,3 +1,0 @@
-# Local HTTP only; do not enable this profile in production.
-app:
-  cookie-secure: false

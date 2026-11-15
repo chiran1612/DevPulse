@@ -1,2 +1,0 @@
--- The Java binary release asset list is large; fetch one authentic release per run.
-UPDATE content_sources SET url='https://api.github.com/repos/adoptium/temurin21-binaries/releases?per_page=1' WHERE name='Java Releases';
