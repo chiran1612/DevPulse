@@ -8,7 +8,11 @@ export interface ContentItem {
   tags: string[];
   category: ContentCategory;
   important: boolean;
-  demo: true;
+  demo: boolean;
+  publishedAt?: string;
+  why?: string;
+  repository?: { full_name?: string; language?: string; stars?: number; forks?: number; updated_at?: string };
+  release?: { technology?: string; version?: string };
 }
 // Deliberately illustrative: no fabricated dates, versions, scores or repository metrics.
 export const sampleContent: ContentItem[] = [
