@@ -95,6 +95,7 @@
 .category.tutorial { color:var(--primary); background:color-mix(in oklch,var(--primary) 10%,transparent); }
 .article h3 { font-size:17px; line-height:1.5; font-weight:650; margin:12px 0 7px; }
 .article-description { color:var(--muted-foreground); font-size:12px; line-height:1.8; }
+.article-description[data-feed-description] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
 .article-footer { display:flex; justify-content:space-between; align-items:center; margin-top:16px; gap:8px; }
 .tag { display:inline-flex; border:1px solid var(--border); background:var(--secondary); border-radius:4px; padding:3px 7px; font:9px var(--font-mono); color:var(--muted-foreground); }
 .why { color:var(--primary); font-size:10px; }
