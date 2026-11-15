@@ -31,5 +31,6 @@ use the editor.
 
 ## Application architecture
 - Keep TanStack Start routing and an isolated browser-safe API contract for the separately hosted Spring Boot service; the supported host cannot execute Java.
-- Until a real API is configured, use explicitly labeled sample content and in-memory preview state only; do not simulate authenticated sessions or persistent storage.
+- Keep the independent Maven backend under backend/ and out of the hosted app server graph; deploy Java separately and configure the browser API origin explicitly.
+- Use live Spring API data when configured; keep sample mode explicitly labeled when no API origin is configured and never fall back to samples on live request failures.
 - Share the dashboard layout and preview context across leaf routes so browsing does not reset selected topics or saved items.
