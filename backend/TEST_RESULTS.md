@@ -3,6 +3,7 @@
 Executed on 15 November 2026 with Java 21.0.12, Maven 3.9.12 and PostgreSQL 17.11 in an isolated sandbox database.
 
 - Maven: **15 tests passed, 0 failures, 0 errors, 0 skipped**.
+- Frontend Vitest: **10 tests passed**, including fresh CSRF tokens, cookie attachment, failure propagation and absent-origin behavior.
 - PostgreSQL Flyway migrations and Hibernate schema validation completed.
 - Rules: strict exclusion, Spring priority ranking, related/explore modes, URL tracking removal, normalized fingerprints, precise Java/JavaScript tags, invalid JWT rejection, pagination bounds.
 - Integration: registration, BCrypt hashing, login rejection, no unauthorized role assignment, protected APIs, CSRF rejection, admin denial for USER, logout session revocation, JPA reads, duplicate insertion rejection, preferences, search, owner-scoped bookmarks and history.
