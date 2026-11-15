@@ -28,7 +28,7 @@ export const technologyCategories: Record<string,string[]> = {
   'AI':['Generative AI','LLMs','RAG','AI Agents','MCP','AI Coding Tools'],
   'Architecture':['System Design','Distributed Systems','Event-Driven Architecture','Performance Engineering','Application Security'],
 };
-export function filterContent(items: ContentItem[], options: { topics:string[]; strict:boolean; search:string; category?:string; saved?:string[] }) {
+export function filterContent(items: ContentItem[], options: { topics:string[]; strict:boolean; search:string; category?:string; saved?:string[] | undefined }) {
   const words = options.search.toLowerCase().trim().split(/\s+/).filter(Boolean);
   return items.filter(item =>
     (!options.strict || item.tags.some(tag => options.topics.includes(tag))) &&
