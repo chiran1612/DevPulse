@@ -1,0 +1,32 @@
+package com.devpulse;
+import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Value;
+import com.fasterxml.jackson.databind.*;
+import java.net.*;
+import java.net.http.*;
+import java.time.Duration;
+import java.io.IOException;
+@Component
+public class ExternalClient {
+ private final HttpClient client=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).followRedirects(HttpClient.Redirect.NEVER).build();
+ private final ObjectMapper mapper;private final String githubToken;
+ public ExternalClient(ObjectMapper mapper,@Value("${app.github-token}") String token){this.mapper=mapper;githubToken=token;}
+ public String text(String url,String body) throws Exception {
+  URI uri=URI.create(url);if(!"https".equals(uri.getScheme()))throw new IllegalArgumentException("External sources must use HTTPS");
+  String host=uri.getHost();if(host==null||host.equals("localhost"))throw new IllegalArgumentException("Invalid source");
+  for(var address:InetAddress.getAllByName(host))if(address.isLoopbackAddress()||address.isSiteLocalAddress()||address.isLinkLocalAddress()||address.isAnyLocalAddress())throw new IllegalArgumentException("Private source addresses are not allowed");
+  for(int attempt=0;attempt<3;attempt++){
+   var builder=HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(20)).header("User-Agent","DevPulse/1.0").header("Accept",body==null?"application/json, application/atom+xml, application/rss+xml":"application/json");
+   if(host.equals("api.github.com")&&!githubToken.isBlank())builder.header("Authorization","Bearer "+githubToken);
+   if(body==null)builder.GET();else builder.header("Content-Type","application/json").POST(HttpRequest.BodyPublishers.ofString(body));
+   try{var response=client.send(builder.build(),HttpResponse.BodyHandlers.ofInputStream());try(var stream=response.body()){
+    if(response.statusCode()==429||response.statusCode()==403)throw new IOException("SOURCE_RATE_LIMITED");
+    if(response.statusCode()>=500){if(attempt<2){Thread.sleep(500L*(attempt+1));continue;}throw new IOException("SOURCE_UNAVAILABLE");}
+    if(response.statusCode()!=200)throw new IOException("SOURCE_HTTP_"+response.statusCode());
+    byte[] bytes=stream.readNBytes(2_000_001);if(bytes.length>2_000_000)throw new IOException("SOURCE_TOO_LARGE");return new String(bytes,java.nio.charset.StandardCharsets.UTF_8);
+   }}catch(java.net.http.HttpTimeoutException e){if(attempt==2)throw e;Thread.sleep(500L*(attempt+1));}
+  }throw new IOException("SOURCE_FAILED");
+ }
+ public JsonNode json(String url) throws Exception{return mapper.readTree(text(url,null));}
+ public JsonNode post(String url,Object body) throws Exception{return mapper.readTree(text(url,mapper.writeValueAsString(body)));}
+}
