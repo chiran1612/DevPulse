@@ -1,0 +1,14 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { Dashboard } from '@/components/devpulse-dashboard';
+
+export const Route = createFileRoute('/releases')({
+  head: () => ({ meta: [
+    { title: 'Releases — DevPulse' },
+    { name: 'description', content: 'Releases for your developer technology stack in DevPulse.' },
+    { property: 'og:title', content: 'Releases — DevPulse' },
+    { property: 'og:description', content: 'Releases for your developer technology stack in DevPulse.' },
+    { property: 'og:type', content: 'website' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+  ] }),
+  component: () => <Dashboard view="Releases" />,
+});
