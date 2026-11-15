@@ -1,6 +1,6 @@
 # DevPulse roadmap
 
-- [ ] Add detailed inline explanations and a reading guide for the frontend and Spring Boot flow; verify behavior is unchanged.
+- [x] Add detailed inline explanations and a reading guide for the frontend and Spring Boot flow; 10 frontend and 10 Java tests passed, code-equivalence checks and preview save/detail flow verified.
 - [x] Phase 1 frontend increment: Interactive dark dashboard, technology selection, search, saved items and mobile navigation; seven tests passed and preview flow verified.
 - [x] Create a separately deployable Java 21 / Spring Boot / PostgreSQL backend, Flyway schema, security and preferences.
 - [x] Implement and execute real GitHub, DEV.to, Hacker News, RSS/Atom and OSV ingestion; all ten configured sources returned SUCCESS.
