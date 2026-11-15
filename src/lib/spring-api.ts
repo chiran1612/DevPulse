@@ -1,6 +1,6 @@
 import type { ContentItem, DevPulsePreferences } from './devpulse';
 
-export const apiOrigin = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? '';
+export const apiOrigin = (import.meta.env['VITE_API_BASE_URL'] as string | undefined)?.replace(/\/$/, '') ?? '';
 export class ApiFailure extends Error { constructor(public status:number,message:string){super(message);} }
 let csrf:string | undefined;
 export async function api<T>(path:string,method='GET',body?:unknown):Promise<T> {
