@@ -6,6 +6,7 @@ import java.net.*;
 import java.net.http.*;
 import java.time.Duration;
 import java.io.IOException;
+import java.util.List;
 @Component
 public class ExternalClient {
  private final HttpClient client=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).followRedirects(HttpClient.Redirect.NEVER).build();
