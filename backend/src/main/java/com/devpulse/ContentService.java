@@ -21,7 +21,7 @@ public class ContentService {
   if(source!=null&&!source.isBlank()){sql.append(" AND s.name=?");params.add(source);}
   if(importantOnly)sql.append(" AND c.important");
   if(since!=null){sql.append(" AND c.published_at>=?");params.add(java.sql.Timestamp.from(since));}
-  if(search!=null)for(String word:search.strip().split("\s+")){if(!word.isBlank()){sql.append(" AND (c.title ILIKE ? OR c.description ILIKE ? OR s.name ILIKE ? OR EXISTS(SELECT 1 FROM content_technology_tags ct JOIN technologies t ON t.id=ct.technology_id WHERE ct.content_id=c.id AND t.name ILIKE ?))");String pattern="%"+word.replace("\","\\").replace("%","\%").replace("_","\_")+"%";for(int i=0;i<4;i++)params.add(pattern);}}
+  if(search!=null)for(String word:search.strip().split("\\s+")){if(!word.isBlank()){sql.append(" AND (c.title ILIKE ? OR c.description ILIKE ? OR s.name ILIKE ? OR EXISTS(SELECT 1 FROM content_technology_tags ct JOIN technologies t ON t.id=ct.technology_id WHERE ct.content_id=c.id AND t.name ILIKE ?))");String pattern="%"+word.replace("\\","\\\\").replace("%","\\%").replace("_","\\_")+"%";for(int i=0;i<4;i++)params.add(pattern);}}
   // Candidate window is bounded to avoid unbounded external-source growth. SQL filters precede scoring.
   sql.append(" ORDER BY c.published_at DESC LIMIT 1000");
   var candidates=db.queryForList(sql.toString(),params.toArray());
