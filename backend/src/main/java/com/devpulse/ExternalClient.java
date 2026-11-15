@@ -30,11 +30,11 @@ public class ExternalClient {
 
   // Keep this dependency or setting fixed for the lifetime of the service.
   private final HttpClient client = HttpClient.newBuilder()
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on  using the shown method or property.
     .connectTimeout(Duration.ofSeconds(10))
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on  using the shown method or property.
     .followRedirects(HttpClient.Redirect.NEVER)
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on  using the shown method or property.
     .build();
   // Keep this dependency or setting fixed for the lifetime of the service.
   private final ObjectMapper mapper;
@@ -45,7 +45,7 @@ public class ExternalClient {
   public ExternalClient(ObjectMapper mapper, @Value("${app.github-token}") String token) {
     // Store the injected mapper dependency or setting on this instance.
     this.mapper = mapper;
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `githubToken = token;`.
     githubToken = token;
   // Close the preceding block or object.
   }
@@ -62,7 +62,7 @@ public class ExternalClient {
   private String text(String url, String body, int redirects) throws Exception {
     // Check the following condition before continuing.
     if (redirects > 3) throw new IOException("SOURCE_REDIRECT_LIMIT");
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on URI uri = URI using the shown method or property.
     URI uri = URI.create(url);
     // Check the following condition before continuing.
     if (!"https".equals(uri.getScheme())) throw new IllegalArgumentException(
@@ -88,24 +88,24 @@ public class ExternalClient {
         address.isSiteLocalAddress() ||
         // Allow either this condition or the preceding alternative.
         address.isLinkLocalAddress() ||
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on address using the shown method or property.
         address.isAnyLocalAddress()
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the surrounding expression with `) throw new IllegalArgumentException("Private source addresses are not allowed");`.
       ) throw new IllegalArgumentException("Private source addresses are not allowed");
     // At most three attempts, with short backoff only for selected server errors or timeouts.
     // Process each entry in the following bounded collection or loop.
     for (int attempt = 0; attempt < 3; attempt++) {
       // Calculate or store builder for the following steps.
       var builder = HttpRequest.newBuilder(uri)
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on  using the shown method or property.
         .timeout(Duration.ofSeconds(20))
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on  using the shown method or property.
         .header("User-Agent", "DevPulse/1.0")
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on  using the shown method or property.
         .header(
           // Supply this literal value to the surrounding call or catalogue entry.
           "Accept",
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the surrounding expression with `body == null`.
           body == null
             // Use this value when the preceding condition is true.
             ? "application/json, application/atom+xml, application/rss+xml"
@@ -126,25 +126,25 @@ public class ExternalClient {
       if (body == null) builder.GET();
       // Use this alternative when the previous condition does not hold.
       else builder
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on  using the shown method or property.
         .header("Content-Type", "application/json")
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on  using the shown method or property.
         .POST(HttpRequest.BodyPublishers.ofString(body));
       // Start work whose failures are handled by the following catch block.
       try {
         // Calculate or store response for the following steps.
         var response = client.send(builder.build(), HttpResponse.BodyHandlers.ofInputStream());
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on try (var stream = response using the shown method or property.
         try (var stream = response.body()) {
           // Check the following condition before continuing.
           if (List.of(301, 302, 307, 308).contains(response.statusCode())) {
             // Calculate or store location for the following steps.
             String location = response
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on  using the shown method or property.
               .headers()
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on  using the shown method or property.
               .firstValue("Location")
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on  using the shown method or property.
               .orElseThrow(() -> new IOException("SOURCE_INVALID_REDIRECT"));
             // Return the computed result to the caller.
             return text(uri.resolve(location).toString(), body, redirects + 1);
@@ -161,9 +161,9 @@ public class ExternalClient {
           if (response.statusCode() >= 500) {
             // Check the following condition before continuing.
             if (attempt < 2) {
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on Thread using the shown method or property.
               Thread.sleep(500L * (attempt + 1));
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the surrounding expression with `continue;`.
               continue;
             // Close the preceding block or object.
             }
@@ -178,7 +178,7 @@ public class ExternalClient {
           // Close the preceding argument list.
           );
           // Read one byte beyond the limit to detect oversized responses; always close the stream.
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the operation on byte[] bytes = stream using the shown method or property.
           byte[] bytes = stream.readNBytes(2_000_001);
           // Check the following condition before continuing.
           if (bytes.length > 2_000_000) throw new IOException("SOURCE_TOO_LARGE");
@@ -190,7 +190,7 @@ public class ExternalClient {
       } catch (java.net.http.HttpTimeoutException e) {
         // Check the following condition before continuing.
         if (attempt == 2) throw e;
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on Thread using the shown method or property.
         Thread.sleep(500L * (attempt + 1));
       // Close the preceding block or object.
       }

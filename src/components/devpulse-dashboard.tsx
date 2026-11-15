@@ -78,7 +78,7 @@ import {
   sampleContent,
   // Pass technologyCategories to the surrounding call or object.
   technologyCategories,
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `type ContentItem,`.
   type ContentItem,
 // Load the listed exports from @/lib/devpulse.
 } from "@/lib/devpulse";
@@ -117,23 +117,23 @@ export type View =
 // Navigation destinations all have leaf route files in src/routes; icons are display-only.
 // Calculate or store routes for the following steps.
 const routes = [
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Insert the value or conditional result of  title: "For You", path: "/", icon: Sparkles }, into this view.
   { title: "For You", path: "/", icon: Sparkles },
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Insert the value or conditional result of  title: "Latest", path: "/latest", icon: Radio }, into this view.
   { title: "Latest", path: "/latest", icon: Radio },
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Insert the value or conditional result of  title: "Releases", path: "/releases", icon: Rocket }, into this view.
   { title: "Releases", path: "/releases", icon: Rocket },
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Insert the value or conditional result of  title: "Security", path: "/security", icon: ShieldCheck }, into this view.
   { title: "Security", path: "/security", icon: ShieldCheck },
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Insert the value or conditional result of  title: "GitHub Projects", path: "/github", icon: Github }, into this view.
   { title: "GitHub Projects", path: "/github", icon: Github },
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Insert the value or conditional result of  title: "Tutorials", path: "/tutorials", icon: BookOpen }, into this view.
   { title: "Tutorials", path: "/tutorials", icon: BookOpen },
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Insert the value or conditional result of  title: "Weekly Digest", path: "/digest", icon: Layers }, into this view.
   { title: "Weekly Digest", path: "/digest", icon: Layers },
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Insert the value or conditional result of  title: "Saved", path: "/saved", icon: Bookmark }, into this view.
   { title: "Saved", path: "/saved", icon: Bookmark },
-// Evaluate this part of the surrounding expression using the values shown here.
+// Continue the surrounding expression with `] as const;`.
 ] as const;
 // Calculate or store tech symbols for the following steps.
 const techSymbols: Record<string, string> = {
@@ -149,7 +149,7 @@ const techSymbols: Record<string, string> = {
   "Generative AI": "AI",
 // Close the preceding block or object.
 };
-// Evaluate this part of the surrounding expression using the values shown here.
+// Define IconButton and the inputs used by this part of the application.
 function IconButton({
   // Define the icon field, callback, or option in this contract.
   icon: Icon,
@@ -199,7 +199,7 @@ function IconButton({
 }
 
 // Main interaction layer: local filters/modals + shared provider state + real API list/detail reads.
-// Evaluate this part of the surrounding expression using the values shown here.
+// Define Dashboard and the inputs used by this part of the application.
 export function Dashboard({ view = "For You" }: { view?: View }) {
   // Access the shared account, preferences, bookmarks, and workspace actions.
   const state = useDevPulse();
@@ -260,7 +260,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
     category: viewCategory[view] || category,
     // IDs of bookmarked items, shared across pages.
     saved: view === "Saved" ? state.saved : view === "Recently Viewed" ? state.history : undefined,
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the operation on }) using the shown method or property.
   }).filter(
     // Require this condition as well as the preceding condition.
     (item) => (source === "All" || item.source === source) && (!importance || item.important),
@@ -279,7 +279,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
   useEffect(() => {
     // Update page so React refreshes the affected view.
     setPage(0);
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the operation on }, [view, state using the shown method or property.
   }, [view, state.search, category, source, importance, sort]);
   // Real list flow: translate filters to query parameters, fetch the correct resource, replace displayed rows.
   // An active flag ignores late responses after this effect is cleaned up; it does not cancel network traffic.
@@ -320,7 +320,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
     // Digests return a persisted snapshot and read status; ordinary lists return paginated items and total.
     // Calculate or store task for the following steps.
     const task =
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the surrounding expression with `view === "Weekly Digest"`.
       view === "Weekly Digest"
         // Use this value when the preceding condition is true.
         ? api<WeeklyDigest>("/digests/weekly").then((data) => {
@@ -373,11 +373,11 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
       });
     // Return the computed result to the caller.
     return () => {
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the surrounding expression with `active = false;`.
       active = false;
     // Close the preceding block or object.
     };
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `}, [`.
   }, [
     // Pass state.live to the surrounding call or object.
     state.live,
@@ -410,21 +410,21 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
     if (!state.live) {
       // Update article so React refreshes the affected view.
       setArticle(item);
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on state using the shown method or property.
       state.viewed(item.id);
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the surrounding expression with `return;`.
       return;
     // Close the preceding block or object.
     }
     // Start the asynchronous operation; the attached handlers process its result and errors.
     void springApi
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .detail(item.id)
       // Apply then to the preceding result to build the next value.
       .then((data) => {
         // Update article so React refreshes the affected view.
         setArticle(data);
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on state using the shown method or property.
         state.viewed(item.id);
       // Close the preceding block or object.
       })
@@ -459,7 +459,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
         {state.error && (
           // Render p for this part of the workspace.
           <p role="alert" className="text-security text-center">
-            {/* Evaluate this part of the surrounding expression using the values shown here. */}
+            {/* Insert the value or conditional result of state.error into this view. */}
             {state.error}
           {/* Close the p element. */}
           </p>
@@ -552,7 +552,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
           >
             {/* Render span for this part of the workspace. */}
             <span className="topic-dot" />
-            {/* Evaluate this part of the surrounding expression using the values shown here. */}
+            {/* Insert the value or conditional result of topic into this view. */}
             {topic}
           {/* Close the Button element. */}
           </Button>
@@ -590,7 +590,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
               <p className="text-xs font-semibold">Developer workspace</p>
               {/* Render p for this part of the workspace. */}
               <p className="text-[10px] text-muted-foreground mt-1">
-                {/* Evaluate this part of the surrounding expression using the values shown here. */}
+                {/* Insert the value or conditional result of state.live ? "Connected account" : "Preview session" into this view. */}
                 {state.live ? "Connected account" : "Preview session"}
               {/* Close the p element. */}
               </p>
@@ -640,11 +640,11 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
               onChange={(event) => state.setSearch(event.target.value)}
             // Render input for this part of the workspace.
             />
-            {/* Evaluate this part of the surrounding expression using the values shown here. */}
+            {/* Insert the value or conditional result of state.search ? ( into this view. */}
             {state.search ? (
               // Update search so React refreshes the affected view.
               <IconButton icon={X} label="Clear search" onClick={() => state.setSearch("")} />
-            // Evaluate this part of the surrounding expression using the values shown here.
+            // Continue the surrounding expression with `) : (`.
             ) : (
               // Render span for this part of the workspace.
               <span className="keycap">SEARCH</span>
@@ -658,7 +658,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
             <span className="topbar-status text-[11px] text-muted-foreground flex items-center gap-2">
               {/* Render span for this part of the workspace. */}
               <span className="topic-dot" />
-              {/* Evaluate this part of the surrounding expression using the values shown here. */}
+              {/* Insert the value or conditional result of state.live ? "Live workspace" : "Preview workspace" into this view. */}
               {state.live ? "Live workspace" : "Preview workspace"}
             {/* Close the span element. */}
             </span>
@@ -700,13 +700,13 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
               </div>
               {/* Render h1 for this part of the workspace. */}
               <h1 className="page-title">
-                {/* Evaluate this part of the surrounding expression using the values shown here. */}
+                {/* Insert the value or conditional result of view === "For You" ? "Your daily developer pulse" : view into this view. */}
                 {view === "For You" ? "Your daily developer pulse" : view}
               {/* Close the h1 element. */}
               </h1>
               {/* Render p for this part of the workspace. */}
               <p className="page-subtitle">
-                {/* Evaluate this part of the surrounding expression using the values shown here. */}
+                {/* Insert the value or conditional result of view === "For You" into this view. */}
                 {view === "For You"
                   // Use this value when the preceding condition is true.
                   ? "Less noise. More signal. Stay ahead of what matters to you."
@@ -744,7 +744,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
             <CircleHelp size={13} className="preview-dot" />
             {/* Render span for this part of the workspace. */}
             <span>
-              {/* Evaluate this part of the surrounding expression using the values shown here. */}
+              {/* Insert the value or conditional result of state.live into this view. */}
               {state.live
                 // Use this value when the preceding condition is true.
                 ? "Connected to your DevPulse service · Original source links preserved."
@@ -764,15 +764,15 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
             </p>
           // Close the preceding block or object.
           )}
-          {/* Evaluate this part of the surrounding expression using the values shown here. */}
+          {/* Insert the value or conditional result of view === "My Technologies" ? ( into this view. */}
           {view === "My Technologies" ? (
             // Render TechnologyPanel for this part of the workspace.
             <TechnologyPanel />
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the surrounding expression with `) : view === "Settings" ? (`.
           ) : view === "Settings" ? (
             // Render SettingsPanel for this part of the workspace.
             <SettingsPanel />
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the surrounding expression with `) : (`.
           ) : (
             // Render div for this part of the workspace.
             <div className="content-grid">
@@ -814,13 +814,13 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                         <br className="hidden sm:block" /> engineering ideas, and projects.
                       {/* Close the p element. */}
                       </p>
-                      {/* Evaluate this part of the surrounding expression using the values shown here. */}
+                      {/* Insert the value or conditional result of view === "For You" ? ( into this view. */}
                       {view === "For You" ? (
                         // Render Button for this part of the workspace.
                         <Button variant="secondary" size="sm" asChild>
                           {/* Render Link for this part of the workspace. */}
                           <Link to="/digest">
-                            {/* Evaluate this part of the surrounding expression using the values shown here. */}
+                            {/* Insert the value or conditional result of state.live ? "Read weekly digest" : "Explore sample digest" into this view. */}
                             {state.live ? "Read weekly digest" : "Explore sample digest"}
                             {/* Render ArrowRight for this part of the workspace. */}
                             <ArrowRight />
@@ -828,7 +828,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                           </Link>
                         {/* Close the Button element. */}
                         </Button>
-                      // Evaluate this part of the surrounding expression using the values shown here.
+                      // Continue the surrounding expression with `) : (`.
                       ) : (
                         // Render Button for this part of the workspace.
                         <Button
@@ -844,7 +844,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                             if (!state.live) setDigestRead(!digestRead);
                             // Use this alternative when the previous condition does not hold.
                             else if (digestId)
-                              // Connect a click to this workspace action.
+                              // Continue the surrounding expression with `void api(`/digests/${digestId}/read`, "POST")`.
                               void api(`/digests/${digestId}/read`, "POST")
                                 // Update digest read so React refreshes the affected view.
                                 .then(() => setDigestRead(true))
@@ -856,7 +856,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                         >
                           {/* Render CheckCheck for this part of the workspace. */}
                           <CheckCheck />
-                          {/* Evaluate this part of the surrounding expression using the values shown here. */}
+                          {/* Insert the value or conditional result of digestRead ? "Marked as read" : "Mark as read" into this view. */}
                           {digestRead ? "Marked as read" : "Mark as read"}
                         {/* Close the Button element. */}
                         </Button>
@@ -872,7 +872,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                 <div className="section-heading">
                   {/* Render h2 for this part of the workspace. */}
                   <h2>
-                    {/* Evaluate this part of the surrounding expression using the values shown here. */}
+                    {/* Insert the value or conditional result of view === "For You" ? ( into this view. */}
                     {view === "For You" ? (
                       // Render or close the displayed element in this part of the page.
                       <>
@@ -882,21 +882,21 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                         Your personalized feed
                       {/* Render or close the displayed element in this part of the page. */}
                       </>
-                    // Evaluate this part of the surrounding expression using the values shown here.
+                    // Continue the surrounding expression with `) : view === "Weekly Digest" ? (`.
                     ) : view === "Weekly Digest" ? (
-                      // Evaluate this part of the surrounding expression using the values shown here.
+                      // Continue the operation on state using the shown method or property.
                       state.live ? (
                         // Supply this literal value to the surrounding contract, catalogue, or request.
                         "Weekly reading list"
-                      // Evaluate this part of the surrounding expression using the values shown here.
+                      // Continue the surrounding expression with `) : (`.
                       ) : (
                         // Supply this literal value to the surrounding contract, catalogue, or request.
                         "Sample weekly reading list"
                       // Close the preceding argument list.
                       )
-                    // Evaluate this part of the surrounding expression using the values shown here.
+                    // Continue the surrounding expression with `) : (`.
                     ) : (
-                      // Evaluate this part of the surrounding expression using the values shown here.
+                      // Continue the surrounding expression with ``${view} updates``.
                       `${view} updates`
                     // Close the preceding block or object.
                     )}
@@ -906,7 +906,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                   </h2>
                   {/* Render div for this part of the workspace. */}
                   <div className="flex items-center gap-1 text-muted-foreground text-[10px]">
-                    {/* Evaluate this part of the surrounding expression using the values shown here. */}
+                    {/* Insert the value or conditional result of state.strict ? "Strict matching" : "Explore mode" into this view. */}
                     {state.strict ? "Strict matching" : "Explore mode"}
                     {/* Render span for this part of the workspace. */}
                     <span className="topic-dot ml-1" />
@@ -934,7 +934,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                         onClick={() => setCategory(value)}
                       // Close the preceding argument list.
                       >
-                        {/* Evaluate this part of the surrounding expression using the values shown here. */}
+                        {/* Insert the value or conditional result of value === "All" into this view. */}
                         {value === "All"
                           // Use this value when the preceding condition is true.
                           ? "All updates"
@@ -1004,13 +1004,13 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                     <Bookmark className="mx-auto text-muted-foreground" />
                     {/* Render h2 for this part of the workspace. */}
                     <h2>
-                      {/* Evaluate this part of the surrounding expression using the values shown here. */}
+                      {/* Insert the value or conditional result of view === "Saved" ? "Your reading list starts here" : "No matching updates" into this view. */}
                       {view === "Saved" ? "Your reading list starts here" : "No matching updates"}
                     {/* Close the h2 element. */}
                     </h2>
                     {/* Render p for this part of the workspace. */}
                     <p className="page-subtitle">
-                      {/* Evaluate this part of the surrounding expression using the values shown here. */}
+                      {/* Insert the value or conditional result of view === "Saved" into this view. */}
                       {view === "Saved"
                         // Use this value when the preceding condition is true.
                         ? state.live
@@ -1022,7 +1022,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                         : "Try another technology or a broader filter."}
                     {/* Close the p element. */}
                     </p>
-                    {/* Evaluate this part of the surrounding expression using the values shown here. */}
+                    {/* Insert the value or conditional result of view === "Saved" ? ( into this view. */}
                     {view === "Saved" ? (
                       // Render Button for this part of the workspace.
                       <Button variant="outline" asChild className="mt-5">
@@ -1036,7 +1036,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                         </Link>
                       {/* Close the Button element. */}
                       </Button>
-                    // Evaluate this part of the surrounding expression using the values shown here.
+                    // Continue the surrounding expression with `) : (`.
                     ) : (
                       // Render Button for this part of the workspace.
                       <Button
@@ -1076,7 +1076,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                   <div className="text-center text-[11px] text-muted-foreground py-6 flex items-center justify-center gap-2">
                     {/* Render Check for this part of the workspace. */}
                     <Check size={14} className="text-primary" />
-                    {/* Evaluate this part of the surrounding expression using the values shown here. */}
+                    {/* Insert the value or conditional result of state.live into this view. */}
                     {state.live
                       // Use this value when the preceding condition is true.
                       ? "You’re caught up on this page."
@@ -1148,7 +1148,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                     <span className="count-label">{state.live ? "LIVE" : "SAMPLE"}</span>
                   {/* Close the div element. */}
                   </div>
-                  {/* Evaluate this part of the surrounding expression using the values shown here. */}
+                  {/* Insert the value or conditional result of (state.live ? liveItems : sampleContent) into this view. */}
                   {(state.live ? liveItems : sampleContent)
                     // Apply filter to the preceding result to build the next value.
                     .filter(
@@ -1182,7 +1182,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                           </Button>
                           {/* Render p for this part of the workspace. */}
                           <p>
-                            {/* Evaluate this part of the surrounding expression using the values shown here. */}
+                            {/* Insert the value or conditional result of item.source} · {item.category into this view. */}
                             {item.source} · {item.category}
                           {/* Close the p element. */}
                           </p>
@@ -1286,7 +1286,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                     </span>
                   {/* Close the div element. */}
                   </div>
-                  {/* Evaluate this part of the surrounding expression using the values shown here. */}
+                  {/* Insert the value or conditional result of state.history.length === 0 ? ( into this view. */}
                   {state.history.length === 0 ? (
                     // Render p for this part of the workspace.
                     <p className="rail-footnote">
@@ -1294,7 +1294,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                       Your next great idea starts with a little curiosity.
                     {/* Close the p element. */}
                     </p>
-                  // Evaluate this part of the surrounding expression using the values shown here.
+                  // Continue the surrounding expression with `) : (`.
                   ) : (
                     // Define the callback used by the surrounding render or operation.
                     state.history.slice(0, 3).map((id) => {
@@ -1318,11 +1318,11 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                           onClick={() => open(item)}
                         // Close the preceding argument list.
                         >
-                          {/* Evaluate this part of the surrounding expression using the values shown here. */}
+                          {/* Insert the value or conditional result of item.title into this view. */}
                           {item.title}
                         {/* Close the Button element. */}
                         </Button>
-                      // Evaluate this part of the surrounding expression using the values shown here.
+                      // Continue the surrounding expression with `) : null;`.
                       ) : null;
                     // Close the preceding block or object.
                     })
@@ -1390,7 +1390,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
           <Button className="mt-6 w-full" onClick={() => setModal(null)}>
             {/* Render Check for this part of the workspace. */}
             <Check />
-            {/* Evaluate this part of the surrounding expression using the values shown here. */}
+            {/* Insert the value or conditional result of state.live ? "Done" : "Apply to preview feed" into this view. */}
             {state.live ? "Done" : "Apply to preview feed"}
           {/* Close the Button element. */}
           </Button>
@@ -1420,7 +1420,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
               >
                 {/* Render option for this part of the workspace. */}
                 <option>All</option>
-                {/* Evaluate this part of the surrounding expression using the values shown here. */}
+                {/* Insert the value or conditional result of [ into this view. */}
                 {[
                   // Define the callback used by the surrounding render or operation.
                   ...new Set((state.live ? liveItems : sampleContent).map((item) => item.source)),
@@ -1526,9 +1526,9 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
           <div className="article-meta mt-5">
             {/* Render span for this part of the workspace. */}
             <span className="category">{article.category}</span>
-            {/* Evaluate this part of the surrounding expression using the values shown here. */}
+            {/* Insert the value or conditional result of article.source} ·{" " into this view. */}
             {article.source} ·{" "}
-            {/* Evaluate this part of the surrounding expression using the values shown here. */}
+            {/* Insert the value or conditional result of article.demo into this view. */}
             {article.demo
               // Use this value when the preceding condition is true.
               ? "Sample item"
@@ -1554,7 +1554,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
             </h3>
             {/* Render p for this part of the workspace. */}
             <p className="page-subtitle mt-2">
-              {/* Evaluate this part of the surrounding expression using the values shown here. */}
+              {/* Insert the value or conditional result of state.live into this view. */}
               {state.live
                 // Use this value when the preceding condition is true.
                 ? article.why
@@ -1570,7 +1570,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
           </div>
           {/* Render p for this part of the workspace. */}
           <p className="page-subtitle mt-5">
-            {/* Evaluate this part of the surrounding expression using the values shown here. */}
+            {/* Insert the value or conditional result of article.demo into this view. */}
             {article.demo
               // Use this value when the preceding condition is true.
               ? "This is an illustrative reading-list entry, not a verified current update."
@@ -1596,7 +1596,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
             <Button variant="outline" onClick={() => state.save(article.id)}>
               {/* Render Bookmark for this part of the workspace. */}
               <Bookmark />
-              {/* Evaluate this part of the surrounding expression using the values shown here. */}
+              {/* Insert the value or conditional result of state.saved.includes(article.id) ? "Unsave" : "Save item" into this view. */}
               {state.saved.includes(article.id) ? "Unsave" : "Save item"}
             {/* Close the Button element. */}
             </Button>
@@ -1614,7 +1614,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
 }
 
 // Presentation of one DTO. Bookmark actions use shared state; an external link opens the original source.
-// Define the callback used by the surrounding render or operation.
+// Define ArticleCard and the inputs used by this part of the application.
 function ArticleCard({ item, onOpen }: { item: ContentItem; onOpen: () => void }) {
   // Access the shared account, preferences, bookmarks, and workspace actions.
   const { saved, save } = useDevPulse();
@@ -1626,17 +1626,17 @@ function ArticleCard({ item, onOpen }: { item: ContentItem; onOpen: () => void }
       <div className="article-meta">
         {/* Render span for this part of the workspace. */}
         <span className="source-icon">
-          {/* Evaluate this part of the surrounding expression using the values shown here. */}
+          {/* Insert the value or conditional result of item.source === "GitHub" ? ( into this view. */}
           {item.source === "GitHub" ? (
             // Render Github for this part of the workspace.
             <Github size={13} />
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the operation on ) : item using the shown method or property.
           ) : item.source === "Spring Blog" ? (
             // Render Coffee for this part of the workspace.
             <Coffee size={13} />
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the surrounding expression with `) : (`.
           ) : (
-            // Evaluate this part of the surrounding expression using the values shown here.
+            // Continue the operation on item using the shown method or property.
             item.source[0]
           // Close the preceding block or object.
           )}
@@ -1648,7 +1648,7 @@ function ArticleCard({ item, onOpen }: { item: ContentItem; onOpen: () => void }
         <span>·</span>
         {/* Render span for this part of the workspace. */}
         <span>
-          {/* Evaluate this part of the surrounding expression using the values shown here. */}
+          {/* Insert the value or conditional result of item.demo into this view. */}
           {item.demo
             // Use this value when the preceding condition is true.
             ? "Sample item"
@@ -1666,7 +1666,7 @@ function ArticleCard({ item, onOpen }: { item: ContentItem; onOpen: () => void }
           className={`category ml-auto ${item.category === "Security" ? "security" : item.category === "GitHub Project" ? "github" : item.category === "Tutorial" ? "tutorial" : ""}`}
         // Close the preceding argument list.
         >
-          {/* Evaluate this part of the surrounding expression using the values shown here. */}
+          {/* Insert the value or conditional result of item.category into this view. */}
           {item.category}
         {/* Close the span element. */}
         </span>
@@ -1684,7 +1684,7 @@ function ArticleCard({ item, onOpen }: { item: ContentItem; onOpen: () => void }
           onClick={onOpen}
         // Close the preceding argument list.
         >
-          {/* Evaluate this part of the surrounding expression using the values shown here. */}
+          {/* Insert the value or conditional result of item.title into this view. */}
           {item.title}
         {/* Close the Button element. */}
         </Button>
@@ -1692,7 +1692,7 @@ function ArticleCard({ item, onOpen }: { item: ContentItem; onOpen: () => void }
       </h3>
       {/* Render p for this part of the workspace. */}
       <p className="article-description" data-feed-description="true">
-        {/* Evaluate this part of the surrounding expression using the values shown here. */}
+        {/* Insert the value or conditional result of item.description into this view. */}
         {item.description}
       {/* Close the p element. */}
       </p>
@@ -1700,9 +1700,9 @@ function ArticleCard({ item, onOpen }: { item: ContentItem; onOpen: () => void }
       {item.repository?.full_name && (
         // Render p for this part of the workspace.
         <p className="page-subtitle mt-3">
-          {/* Evaluate this part of the surrounding expression using the values shown here. */}
+          {/* Insert the value or conditional result of item.repository.language} · {item.repository.stars?.toLocaleString()} stars ·{" " into this view. */}
           {item.repository.language} · {item.repository.stars?.toLocaleString()} stars ·{" "}
-          {/* Evaluate this part of the surrounding expression using the values shown here. */}
+          {/* Insert the value or conditional result of item.repository.forks?.toLocaleString()} forks into this view. */}
           {item.repository.forks?.toLocaleString()} forks
         {/* Close the p element. */}
         </p>
@@ -1712,7 +1712,7 @@ function ArticleCard({ item, onOpen }: { item: ContentItem; onOpen: () => void }
       {item.release?.version && (
         // Render p for this part of the workspace.
         <p className="page-subtitle mt-3">
-          {/* Evaluate this part of the surrounding expression using the values shown here. */}
+          {/* Insert the value or conditional result of item.release.technology} · {item.release.version into this view. */}
           {item.release.technology} · {item.release.version}
         {/* Close the p element. */}
         </p>
@@ -1726,7 +1726,7 @@ function ArticleCard({ item, onOpen }: { item: ContentItem; onOpen: () => void }
           {item.tags.map((tag) => (
             // Render span for this part of the workspace.
             <span className="tag" key={tag}>
-              {/* Evaluate this part of the surrounding expression using the values shown here. */}
+              {/* Insert the value or conditional result of tag into this view. */}
               {tag}
             {/* Close the span element. */}
             </span>
@@ -1772,7 +1772,7 @@ function ArticleCard({ item, onOpen }: { item: ContentItem; onOpen: () => void }
             variant="ghost"
             // Select the existing control or icon size.
             size="icon"
-            // Pass the button styling to its child link rather than nesting controls.
+            // Pass asChild to the surrounding call or object.
             asChild
             // Provide the hover label or displayed dialog title.
             title="Visit original source"
@@ -1799,7 +1799,7 @@ function ArticleCard({ item, onOpen }: { item: ContentItem; onOpen: () => void }
 // Close the preceding block or object.
 }
 // Backdrop closes the dialog; stopPropagation prevents clicks inside the dialog from closing it.
-// Evaluate this part of the surrounding expression using the values shown here.
+// Define Modal and the inputs used by this part of the application.
 function Modal({
   // Accept {   title,   onClose,   children, } as an input to this operation.
   title,
@@ -1843,7 +1843,7 @@ function Modal({
           <IconButton icon={X} label="Close dialog" onClick={onClose} />
         {/* Close the div element. */}
         </div>
-        {/* Evaluate this part of the surrounding expression using the values shown here. */}
+        {/* Insert the value or conditional result of children into this view. */}
         {children}
       {/* Close the section element. */}
       </section>
@@ -1854,11 +1854,11 @@ function Modal({
 // Close the preceding block or object.
 }
 // Preference editor used on its page and in the customization modal; provider decides memory vs persistence.
-// Evaluate this part of the surrounding expression using the values shown here.
+// Define TechnologyPanel and the inputs used by this part of the application.
 function TechnologyPanel({ compact = false }: { compact?: boolean }) {
   // Access the shared account, preferences, bookmarks, and workspace actions.
   const state = useDevPulse();
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `const { topics, setTopics } = state;`.
   const { topics, setTopics } = state;
   // Create query state and its setQuery updater; the argument is the initial value.
   const [query, setQuery] = useState("");
@@ -1866,7 +1866,7 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
   const experience = state.preferences.experience;
   // Calculate or store set experience for the following steps.
   const setExperience = (value: string) =>
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on state using the shown method or property.
     state.updatePreferences({
       // Pass ...state.preferences to the surrounding call or object.
       ...state.preferences,
@@ -1900,9 +1900,9 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
       </div>
       {/* Render p for this part of the workspace. */}
       <p className="text-xs text-muted-foreground mb-5">
-        {/* Evaluate this part of the surrounding expression using the values shown here. */}
+        {/* Insert the value or conditional result of topics.length} technologies selected ·{" " into this view. */}
         {topics.length} technologies selected ·{" "}
-        {/* Evaluate this part of the surrounding expression using the values shown here. */}
+        {/* Insert the value or conditional result of state.live ? "Saved to your account" : "Session only" into this view. */}
         {state.live ? "Saved to your account" : "Session only"}
       {/* Close the p element. */}
       </p>
@@ -1932,11 +1932,11 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
                     onChange={() =>
                       // Update topics so React refreshes the affected view.
                       setTopics(
-                        // Read the edited value and update its state.
+                        // Continue the operation on topics using the shown method or property.
                         topics.includes(topic)
-                          // Read the edited value and update its state.
+                          // Use this value when the preceding condition is true.
                           ? topics.filter((value) => value !== topic)
-                          // Read the edited value and update its state.
+                          // Use this value when the preceding condition is false.
                           : [...topics, topic],
                       // Close the preceding argument list.
                       )
@@ -1954,7 +1954,7 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
             </div>
           {/* Close the div element. */}
           </div>
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the surrounding expression with `) : null;`.
         ) : null;
       // Close the preceding block or object.
       })}
@@ -1972,9 +1972,9 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
           value={state.preferences.discovery}
           // Read the edited value and update its state.
           onChange={(event) =>
-            // Read the edited value and update its state.
+            // Continue the operation on state using the shown method or property.
             state.updatePreferences({
-              // Read the edited value and update its state.
+              // Pass ...state.preferences to the surrounding call or object.
               ...state.preferences,
               // Controls strict, related, or exploratory topic matching.
               discovery: event.target.value as "strict" | "related" | "explore",
@@ -2012,9 +2012,9 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
                 checked={state.preferences.priorityTechnologies.includes(topic)}
                 // Read the edited value and update its state.
                 onChange={() =>
-                  // Read the edited value and update its state.
+                  // Continue the operation on state using the shown method or property.
                   state.updatePreferences({
-                    // Read the edited value and update its state.
+                    // Pass ...state.preferences to the surrounding call or object.
                     ...state.preferences,
                     // Selected technologies that receive additional ranking weight.
                     priorityTechnologies: state.preferences.priorityTechnologies.includes(topic)
@@ -2028,7 +2028,7 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
                 }
               // Render input for this part of the workspace.
               />
-              {/* Evaluate this part of the surrounding expression using the values shown here. */}
+              {/* Insert the value or conditional result of topic into this view. */}
               {topic}
             {/* Close the label element. */}
             </label>
@@ -2096,9 +2096,9 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
           onClick={() => {
             // Check the following condition before continuing.
             if (keyword.trim() && !state.preferences.keywords.includes(keyword.trim()))
-              // Connect a click to this workspace action.
+              // Continue the operation on state using the shown method or property.
               state.updatePreferences({
-                // Connect a click to this workspace action.
+                // Pass ...state.preferences to the surrounding call or object.
                 ...state.preferences,
                 // Custom terms used to match relevant content.
                 keywords: [...state.preferences.keywords, keyword.trim()],
@@ -2120,7 +2120,7 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
       {state.preferences.keywords.map((topic) => (
         // Render span for this part of the workspace.
         <span className="tag mt-3 mr-2" key={topic}>
-          {/* Evaluate this part of the surrounding expression using the values shown here. */}
+          {/* Insert the value or conditional result of topic into this view. */}
           {topic}
           {/* Render Button for this part of the workspace. */}
           <Button
@@ -2134,9 +2134,9 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
             aria-label={`Remove ${topic}`}
             // Connect a click to this workspace action.
             onClick={() =>
-              // Connect a click to this workspace action.
+              // Continue the operation on state using the shown method or property.
               state.updatePreferences({
-                // Connect a click to this workspace action.
+                // Pass ...state.preferences to the surrounding call or object.
                 ...state.preferences,
                 // Custom terms used to match relevant content.
                 keywords: state.preferences.keywords.filter((value) => value !== topic),
@@ -2161,11 +2161,11 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
 // Close the preceding block or object.
 }
 // Settings reflects discovery/account state. Email digest delivery is not implemented by this panel.
-// Evaluate this part of the surrounding expression using the values shown here.
+// Define SettingsPanel and the inputs used by this part of the application.
 function SettingsPanel() {
   // Access the shared account, preferences, bookmarks, and workspace actions.
   const state = useDevPulse();
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `const { strict, setStrict } = state;`.
   const { strict, setStrict } = state;
   // Begin the value returned by this function.
   return (
@@ -2199,7 +2199,7 @@ function SettingsPanel() {
         <h2 className="font-semibold">Account & connection</h2>
         {/* Render p for this part of the workspace. */}
         <p className="page-subtitle mt-3">
-          {/* Evaluate this part of the surrounding expression using the values shown here. */}
+          {/* Insert the value or conditional result of state.live into this view. */}
           {state.live
             // Use this value when the preceding condition is true.
             ? `Signed in as ${state.account?.email}. Your preferences and bookmarks are saved to your account.`
@@ -2209,7 +2209,7 @@ function SettingsPanel() {
         </p>
         {/* Render p for this part of the workspace. */}
         <p className="page-subtitle mt-3">
-          {/* Evaluate this part of the surrounding expression using the values shown here. */}
+          {/* Insert the value or conditional result of state.live into this view. */}
           {state.live
             // Use this value when the preceding condition is true.
             ? "Session expires after one hour. Sign in again to continue."

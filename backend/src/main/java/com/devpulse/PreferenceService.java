@@ -35,7 +35,7 @@ public class PreferenceService {
     @Pattern(regexp = "strict|related|explore") String discovery,
     // Validate or bind the following value using NotNull.
     @NotNull @Size(max = 30) List<@Size(min = 1, max = 100) String> keywords
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `) {}`.
   ) {}
 
   // Keep this dependency or setting fixed for the lifetime of the service.
@@ -60,7 +60,7 @@ public class PreferenceService {
     );
     // Return the newly constructed response or object to the caller.
     return new Preferences(
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on db using the shown method or property.
       db.queryForList(
         // Read user technology preferences using bound parameters rather than concatenating user input.
         "SELECT t.name FROM technologies t JOIN user_technology_preferences p ON p.technology_id=t.id WHERE p.user_id=? AND NOT p.paused",
@@ -70,7 +70,7 @@ public class PreferenceService {
         user
       // Close the preceding argument list.
       ),
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on db using the shown method or property.
       db.queryForList(
         // Read user technology preferences using bound parameters rather than concatenating user input.
         "SELECT t.name FROM technologies t JOIN user_technology_preferences p ON p.technology_id=t.id WHERE p.user_id=? AND p.priority AND NOT p.paused",
@@ -80,9 +80,9 @@ public class PreferenceService {
         user
       // Close the preceding argument list.
       ),
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on (String) row using the shown method or property.
       (String) row.get("experience"),
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on (String) row using the shown method or property.
       (String) row.get("discovery"),
       // Read user keywords using bound parameters rather than concatenating user input.
       db.queryForList("SELECT keyword FROM user_keywords WHERE user_id=?", String.class, user)
@@ -102,13 +102,13 @@ public class PreferenceService {
       "Priority topics must be selected"
     // Close the preceding argument list.
     );
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on db using the shown method or property.
     db.update(
       // Supply this literal value to the surrounding call or catalogue entry.
       "UPDATE user_settings SET discovery=?,experience=?,updated_at=now() WHERE user_id=?",
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on p using the shown method or property.
       p.discovery(),
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on p using the shown method or property.
       p.experience(),
       // Pass user to the surrounding call or object.
       user
@@ -122,15 +122,15 @@ public class PreferenceService {
       var ids = db.queryForList("SELECT id FROM technologies WHERE name=?", Long.class, name);
       // Check the following condition before continuing.
       if (ids.isEmpty()) throw new IllegalArgumentException("Unknown technology");
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on db using the shown method or property.
       db.update(
         // Insert user technology preferences using bound parameters rather than concatenating user input.
         "INSERT INTO user_technology_preferences(user_id,technology_id,priority) VALUES (?,?,?)",
         // Pass user to the surrounding call or object.
         user,
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on ids using the shown method or property.
         ids.getFirst(),
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on p using the shown method or property.
         p.priorityTechnologies().contains(name)
       // Close the preceding argument list.
       );
@@ -163,9 +163,9 @@ public class PreferenceService {
     var result = new HashSet<String>();
     // Process each entry in the following bounded collection or loop.
     for (String name : topics)
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on result using the shown method or property.
       result.addAll(
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on db using the shown method or property.
         db.queryForList(
           // Read technologies using bound parameters rather than concatenating user input.
           "SELECT b.name FROM related_technologies r JOIN technologies a ON a.id=r.technology_id JOIN technologies b ON b.id=r.related_id WHERE a.name=?",

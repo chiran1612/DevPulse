@@ -45,13 +45,13 @@ public class UserEntity {
 
   // Define this method and its inputs for the following operation.
   public UserEntity(String email, String hash) {
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Assign the computed value to id for use in the following steps.
     id = UUID.randomUUID();
     // Store the injected email dependency or setting on this instance.
     this.email = email;
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Assign the computed value to passwordHash for use in the following steps.
     passwordHash = hash;
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Assign the computed value to createdAt for use in the following steps.
     createdAt = Instant.now();
   // Close the preceding block or object.
   }

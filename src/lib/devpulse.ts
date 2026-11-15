@@ -265,7 +265,7 @@ export const technologyCategories: Record<string, string[]> = {
 };
 // Sample-only filtering: AND between filters and between search words; a word can match any text field.
 // Live filtering and scoring happen in ContentService/RelevanceService, not this helper.
-// Evaluate this part of the surrounding expression using the values shown here.
+// Define filterContent and the inputs used by this part of the application.
 export function filterContent(
   // Define the items field, callback, or option in this contract.
   items: ContentItem[],
@@ -283,7 +283,7 @@ export function filterContent(
     saved?: string[] | undefined;
   // Close the preceding block or object.
   },
-// Evaluate this part of the surrounding expression using the values shown here.
+// Continue the surrounding expression with `) {`.
 ) {
   // Calculate or store words for the following steps.
   const words = options.search.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -299,9 +299,9 @@ export function filterContent(
       (!options.saved || options.saved.includes(item.id)) &&
       // Define the callback used by the surrounding render or operation.
       words.every((word) =>
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on `${item using the shown method or property.
         `${item.title} ${item.description} ${item.tags.join(" ")} ${item.source}`
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the operation on  using the shown method or property.
           .toLowerCase()
           // Apply includes to the preceding result to build the next value.
           .includes(word),
@@ -312,7 +312,7 @@ export function filterContent(
 // Close the preceding block or object.
 }
 // Return a new array so React detects the update; existing IDs are removed, missing IDs are appended.
-// Evaluate this part of the surrounding expression using the values shown here.
+// Define toggleSaved and the inputs used by this part of the application.
 export function toggleSaved(saved: string[], id: string) {
   // Return the computed result to the caller.
   return saved.includes(id) ? saved.filter((value) => value !== id) : [...saved, id];
@@ -334,7 +334,7 @@ export interface DevPulsePreferences {
   keywords: string[];
 // Close the preceding block or object.
 }
-// Evaluate this part of the surrounding expression using the values shown here.
+// Continue the surrounding expression with `export const apiPaths = {`.
 export const apiPaths = {
   // Define the feed field, callback, or option in this contract.
   feed: "/api/v1/feed",
@@ -350,5 +350,5 @@ export const apiPaths = {
   releases: "/api/v1/releases",
   // Define the weekly digest field, callback, or option in this contract.
   weeklyDigest: "/api/v1/digests/weekly",
-// Evaluate this part of the surrounding expression using the values shown here.
+// Continue the surrounding expression with `} as const;`.
 } as const;

@@ -13,7 +13,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
  */
 // Define the UserRepository contract without adding runtime behavior.
 public interface UserRepository extends JpaRepository<UserEntity, UUID> {
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `Optional<UserEntity> findByEmail(String email);`.
   Optional<UserEntity> findByEmail(String email);
 // Close the preceding block or object.
 }

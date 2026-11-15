@@ -42,7 +42,7 @@ public class JwtService {
       "JWT_SECRET must have at least 64 characters supplied by your deployment secret manager."
     // Close the preceding argument list.
     );
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Assign the computed value to key for use in the following steps.
     key = Keys.hmacShaKeyFor(secret.getBytes(java.nio.charset.StandardCharsets.UTF_8));
     // Store the injected db dependency or setting on this instance.
     this.db = db;
@@ -56,7 +56,7 @@ public class JwtService {
     var id = UUID.randomUUID();
     // Calculate or store end for the following steps.
     var end = Instant.now().plusSeconds(3600);
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on db using the shown method or property.
     db.update(
       // Insert auth sessions using bound parameters rather than concatenating user input.
       "INSERT INTO auth_sessions(id,user_id,expires_at) VALUES (?,?,?)",
@@ -64,25 +64,25 @@ public class JwtService {
       id,
       // Pass user to the surrounding call or object.
       user,
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on java using the shown method or property.
       java.sql.Timestamp.from(end)
     // Close the preceding argument list.
     );
     // Return the computed result to the caller.
     return Jwts.builder()
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .issuer("devpulse")
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .subject(user.toString())
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .id(id.toString())
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .issuedAt(new Date())
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .expiration(Date.from(end))
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .signWith(key)
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .compact();
   // Close the preceding block or object.
   }
@@ -92,15 +92,15 @@ public class JwtService {
   public UUID validate(String token) {
     // Calculate or store c for the following steps.
     var c = Jwts.parser()
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .verifyWith(key)
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .requireIssuer("devpulse")
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .build()
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .parseSignedClaims(token)
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .getPayload();
     // Calculate or store user for the following steps.
     UUID user = UUID.fromString(c.getSubject());
@@ -110,7 +110,7 @@ public class JwtService {
       "SELECT count(*) FROM auth_sessions WHERE id=? AND user_id=? AND expires_at>now()",
       // Pass Integer.class to the surrounding call or object.
       Integer.class,
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on UUID using the shown method or property.
       UUID.fromString(c.getId()),
       // Pass user to the surrounding call or object.
       user

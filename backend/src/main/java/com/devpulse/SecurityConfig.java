@@ -38,7 +38,7 @@ public class SecurityConfig {
   // BCrypt strength 12 controls hashing cost; the stored result includes its salt.
   // Expose the following method result as a reusable Spring dependency.
   @Bean
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `PasswordEncoder encoder() {`.
   PasswordEncoder encoder() {
     // Return the newly constructed response or object to the caller.
     return new BCryptPasswordEncoder(12);
@@ -47,15 +47,15 @@ public class SecurityConfig {
 
   // Expose the following method result as a reusable Spring dependency.
   @Bean
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `SecurityFilterChain security(`.
   SecurityFilterChain security(
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `HttpSecurity http,`.
     HttpSecurity http,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `JwtService jwt,`.
     JwtService jwt,
     // Inject the deployment setting shown below, instead of hardcoding its value.
     @Value("${app.allowed-origins}") String origins
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `) throws Exception {`.
   ) throws Exception {
     // Only explicit configured origins may send cookies; a wildcard is incompatible with credentials.
     // Calculate or store cors for the following steps.
@@ -70,7 +70,7 @@ public class SecurityConfig {
     cors.setAllowCredentials(true);
     // Name of the original content provider.
     var source = new UrlBasedCorsConfigurationSource();
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on source using the shown method or property.
     source.registerCorsConfiguration("/**", cors);
     // Expose the CSRF value through the JSON endpoint, not the HttpOnly authentication cookie.
     // Calculate or store csrf for the following steps.
@@ -81,18 +81,18 @@ public class SecurityConfig {
     var requestHandler = new CsrfTokenRequestAttributeHandler();
     // Return the computed result to the caller.
     return http
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .cors(c -> c.configurationSource(source))
       // Validate cookie-authenticated writes using the echoed CSRF token.
       .csrf(c -> c.csrfTokenRepository(csrf).csrfTokenRequestHandler(requestHandler))
       // Disable servlet login sessions because DevPulse uses revocable JWT cookies.
       .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
       // Rule order matters: public auth paths first, ADMIN paths next, authenticated everything else.
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .authorizeHttpRequests(a ->
         // Pass a to the surrounding call or object.
         a
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the operation on  using the shown method or property.
           .requestMatchers(
             // Supply this literal value to the surrounding call or catalogue entry.
             "/api/v1/auth/**",
@@ -108,47 +108,47 @@ public class SecurityConfig {
           )
           // Allow these listed endpoints without a signed-in account; CSRF still protects writes.
           .permitAll()
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the operation on  using the shown method or property.
           .requestMatchers("/api/v1/admin/**")
           // Require the administrator role; ordinary accounts cannot call these endpoints.
           .hasRole("ADMIN")
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the operation on  using the shown method or property.
           .anyRequest()
           // Require a successfully verified session for all remaining requests.
           .authenticated()
       // Close the preceding argument list.
       )
       // Return predictable JSON for security errors; controller advice cannot handle these filter failures.
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .exceptionHandling(e ->
         // Pass e to the surrounding call or object.
         e
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the operation on  using the shown method or property.
           .authenticationEntryPoint((req, res, ex) -> {
             // Update status so React refreshes the affected view.
             res.setStatus(401);
             // Update content type so React refreshes the affected view.
             res.setContentType("application/json");
-            // Evaluate this part of the surrounding expression using the values shown here.
+            // Continue the operation on res using the shown method or property.
             res.getWriter().write("{\"message\":\"Sign in to continue.\"}");
           // Close the preceding block or object.
           })
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the operation on  using the shown method or property.
           .accessDeniedHandler((req, res, ex) -> {
             // Update status so React refreshes the affected view.
             res.setStatus(403);
             // Update content type so React refreshes the affected view.
             res.setContentType("application/json");
-            // Evaluate this part of the surrounding expression using the values shown here.
+            // Continue the operation on res using the shown method or property.
             res.getWriter().write("{\"message\":\"Request not authorized.\"}");
           // Close the preceding block or object.
           })
       // Close the preceding argument list.
       )
       // Populate authentication before Spring evaluates access to the requested endpoint.
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .addFilterBefore(new JwtFilter(jwt), UsernamePasswordAuthenticationFilter.class)
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .build();
   // Close the preceding block or object.
   }

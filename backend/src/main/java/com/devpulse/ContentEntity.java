@@ -47,7 +47,7 @@ public class ContentEntity {
 
   // Configure the following field’s SQL column name, nullability, or storage size.
   @Column(name = "source_id", nullable = false)
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `public Long sourceId;`.
   public Long sourceId;
 
   // Configure the following field’s SQL column name, nullability, or storage size.

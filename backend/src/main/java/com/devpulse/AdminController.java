@@ -39,7 +39,7 @@ public class AdminController {
 
   // Map GET requests /sources.
   @GetMapping("/sources")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `List<Map<String, Object>> sources() {`.
   List<Map<String, Object>> sources() {
     // Read content sources.
     return db.queryForList("SELECT * FROM content_sources ORDER BY id");
@@ -48,13 +48,13 @@ public class AdminController {
 
   // Map PUT requests /sources/{id}.
   @PutMapping("/sources/{id}")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `void enabled(@PathVariable Long id, @RequestBody Enabled enabled) {`.
   void enabled(@PathVariable Long id, @RequestBody Enabled enabled) {
     // Check the following condition before continuing.
     if (
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on db using the shown method or property.
       db.update("UPDATE content_sources SET enabled=? WHERE id=?", enabled.enabled(), id) == 0
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on ) throw new ApiError using the shown method or property.
     ) throw new ApiError.Failure(
       // Pass org.springframework.http.HttpStatus.NOT_FOUND to the surrounding call or object.
       org.springframework.http.HttpStatus.NOT_FOUND,
@@ -67,7 +67,7 @@ public class AdminController {
 
   // Map POST requests /sources/{id}/sync.
   @PostMapping("/sources/{id}/sync")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `List<Map<String, Object>> sync(@PathVariable Long id) {`.
   List<Map<String, Object>> sync(@PathVariable Long id) {
     // Return the computed result to the caller.
     return ingestion.sync(id);
@@ -76,7 +76,7 @@ public class AdminController {
 
   // Map POST requests /sync.
   @PostMapping("/sync")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `List<Map<String, Object>> sync() {`.
   List<Map<String, Object>> sync() {
     // Return the computed result to the caller.
     return ingestion.sync(null);
@@ -85,7 +85,7 @@ public class AdminController {
 
   // Map GET requests /sync-history.
   @GetMapping("/sync-history")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `List<Map<String, Object>> history() {`.
   List<Map<String, Object>> history() {
     // Read source sync history.
     return db.queryForList("SELECT * FROM source_sync_history ORDER BY id DESC LIMIT 100");

@@ -38,13 +38,13 @@ public class JwtFilter extends OncePerRequestFilter {
   @Override
   // Define this method and its inputs for the following operation.
   protected void doFilterInternal(
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `HttpServletRequest req,`.
     HttpServletRequest req,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `HttpServletResponse res,`.
     HttpServletResponse res,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `FilterChain chain`.
     FilterChain chain
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `) throws ServletException, IOException {`.
   ) throws ServletException, IOException {
     // Check the following condition before continuing.
     if (req.getCookies() != null) for (var cookie : req.getCookies())
@@ -62,7 +62,7 @@ public class JwtFilter extends OncePerRequestFilter {
             null,
             // Pass jwt to the surrounding call or object.
             jwt
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on  using the shown method or property.
               .roles(id)
               // Apply stream to the preceding result to build the next value.
               .stream()

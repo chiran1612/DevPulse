@@ -28,23 +28,23 @@ public class RelevanceService {
     Instant date,
     // Whether the source item deserves priority attention.
     boolean important,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on PreferenceService using the shown method or property.
     PreferenceService.Preferences p,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `Set<String> related,`.
     Set<String> related,
     // Calculate or store now for the following steps.
     Instant now
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `) {`.
   ) {
     // Calculate or store matched for the following steps.
     long matched = tags.stream().filter(p.technologies()::contains).count();
     // Calculate or store keyword for the following steps.
     boolean keyword = p
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .keywords()
       // Apply stream to the preceding result to build the next value.
       .stream()
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .anyMatch(k -> text.toLowerCase(Locale.ROOT).contains(k.toLowerCase(Locale.ROOT)));
     // Calculate or store nearby for the following steps.
     boolean nearby = tags.stream().anyMatch(related::contains);
@@ -59,15 +59,15 @@ public class RelevanceService {
     // Weights: 50/direct topic, 30/priority, 25/keyword, 10/related, 15/important, plus freshness.
     // Begin the value returned by this function.
     return (
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the surrounding expression with `matched * 50 +`.
       matched * 50 +
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on tags using the shown method or property.
       tags.stream().filter(p.priorityTechnologies()::contains).count() * 30 +
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the surrounding expression with `(keyword ? 25 : 0) +`.
       (keyword ? 25 : 0) +
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the surrounding expression with `(nearby ? 10 : 0) +`.
       (nearby ? 10 : 0) +
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the surrounding expression with `(important ? 15 : 0) +`.
       (important ? 15 : 0) +
       // Pass freshness to the surrounding call or object.
       freshness

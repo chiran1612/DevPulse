@@ -15,7 +15,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
  */
 // Validate or bind the following value using SpringBootApplication.
 @SpringBootApplication(
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the operation on exclude = org using the shown method or property.
   exclude = org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration.class
 // Close the preceding argument list.
 )

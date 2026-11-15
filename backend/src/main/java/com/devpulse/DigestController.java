@@ -31,7 +31,7 @@ public class DigestController {
 
   // Map GET requests /weekly.
   @GetMapping("/weekly")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `Map<String, Object> weekly(Authentication a) {`.
   Map<String, Object> weekly(Authentication a) {
     // Return the result delegated to the business service to the caller.
     return service.weekly((UUID) a.getPrincipal());
@@ -40,9 +40,9 @@ public class DigestController {
 
   // Map POST requests /{id}/read.
   @PostMapping("/{id}/read")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `void read(Authentication a, @PathVariable UUID id) {`.
   void read(Authentication a, @PathVariable UUID id) {
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on service using the shown method or property.
     service.read((UUID) a.getPrincipal(), id);
   // Close the preceding block or object.
   }

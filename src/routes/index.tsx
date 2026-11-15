@@ -5,7 +5,7 @@ import { Dashboard } from "@/components/devpulse-dashboard";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
-// Evaluate this part of the surrounding expression using the values shown here.
+// Continue the surrounding expression with `export const Route = createFileRoute("/")({`.
 export const Route = createFileRoute("/")({
   // Define the head field, callback, or option in this contract.
   head: () => ({
@@ -45,7 +45,7 @@ export const Route = createFileRoute("/")({
 });
 
 // The home leaf selects the default personalized view; __root supplies its shared workspace state.
-// Evaluate this part of the surrounding expression using the values shown here.
+// Define Index and the inputs used by this part of the application.
 function Index() {
   // Return the computed result to the caller.
   return <Dashboard />;

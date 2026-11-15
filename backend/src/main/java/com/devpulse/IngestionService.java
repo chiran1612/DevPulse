@@ -58,11 +58,11 @@ public class IngestionService {
     String author,
     // Whether the source item deserves priority attention.
     boolean important,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `Map<String, Object> repo,`.
     Map<String, Object> repo,
     // Calculate or store version for the following steps.
     String version
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `) {}`.
   ) {}
 
   // Keep this dependency or setting fixed for the lifetime of the service.
@@ -80,17 +80,17 @@ public class IngestionService {
 
   // Define this method and its inputs for the following operation.
   public IngestionService(
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `JdbcTemplate db,`.
     JdbcTemplate db,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `ExternalClient external,`.
     ExternalClient external,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `ContentNormalizer normalizer,`.
     ContentNormalizer normalizer,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `PlatformTransactionManager manager,`.
     PlatformTransactionManager manager,
     // Inject the deployment setting shown below, instead of hardcoding its value.
     @Value("${app.ingestion-enabled}") boolean enabled
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `) {`.
   ) {
     // Store the injected db dependency or setting on this instance.
     this.db = db;
@@ -98,7 +98,7 @@ public class IngestionService {
     this.external = external;
     // Store the injected normalizer dependency or setting on this instance.
     this.normalizer = normalizer;
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `tx = new TransactionTemplate(manager);`.
     tx = new TransactionTemplate(manager);
     // Store the injected enabled dependency or setting on this instance.
     this.enabled = enabled;
@@ -130,7 +130,7 @@ public class IngestionService {
     try {
       // Calculate or store sources for the following steps.
       var sources =
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the surrounding expression with `only == null`.
         only == null
           // Read content sources using bound parameters rather than concatenating user input.
           ? db.queryForList("SELECT * FROM content_sources WHERE enabled ORDER BY id")
@@ -142,7 +142,7 @@ public class IngestionService {
       return db.queryForList("SELECT * FROM source_sync_history ORDER BY id DESC LIMIT 50");
     // Run cleanup whether the preceding operation succeeds or fails.
     } finally {
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on busy using the shown method or property.
       busy.set(false);
     // Close the preceding block or object.
     }
@@ -166,19 +166,19 @@ public class IngestionService {
     );
     // Calculate or store count for the following steps.
     int count = 0,
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the surrounding expression with `inserted = 0;`.
       inserted = 0;
     // Start work whose failures are handled by the following catch block.
     try {
       // Calculate or store raw for the following steps.
       var raw = fetch(s);
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on count = raw using the shown method or property.
       count = raw.size();
       // Process each entry in the following bounded collection or loop.
       for (var item : raw) {
         // Start work whose failures are handled by the following catch block.
         try {
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the operation on Boolean added = tx using the shown method or property.
           Boolean added = tx.execute(status -> persist(id, (String) s.get("technology"), item));
           // Check the following condition before continuing.
           if (Boolean.TRUE.equals(added)) inserted++;
@@ -189,9 +189,9 @@ public class IngestionService {
         }
       // Close the preceding block or object.
       }
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on db using the shown method or property.
       db.update("UPDATE content_sources SET last_synced_at=now() WHERE id=?", id);
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on db using the shown method or property.
       db.update(
         // Supply this literal value to the surrounding call or catalogue entry.
         "UPDATE source_sync_history SET finished_at=now(),status='SUCCESS',fetched=?,inserted=? WHERE id=?",
@@ -213,7 +213,7 @@ public class IngestionService {
           ? e.getMessage()
           // Use this value when the preceding condition is false.
           : e.getClass().getSimpleName();
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on db using the shown method or property.
       db.update(
         // Supply this literal value to the surrounding call or catalogue entry.
         "UPDATE source_sync_history SET finished_at=now(),status='FAILED',fetched=?,inserted=?,error_code=? WHERE id=?",
@@ -221,7 +221,7 @@ public class IngestionService {
         count,
         // Pass inserted to the surrounding call or object.
         inserted,
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on code using the shown method or property.
         code.substring(0, Math.min(100, code.length())),
         // Pass run to the surrounding call or object.
         run
@@ -265,13 +265,13 @@ public class IngestionService {
       hash,
       // Pass source to the surrounding call or object.
       source,
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on java using the shown method or property.
       java.sql.Timestamp.from(r.publishedAt()),
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on r using the shown method or property.
       r.category(),
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on r using the shown method or property.
       r.author(),
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on r using the shown method or property.
       r.important()
     // Close the preceding argument list.
     );
@@ -279,7 +279,7 @@ public class IngestionService {
     if (added == 0) return false;
     // Technology names used for matching and display.
     var tags = normalizer.tags(
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the surrounding expression with `title + " " + description,`.
       title + " " + description,
       // Read technologies.
       db.queryForList("SELECT name FROM technologies", String.class),
@@ -289,7 +289,7 @@ public class IngestionService {
     );
     // Process each entry in the following bounded collection or loop.
     for (String tag : tags)
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on db using the shown method or property.
       db.update(
         // Insert content technology tags using bound parameters rather than concatenating user input; duplicate-key handling makes this write safe to repeat.
         "INSERT INTO content_technology_tags SELECT ?,id FROM technologies WHERE name=? ON CONFLICT DO NOTHING",
@@ -305,15 +305,15 @@ public class IngestionService {
       "INSERT INTO github_repositories VALUES (?,?,?,?,?,?)",
       // Pass id to the surrounding call or object.
       id,
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on r using the shown method or property.
       r.repo().get("full_name"),
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on r using the shown method or property.
       r.repo().get("language"),
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on r using the shown method or property.
       r.repo().get("stars"),
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on r using the shown method or property.
       r.repo().get("forks"),
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on java using the shown method or property.
       java.sql.Timestamp.from((Instant) r.repo().get("updated_at"))
     // Close the preceding argument list.
     );
@@ -325,7 +325,7 @@ public class IngestionService {
       id,
       // Pass sourceTag to the surrounding call or object.
       sourceTag,
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on r using the shown method or property.
       r.version()
     // Close the preceding argument list.
     );
@@ -339,7 +339,7 @@ public class IngestionService {
   public List<Raw> fetch(Map<String, Object> s) throws Exception {
     // Calculate or store type for the following steps.
     String type = (String) s.get("type"),
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on url = (String) s using the shown method or property.
       url = (String) s.get("url");
     // Calculate or store out for the following steps.
     var out = new ArrayList<Raw>();
@@ -364,7 +364,7 @@ public class IngestionService {
         var reader = factory.newSAXParser().getXMLReader();
         // Update content handler so React refreshes the affected view.
         reader.setContentHandler(new org.xml.sax.helpers.DefaultHandler());
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on reader using the shown method or property.
         reader.parse(new InputSource(new StringReader(xml)));
         // Calculate or store feed for the following steps.
         var feed = new SyndFeedInput().build(new StringReader(xml));
@@ -372,39 +372,39 @@ public class IngestionService {
         for (var entry : feed.getEntries().stream().limit(30).toList()) {
           // Calculate or store date for the following steps.
           var date =
-            // Evaluate this part of the surrounding expression using the values shown here.
+            // Continue the operation on entry using the shown method or property.
             entry.getPublishedDate() != null ? entry.getPublishedDate() : entry.getUpdatedDate();
           // Calculate or store text for the following steps.
           String text = entry.getDescription() != null ? entry.getDescription().getValue() : "";
           // Content type used by the feed filters.
           String category = (entry.getTitle() + " " + text)
-            // Evaluate this part of the surrounding expression using the values shown here.
+            // Continue the operation on  using the shown method or property.
             .toLowerCase(Locale.ROOT)
-            // Evaluate this part of the surrounding expression using the values shown here.
+            // Continue the operation on  using the shown method or property.
             .contains("release")
             // Use this value when the preceding condition is true.
             ? "Release"
             // Use this value when the preceding condition is false.
             : "News";
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the operation on out using the shown method or property.
           out.add(
-            // Evaluate this part of the surrounding expression using the values shown here.
+            // Continue the surrounding expression with `new Raw(`.
             new Raw(
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on entry using the shown method or property.
               entry.getTitle(),
               // Pass text to the surrounding call or object.
               text,
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on entry using the shown method or property.
               entry.getLink(),
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on date == null ? null : date using the shown method or property.
               date == null ? null : date.toInstant(),
               // Pass category to the surrounding call or object.
               category,
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on entry using the shown method or property.
               entry.getAuthor(),
               // Pass false to the surrounding call or object.
               false,
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on Map using the shown method or property.
               Map.of(),
               // Pass null to the surrounding call or object.
               null
@@ -421,25 +421,25 @@ public class IngestionService {
       case "DEVTO" -> {
         // Process each entry in the following bounded collection or loop.
         for (var j : external.json(url))
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the operation on out using the shown method or property.
           out.add(
-            // Evaluate this part of the surrounding expression using the values shown here.
+            // Continue the surrounding expression with `new Raw(`.
             new Raw(
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on j using the shown method or property.
               j.path("title").asText(),
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on j using the shown method or property.
               j.path("description").asText(),
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on j using the shown method or property.
               j.path("url").asText(),
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the surrounding expression with `instant(j, "published_at"),`.
               instant(j, "published_at"),
               // Supply this literal value to the surrounding call or catalogue entry.
               "Tutorial",
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on j using the shown method or property.
               j.path("user").path("name").asText(),
               // Pass false to the surrounding call or object.
               false,
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on Map using the shown method or property.
               Map.of(),
               // Pass null to the surrounding call or object.
               null
@@ -464,23 +464,23 @@ public class IngestionService {
           );
           // Check the following condition before continuing.
           if (!j.path("deleted").asBoolean() && j.has("url") && j.has("time")) out.add(
-            // Evaluate this part of the surrounding expression using the values shown here.
+            // Continue the surrounding expression with `new Raw(`.
             new Raw(
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on j using the shown method or property.
               j.path("title").asText(),
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on j using the shown method or property.
               j.path("text").asText(""),
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on j using the shown method or property.
               j.path("url").asText(),
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on Instant using the shown method or property.
               Instant.ofEpochSecond(j.path("time").asLong()),
               // Supply this literal value to the surrounding call or catalogue entry.
               "News",
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on j using the shown method or property.
               j.path("by").asText(),
               // Pass false to the surrounding call or object.
               false,
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on Map using the shown method or property.
               Map.of(),
               // Pass null to the surrounding call or object.
               null
@@ -501,31 +501,31 @@ public class IngestionService {
           Instant date = instant(j, "updated_at");
           // Calculate or store repo for the following steps.
           var repo = new HashMap<String, Object>();
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the operation on repo using the shown method or property.
           repo.put("full_name", j.path("full_name").asText());
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the operation on repo using the shown method or property.
           repo.put("language", j.path("language").asText(""));
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the operation on repo using the shown method or property.
           repo.put("stars", j.path("stargazers_count").asLong());
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the operation on repo using the shown method or property.
           repo.put("forks", j.path("forks_count").asLong());
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the operation on repo using the shown method or property.
           repo.put("updated_at", date);
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the operation on out using the shown method or property.
           out.add(
-            // Evaluate this part of the surrounding expression using the values shown here.
+            // Continue the surrounding expression with `new Raw(`.
             new Raw(
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on j using the shown method or property.
               j.path("full_name").asText(),
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on j using the shown method or property.
               j.path("description").asText(""),
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on j using the shown method or property.
               j.path("html_url").asText(),
               // Pass date to the surrounding call or object.
               date,
               // Supply this literal value to the surrounding call or catalogue entry.
               "GitHub Project",
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on j using the shown method or property.
               j.path("owner").path("login").asText(),
               // Pass false to the surrounding call or object.
               false,
@@ -548,27 +548,27 @@ public class IngestionService {
         for (var j : external.json(url)) {
           // Check the following condition before continuing.
           if (j.path("draft").asBoolean()) continue;
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the operation on out using the shown method or property.
           out.add(
-            // Evaluate this part of the surrounding expression using the values shown here.
+            // Continue the surrounding expression with `new Raw(`.
             new Raw(
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on j using the shown method or property.
               j.path("name").asText(j.path("tag_name").asText()),
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on j using the shown method or property.
               j.path("body").asText(""),
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on j using the shown method or property.
               j.path("html_url").asText(),
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the surrounding expression with `instant(j, "published_at"),`.
               instant(j, "published_at"),
               // Supply this literal value to the surrounding call or catalogue entry.
               "Release",
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on j using the shown method or property.
               j.path("author").path("login").asText(),
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on !j using the shown method or property.
               !j.path("prerelease").asBoolean(),
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on Map using the shown method or property.
               Map.of(),
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on j using the shown method or property.
               j.path("tag_name").asText()
             // Close the preceding argument list.
             )
@@ -585,11 +585,11 @@ public class IngestionService {
         var response = external.post(
           // Pass url to the surrounding call or object.
           url,
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the operation on Map using the shown method or property.
           Map.of(
             // Supply this literal value to the surrounding call or catalogue entry.
             "package",
-            // Evaluate this part of the surrounding expression using the values shown here.
+            // Continue the operation on Map using the shown method or property.
             Map.of(
               // Supply this literal value to the surrounding call or catalogue entry.
               "name",
@@ -609,17 +609,17 @@ public class IngestionService {
         for (var j : response.path("vulns")) {
           // Calculate or store original for the following steps.
           String original = "https://osv.dev/vulnerability/" + j.path("id").asText();
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the operation on out using the shown method or property.
           out.add(
-            // Evaluate this part of the surrounding expression using the values shown here.
+            // Continue the surrounding expression with `new Raw(`.
             new Raw(
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on j using the shown method or property.
               j.path("summary").asText(j.path("id").asText()),
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on j using the shown method or property.
               j.path("details").asText(),
               // Pass original to the surrounding call or object.
               original,
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the surrounding expression with `instant(j, "published"),`.
               instant(j, "published"),
               // Supply this literal value to the surrounding call or catalogue entry.
               "Security",
@@ -627,7 +627,7 @@ public class IngestionService {
               null,
               // Pass true to the surrounding call or object.
               true,
-              // Evaluate this part of the surrounding expression using the values shown here.
+              // Continue the operation on Map using the shown method or property.
               Map.of(),
               // Pass null to the surrounding call or object.
               null
@@ -649,7 +649,7 @@ public class IngestionService {
   }
 
   // Missing/malformed source timestamps become null; persist skips them rather than guessing.
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `static Instant instant(JsonNode j, String key) {`.
   static Instant instant(JsonNode j, String key) {
     // Start work whose failures are handled by the following catch block.
     try {

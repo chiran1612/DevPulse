@@ -50,11 +50,11 @@ public class ContentController {
     "/security",
   // Close the preceding block or object.
   })
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the operation on ContentService using the shown method or property.
   ContentService.Page feed(
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `Authentication a,`.
     Authentication a,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on jakarta using the shown method or property.
     jakarta.servlet.http.HttpServletRequest req,
     // Validate or bind the following value using RequestParam.
     @RequestParam(defaultValue = "") String search,
@@ -72,11 +72,11 @@ public class ContentController {
     @RequestParam(defaultValue = "20") int size,
     // Validate or bind the following value using RequestParam.
     @RequestParam(required = false) Instant since
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `) {`.
   ) {
     // Calculate or store path for the following steps.
     String path = req.getRequestURI();
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on category = path using the shown method or property.
     category = path.endsWith("/releases")
       // Use this value when the preceding condition is true.
       ? "Release"
@@ -92,7 +92,7 @@ public class ContentController {
           : category;
     // Return the result delegated to the business service to the caller.
     return service.feed(
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on (UUID) a using the shown method or property.
       (UUID) a.getPrincipal(),
       // Pass search to the surrounding call or object.
       search,
@@ -108,9 +108,9 @@ public class ContentController {
       page,
       // Pass size to the surrounding call or object.
       size,
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on path using the shown method or property.
       path.endsWith("/saved"),
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on path using the shown method or property.
       path.endsWith("/history"),
       // Pass since to the surrounding call or object.
       since
@@ -121,7 +121,7 @@ public class ContentController {
 
   // Map GET requests /content/{id}.
   @GetMapping("/content/{id}")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the operation on ContentService using the shown method or property.
   ContentService.Item detail(Authentication a, @PathVariable UUID id) {
     // Return the result delegated to the business service to the caller.
     return service.detail((UUID) a.getPrincipal(), id);
@@ -130,34 +130,34 @@ public class ContentController {
 
   // Map POST requests /content/{id}/save.
   @PostMapping("/content/{id}/save")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `void save(Authentication a, @PathVariable UUID id) {`.
   void save(Authentication a, @PathVariable UUID id) {
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on service using the shown method or property.
     service.save((UUID) a.getPrincipal(), id);
   // Close the preceding block or object.
   }
 
   // Map DELETE requests /content/{id}/save.
   @DeleteMapping("/content/{id}/save")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `void unsave(Authentication a, @PathVariable UUID id) {`.
   void unsave(Authentication a, @PathVariable UUID id) {
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on service using the shown method or property.
     service.unsave((UUID) a.getPrincipal(), id);
   // Close the preceding block or object.
   }
 
   // Map POST requests /content/{id}/view.
   @PostMapping("/content/{id}/view")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `void viewed(Authentication a, @PathVariable UUID id) {`.
   void viewed(Authentication a, @PathVariable UUID id) {
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on service using the shown method or property.
     service.viewed((UUID) a.getPrincipal(), id);
   // Close the preceding block or object.
   }
 
   // Map GET requests /saved/ids.
   @GetMapping("/saved/ids")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `List<UUID> saved(Authentication a) {`.
   List<UUID> saved(Authentication a) {
     // Return the result delegated to the business service to the caller.
     return service.savedIds((UUID) a.getPrincipal());
@@ -166,7 +166,7 @@ public class ContentController {
 
   // Map GET requests /history/ids.
   @GetMapping("/history/ids")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `List<UUID> history(Authentication a) {`.
   List<UUID> history(Authentication a) {
     // Return the result delegated to the business service to the caller.
     return service.historyIds((UUID) a.getPrincipal());
@@ -175,7 +175,7 @@ public class ContentController {
 
   // Map GET requests /notifications.
   @GetMapping("/notifications")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `List<Object> notifications() {`.
   List<Object> notifications() {
     // Return the computed result to the caller.
     return List.of();

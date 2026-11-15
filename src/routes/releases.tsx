@@ -4,7 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Dashboard } from "@/components/devpulse-dashboard";
 
 // This leaf owns its URL and page metadata; the shared Dashboard handles the chosen view.
-// Evaluate this part of the surrounding expression using the values shown here.
+// Continue the surrounding expression with `export const Route = createFileRoute("/releases")({`.
 export const Route = createFileRoute("/releases")({
   // Define the head field, callback, or option in this contract.
   head: () => ({

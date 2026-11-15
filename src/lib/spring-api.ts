@@ -3,22 +3,22 @@ import type { ContentItem, DevPulsePreferences } from "./devpulse";
 
 // The only browser configuration is the public Java API origin. No origin means sample mode;
 // never put a signing key or provider credential in this browser bundle.
-// Evaluate this part of the surrounding expression using the values shown here.
+// Continue the surrounding expression with `export const apiOrigin =`.
 export const apiOrigin =
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the operation on (import using the shown method or property.
   (import.meta.env["VITE_API_BASE_URL"] as string | undefined)?.replace(/\/$/, "") ?? "";
 // Keep HTTP status with the message so the provider distinguishes an expired session (401) from outages.
 // Define ApiFailure and its dependencies and operations.
 export class ApiFailure extends Error {
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `constructor(`.
   constructor(
     // Define the status field, callback, or option in this contract.
     public status: number,
     // Define the message field, callback, or option in this contract.
     message: string,
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `) {`.
   ) {
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `super(message);`.
     super(message);
   // Close the preceding block or object.
   }
@@ -28,7 +28,7 @@ export class ApiFailure extends Error {
 let csrf: string | undefined;
 // Shared transport: obtain CSRF for writes -> send JSON with cookies -> translate errors -> parse optional JSON.
 // credentials: include lets the browser send/store the HttpOnly cookie without JavaScript reading it.
-// Evaluate this part of the surrounding expression using the values shown here.
+// Continue the surrounding expression with `export async function api<T>(path: string, method = "GET", body?: unknown): Promise<T> {`.
 export async function api<T>(path: string, method = "GET", body?: unknown): Promise<T> {
   // Check the following condition before continuing.
   if (!apiOrigin) throw new ApiFailure(503, "No API address is configured.");
@@ -41,7 +41,7 @@ export async function api<T>(path: string, method = "GET", body?: unknown): Prom
     if (!response.ok)
       // Stop this operation with the specified validation or service error.
       throw new ApiFailure(response.status, "Unable to establish a secure request.");
-    // Wait for this asynchronous result before using it in the next step.
+    // Assign the computed value to csrf for use in the following steps.
     csrf = ((await response.json()) as { token: string }).token;
   // Close the preceding block or object.
   }
@@ -57,11 +57,11 @@ export async function api<T>(path: string, method = "GET", body?: unknown): Prom
       credentials: "include",
       // Define the headers field, callback, or option in this contract.
       headers: { "Content-Type": "application/json", ...(csrf ? { "X-XSRF-TOKEN": csrf } : {}) },
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     // Close the preceding block or object.
     });
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `} catch {`.
   } catch {
     // Stop this operation with the specified validation or service error.
     throw new ApiFailure(503, "Cannot reach the DevPulse service. Please try again.");
@@ -72,7 +72,7 @@ export async function api<T>(path: string, method = "GET", body?: unknown): Prom
   if (!response.ok) {
     // User-visible failure message; live failures never become sample data.
     const error = (await response
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .json()
       // Handle a failure from the preceding operation without pretending it succeeded.
       .catch(() => ({ message: "The request could not be completed." }))) as { message?: string };
@@ -129,7 +129,7 @@ export interface WeeklyDigest {
 // Close the preceding block or object.
 }
 // Feature-level helpers keep endpoint paths and save-vs-unsave HTTP methods out of UI components.
-// Evaluate this part of the surrounding expression using the values shown here.
+// Continue the surrounding expression with `export const springApi = {`.
 export const springApi = {
   // Define the me field, callback, or option in this contract.
   me: () => api<Account>("/users/me"),

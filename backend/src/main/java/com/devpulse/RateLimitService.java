@@ -30,7 +30,7 @@ public class RateLimitService {
   public void check(String address) {
     // Calculate or store minute for the following steps.
     long minute = System.currentTimeMillis() / 60000;
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on windows using the shown method or property.
     windows.entrySet().removeIf(e -> e.getValue().minute() < minute - 1);
     // Calculate or store w for the following steps.
     var w = windows.compute(address, (k, v) ->

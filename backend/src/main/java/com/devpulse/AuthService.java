@@ -47,7 +47,7 @@ public class AuthService {
   @Transactional
   // Define this method and its inputs for the following operation.
   public UUID register(String email, String password) {
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Assign the computed value to email for use in the following steps.
     email = email.strip().toLowerCase(Locale.ROOT);
     // Check the following condition before continuing.
     if (users.findByEmail(email).isPresent()) throw new ApiError.Failure(
@@ -90,9 +90,9 @@ public class AuthService {
   public Map<String, Object> me(UUID id) {
     // Calculate or store u for the following steps.
     var u = users
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .findById(id)
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .orElseThrow(() -> new ApiError.Failure(HttpStatus.UNAUTHORIZED, "Invalid session."));
     // Return the computed result to the caller.
     return Map.of(

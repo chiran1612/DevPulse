@@ -34,7 +34,7 @@ public class PreferenceController {
 
   // Map GET requests /technologies.
   @GetMapping("/technologies")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `List<Map<String, Object>> technologies() {`.
   List<Map<String, Object>> technologies() {
     // Return the result delegated to the business service to the caller.
     return service.technologies();
@@ -43,7 +43,7 @@ public class PreferenceController {
 
   // Map GET requests /preferences.
   @GetMapping("/preferences")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the operation on PreferenceService using the shown method or property.
   PreferenceService.Preferences get(Authentication a) {
     // Return the result delegated to the business service to the caller.
     return service.get((UUID) a.getPrincipal());
@@ -52,15 +52,15 @@ public class PreferenceController {
 
   // Map PUT requests /preferences.
   @PutMapping("/preferences")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the operation on PreferenceService using the shown method or property.
   PreferenceService.Preferences put(
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `Authentication a,`.
     Authentication a,
     // Validate or bind the following value using Valid.
     @Valid @RequestBody PreferenceService.Preferences p
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `) {`.
   ) {
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on service using the shown method or property.
     service.put((UUID) a.getPrincipal(), p);
     // Return the result delegated to the business service to the caller.
     return service.get((UUID) a.getPrincipal());

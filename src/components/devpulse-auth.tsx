@@ -13,7 +13,7 @@ import { api } from "@/lib/spring-api";
 
 // One form covers login, registration, reset-link requests, and resetting with a URL token.
 // Auth mutations go through the shared CSRF/cookie client; passwords remain only in form state.
-// Evaluate this part of the surrounding expression using the values shown here.
+// Define AccountForm and the inputs used by this part of the application.
 export function AccountForm({ reset = false }: { reset?: boolean }) {
   // Access the shared account, preferences, bookmarks, and workspace actions.
   const state = useDevPulse();
@@ -50,7 +50,7 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
         <div className="eyebrow">Your personal intelligence hub</div>
         {/* Render h1 for this part of the workspace. */}
         <h1 className="page-title">
-          {/* Evaluate this part of the surrounding expression using the values shown here. */}
+          {/* Insert the value or conditional result of reset into this view. */}
           {reset
             // Use this value when the preceding condition is true.
             ? "Choose a new password"
@@ -68,7 +68,7 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
         </h1>
         {/* Render p for this part of the workspace. */}
         <p className="page-subtitle mb-7">Less noise. More signal. A workspace for your stack.</p>
-        {/* Evaluate this part of the surrounding expression using the values shown here. */}
+        {/* Insert the value or conditional result of !state.live ? ( into this view. */}
         {!state.live ? (
           // Render or close the displayed element in this part of the page.
           <>
@@ -92,7 +92,7 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
             </Button>
           {/* Render or close the displayed element in this part of the page. */}
           </>
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the surrounding expression with `) : (`.
         ) : (
           // Render form for this part of the workspace.
           <form
@@ -120,7 +120,7 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
                 } else if (mode === "forgot") {
                   // Calculate or store result for the following steps.
                   const result = await api<{ message: string }>("/auth/forgot-password", "POST", {
-                    // Handle submission through the secure API rather than navigating.
+                    // Pass email to the surrounding call or object.
                     email,
                   // Close the preceding block or object.
                   });
@@ -156,7 +156,7 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
                   type="email"
                   // Tell the browser which kind of saved form value to offer.
                   autoComplete="email"
-                  // Require a value before the browser submits the form.
+                  // Pass required to the surrounding call or object.
                   required
                   // Display the current state value in this control.
                   value={email}
@@ -186,7 +186,7 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
                   maxLength={72}
                   // Tell the browser which kind of saved form value to offer.
                   autoComplete={mode === "login" ? "current-password" : "new-password"}
-                  // Require a value before the browser submits the form.
+                  // Pass required to the surrounding call or object.
                   required
                   // Display the current state value in this control.
                   value={password}
@@ -208,7 +208,7 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
             {message && (
               // Render p for this part of the workspace.
               <p role="status" className="text-sm text-security mb-5">
-                {/* Evaluate this part of the surrounding expression using the values shown here. */}
+                {/* Insert the value or conditional result of message into this view. */}
                 {message}
               {/* Close the p element. */}
               </p>
@@ -216,7 +216,7 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
             )}
             {/* Render Button for this part of the workspace. */}
             <Button type="submit" className="w-full" disabled={busy}>
-              {/* Evaluate this part of the surrounding expression using the values shown here. */}
+              {/* Insert the value or conditional result of busy into this view. */}
               {busy
                 // Use this value when the preceding condition is true.
                 ? "Please wait…"
@@ -258,7 +258,7 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
                   }}
                 // Close the preceding argument list.
                 >
-                  {/* Evaluate this part of the surrounding expression using the values shown here. */}
+                  {/* Insert the value or conditional result of mode === "register" ? "Already have an account?" : "Create an account" into this view. */}
                   {mode === "register" ? "Already have an account?" : "Create an account"}
                 {/* Close the Button element. */}
                 </Button>
@@ -278,7 +278,7 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
                   }}
                 // Close the preceding argument list.
                 >
-                  {/* Evaluate this part of the surrounding expression using the values shown here. */}
+                  {/* Insert the value or conditional result of mode === "forgot" ? "Back to sign in" : "Forgot password?" into this view. */}
                   {mode === "forgot" ? "Back to sign in" : "Forgot password?"}
                 {/* Close the Button element. */}
                 </Button>

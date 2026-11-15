@@ -54,17 +54,17 @@ public class AuthController {
 
   // Define this method and its inputs for the following operation.
   public AuthController(
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `AuthService auth,`.
     AuthService auth,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `JwtService jwt,`.
     JwtService jwt,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `PasswordResetService reset,`.
     PasswordResetService reset,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `RateLimitService limits,`.
     RateLimitService limits,
     // Inject the deployment setting shown below, instead of hardcoding its value.
     @Value("${app.cookie-secure}") boolean secure
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `) {`.
   ) {
     // Store the injected auth dependency or setting on this instance.
     this.auth = auth;
@@ -81,7 +81,7 @@ public class AuthController {
 
   // Map GET requests /health.
   @GetMapping("/health")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `Map<String, String> health() {`.
   Map<String, String> health() {
     // Return the computed result to the caller.
     return Map.of("status", "ok");
@@ -91,7 +91,7 @@ public class AuthController {
   // Reading the deferred token creates/returns the token the browser echoes for mutations.
   // Map GET requests /auth/csrf.
   @GetMapping("/auth/csrf")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `Map<String, String> csrf(CsrfToken token) {`.
   Map<String, String> csrf(CsrfToken token) {
     // Return the computed result to the caller.
     return Map.of("token", token.getToken());
@@ -101,17 +101,17 @@ public class AuthController {
   // Create the account first, then issue the one-hour cookie and return safe account fields.
   // Map POST requests /auth/register.
   @PostMapping("/auth/register")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `Map<String, Object> register(`.
   Map<String, Object> register(
     // Validate or bind the following value using Valid.
     @Valid @RequestBody Credentials data,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `HttpServletRequest req,`.
     HttpServletRequest req,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `HttpServletResponse res`.
     HttpServletResponse res
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `) {`.
   ) {
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on limits using the shown method or property.
     limits.check(req.getRemoteAddr());
     // Unique identifier used to address this record.
     UUID id = auth.register(data.email(), data.password());
@@ -124,17 +124,17 @@ public class AuthController {
 
   // Map POST requests /auth/login.
   @PostMapping("/auth/login")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `Map<String, Object> login(`.
   Map<String, Object> login(
     // Validate or bind the following value using Valid.
     @Valid @RequestBody Credentials data,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `HttpServletRequest req,`.
     HttpServletRequest req,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `HttpServletResponse res`.
     HttpServletResponse res
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `) {`.
   ) {
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on limits using the shown method or property.
     limits.check(req.getRemoteAddr());
     // Unique identifier used to address this record.
     UUID id = auth.login(data.email(), data.password());
@@ -148,7 +148,7 @@ public class AuthController {
   // Delete the server-side session as well as expiring the browser cookie.
   // Map POST requests /auth/logout.
   @PostMapping("/auth/logout")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `void logout(HttpServletRequest req, HttpServletResponse res) {`.
   void logout(HttpServletRequest req, HttpServletResponse res) {
     // Check the following condition before continuing.
     if (req.getCookies() != null) for (var c : req.getCookies())
@@ -161,7 +161,7 @@ public class AuthController {
 
   // Map GET requests /users/me.
   @GetMapping("/users/me")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `Map<String, Object> me(Authentication authentication) {`.
   Map<String, Object> me(Authentication authentication) {
     // Return the computed result to the caller.
     return auth.me((UUID) authentication.getPrincipal());
@@ -170,11 +170,11 @@ public class AuthController {
 
   // Map POST requests /auth/forgot-password.
   @PostMapping("/auth/forgot-password")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `Map<String, String> forgot(@Valid @RequestBody EmailRequest data, HttpServletRequest req) {`.
   Map<String, String> forgot(@Valid @RequestBody EmailRequest data, HttpServletRequest req) {
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on limits using the shown method or property.
     limits.check(req.getRemoteAddr());
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on reset using the shown method or property.
     reset.request(data.email());
     // Return the computed result to the caller.
     return Map.of("message", "If this account exists, a reset link has been sent.");
@@ -183,11 +183,11 @@ public class AuthController {
 
   // Map POST requests /auth/reset-password.
   @PostMapping("/auth/reset-password")
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `Map<String, String> reset(@Valid @RequestBody ResetRequest data, HttpServletRequest req) {`.
   Map<String, String> reset(@Valid @RequestBody ResetRequest data, HttpServletRequest req) {
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on limits using the shown method or property.
     limits.check(req.getRemoteAddr());
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on reset using the shown method or property.
     reset.reset(data.token(), data.password());
     // Return the computed result to the caller.
     return Map.of("message", "Password updated. Sign in again.");
@@ -197,25 +197,25 @@ public class AuthController {
   // Secure production cookies allow cross-site API origins; local HTTP uses SameSite=Lax.
   // Update cookie so React refreshes the affected view.
   private void setCookie(HttpServletResponse response, String token, int age) {
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on response using the shown method or property.
     response.addHeader(
       // Supply this literal value to the surrounding call or catalogue entry.
       "Set-Cookie",
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on ResponseCookie using the shown method or property.
       ResponseCookie.from("devpulse_session", token)
         // Prevent browser scripts from reading the authentication cookie.
         .httpOnly(true)
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on  using the shown method or property.
         .secure(secure)
         // Use None for secure cross-site deployments and Lax for local HTTP.
         .sameSite(secure ? "None" : "Lax")
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on  using the shown method or property.
         .path("/")
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on  using the shown method or property.
         .maxAge(age)
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on  using the shown method or property.
         .build()
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on  using the shown method or property.
         .toString()
     // Close the preceding argument list.
     );

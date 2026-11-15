@@ -69,7 +69,7 @@ const initial: DevPulsePreferences = {
 // Close the preceding block or object.
 };
 // Root-mounted owner of the workspace state. See docs/CODE_FLOW.md for the complete request sequence.
-// Evaluate this part of the surrounding expression using the values shown here.
+// Define DevPulseProvider and the inputs used by this part of the application.
 export function DevPulseProvider({ children }: { children: ReactNode }) {
   // Create live state and its setLive updater; the argument is the initial value.
   const [live, setLive] = useState(false);
@@ -78,7 +78,7 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
   // A ref lets event callbacks merge the latest preferences rather than an older render snapshot.
   // Keep a stable mutable reference between renders without triggering another render.
   const current = useRef(preferences);
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the operation on current using the shown method or property.
   current.current = preferences;
   // Serialize preference writes so rapid checkbox changes reach the service in the same order.
   // Keep a stable mutable reference between renders without triggering another render.
@@ -113,11 +113,11 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
       setAccount(user);
       // Start independent preference, bookmark, and history reads together.
       const [p, s, h] = await Promise.all([
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on springApi using the shown method or property.
         springApi.preferences(),
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the surrounding expression with `api<string[]>("/saved/ids"),`.
         api<string[]>("/saved/ids"),
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the surrounding expression with `api<string[]>("/history/ids"),`.
         api<string[]>("/history/ids"),
       // Close the preceding list.
       ]);
@@ -162,13 +162,13 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
       setPreferences({ ...initial, technologies: [] });
     // Use this alternative when the previous condition does not hold.
     } else setLoading(false);
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `}, []);`.
   }, []);
   // Run this side effect after rendering; the dependency list controls when it repeats.
   useEffect(() => {
     // Check the following condition before continuing.
     if (live) void reload();
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `}, [live]);`.
   }, [live]);
   // Preview changes are memory-only. Live changes are optimistic, queued, and reloaded on rejection.
   // Calculate or store update preferences for the following steps.
@@ -177,7 +177,7 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
     if (!live) {
       // Update preferences so React refreshes the affected view.
       setPreferences(value);
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the surrounding expression with `return;`.
       return;
     // Close the preceding block or object.
     }
@@ -214,13 +214,13 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
     if (!live) {
       // Update saved so React refreshes the affected view.
       setSaved((values) => toggleSaved(values, id));
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the surrounding expression with `return;`.
       return;
     // Close the preceding block or object.
     }
     // Start the asynchronous operation; the attached handlers process its result and errors.
     void springApi
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .save(id, saved.includes(id))
       // Apply then to the preceding result to build the next value.
       .then(async () => {
@@ -241,13 +241,13 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
     if (!live) {
       // Update history so React refreshes the affected view.
       setHistory((values) => [id, ...values.filter((value) => value !== id)]);
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the surrounding expression with `return;`.
       return;
     // Close the preceding block or object.
     }
     // Start the asynchronous operation; the attached handlers process its result and errors.
     void springApi
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .viewed(id)
       // Update history so React refreshes the affected view.
       .then(async () => setHistory(await api<string[]>("/history/ids")))
@@ -308,17 +308,17 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
             ),
           // Close the preceding block or object.
           }),
-        // Display the current state value in this control.
+        // Pass saved to the surrounding call or object.
         saved,
-        // Display the current state value in this control.
+        // Pass save to the surrounding call or object.
         save,
-        // Display the current state value in this control.
+        // Pass history to the surrounding call or object.
         history,
-        // Display the current state value in this control.
+        // Pass viewed to the surrounding call or object.
         viewed,
-        // Display the current state value in this control.
+        // Pass search to the surrounding call or object.
         search,
-        // Display the current state value in this control.
+        // Pass setSearch to the surrounding call or object.
         setSearch,
         // Define the strict field, callback, or option in this contract.
         strict: preferences.discovery === "strict",
@@ -326,31 +326,31 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
         setStrict: (value) =>
           // Set the set strict option in this object.
           updatePreferences({ ...current.current, discovery: value ? "strict" : "explore" }),
-        // Display the current state value in this control.
+        // Pass live to the surrounding call or object.
         live,
-        // Display the current state value in this control.
+        // Pass account to the surrounding call or object.
         account,
-        // Display the current state value in this control.
+        // Pass loading to the surrounding call or object.
         loading,
-        // Display the current state value in this control.
+        // Pass error to the surrounding call or object.
         error,
-        // Display the current state value in this control.
+        // Pass revision to the surrounding call or object.
         revision,
-        // Display the current state value in this control.
+        // Pass authenticate to the surrounding call or object.
         authenticate,
-        // Display the current state value in this control.
+        // Pass logout to the surrounding call or object.
         logout,
-        // Display the current state value in this control.
+        // Pass reload to the surrounding call or object.
         reload,
-        // Display the current state value in this control.
+        // Pass preferences to the surrounding call or object.
         preferences,
-        // Display the current state value in this control.
+        // Pass updatePreferences to the surrounding call or object.
         updatePreferences,
       // Close the preceding block or object.
       }}
     // Close the preceding argument list.
     >
-      {/* Evaluate this part of the surrounding expression using the values shown here. */}
+      {/* Insert the value or conditional result of children into this view. */}
       {children}
     {/* Close the PreviewContext.Provider element. */}
     </PreviewContext.Provider>
@@ -359,7 +359,7 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
 // Close the preceding block or object.
 }
 // Fail clearly if a feature is accidentally rendered outside the root workspace provider.
-// Access the shared account, preferences, bookmarks, and workspace actions.
+// Define useDevPulse and the inputs used by this part of the application.
 export function useDevPulse() {
   // Read the shared workspace provided by the root page layout.
   const state = useContext(PreviewContext);

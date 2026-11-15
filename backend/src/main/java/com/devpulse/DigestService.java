@@ -45,9 +45,9 @@ public class DigestService {
   @Transactional
   // Define this method and its inputs for the following operation.
   public Map<String, Object> weekly(UUID user) {
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on LocalDate week = LocalDate using the shown method or property.
     LocalDate week = LocalDate.now(ZoneOffset.UTC).with(
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on TemporalAdjusters using the shown method or property.
       TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)
     // Close the preceding argument list.
     );
@@ -65,9 +65,9 @@ public class DigestService {
     UUID id;
     // Check whether the lookup found no matching record.
     if (rows.isEmpty()) {
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Assign the computed value to id for use in the following steps.
       id = UUID.randomUUID();
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on db using the shown method or property.
       db.update(
         // Insert weekly digests using bound parameters rather than concatenating user input; duplicate-key handling makes this write safe to repeat.
         "INSERT INTO weekly_digests(id,user_id,week_start) VALUES (?,?,?) ON CONFLICT(user_id,week_start) DO NOTHING",
@@ -79,7 +79,7 @@ public class DigestService {
         week
       // Close the preceding argument list.
       );
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Assign the computed value to id for use in the following steps.
       id = db.queryForObject(
         // Read weekly digests using bound parameters rather than concatenating user input.
         "SELECT id FROM weekly_digests WHERE user_id=? AND week_start=?",
@@ -95,7 +95,7 @@ public class DigestService {
       int pos = 0;
       // Process each entry in the following bounded collection or loop.
       for (var item : content
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on  using the shown method or property.
         .feed(
           // Pass user to the surrounding call or object.
           user,
@@ -117,21 +117,21 @@ public class DigestService {
           false,
           // Pass false to the surrounding call or object.
           false,
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the operation on Instant using the shown method or property.
           Instant.now().minus(Duration.ofDays(7))
         // Close the preceding argument list.
         )
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on  using the shown method or property.
         .items())
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on db using the shown method or property.
         db.update(
           // Insert digest items using bound parameters rather than concatenating user input; duplicate-key handling makes this write safe to repeat.
           "INSERT INTO digest_items VALUES (?,?,?) ON CONFLICT DO NOTHING",
           // Pass id to the surrounding call or object.
           id,
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the operation on item using the shown method or property.
           item.id(),
-          // Evaluate this part of the surrounding expression using the values shown here.
+          // Continue the surrounding expression with `pos++`.
           pos++
         // Close the preceding argument list.
         );

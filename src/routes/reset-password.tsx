@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 // Import the helpers from @/components/devpulse-auth.
 import { AccountForm } from "@/components/devpulse-auth";
 // Dedicated recovery URL: AccountForm reads the email-link token only when submitting a new password.
-// Evaluate this part of the surrounding expression using the values shown here.
+// Continue the surrounding expression with `export const Route = createFileRoute("/reset-password")({`.
 export const Route = createFileRoute("/reset-password")({
   // Define the head field, callback, or option in this contract.
   head: () => ({

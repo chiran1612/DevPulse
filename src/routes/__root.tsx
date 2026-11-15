@@ -14,7 +14,7 @@ import {
   HeadContent,
   // Pass Scripts to the surrounding call or object.
   Scripts,
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `type ErrorComponentProps,`.
   type ErrorComponentProps,
 // Load the listed exports from @tanstack/react-router.
 } from "@tanstack/react-router";
@@ -28,7 +28,7 @@ import { DevPulseProvider } from "@/components/devpulse-context";
 // Import the helpers from ../lib/lovable-error-reporting.
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
-// Evaluate this part of the surrounding expression using the values shown here.
+// Define NotFoundComponent and the inputs used by this part of the application.
 function NotFoundComponent() {
   // Begin the value returned by this function.
   return (
@@ -71,17 +71,17 @@ function NotFoundComponent() {
 // Close the preceding block or object.
 }
 
-// Evaluate this part of the surrounding expression using the values shown here.
+// Define ErrorComponent and the inputs used by this part of the application.
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the operation on console using the shown method or property.
   console.error(error);
   // Calculate or store router for the following steps.
   const router = useRouter();
   // Run this side effect after rendering; the dependency list controls when it repeats.
   useEffect(() => {
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `reportLovableError(error, { boundary: "tanstack_root_error_component" });`.
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `}, [error]);`.
   }, [error]);
 
   // Begin the value returned by this function.
@@ -108,9 +108,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           <button
             // Connect a click to this workspace action.
             onClick={() => {
-              // Connect a click to this workspace action.
+              // Continue the operation on router using the shown method or property.
               router.invalidate();
-              // Connect a click to this workspace action.
+              // Continue the surrounding expression with `reset();`.
               reset();
             // Close the preceding block or object.
             }}
@@ -145,7 +145,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 // Close the preceding block or object.
 }
 
-// Evaluate this part of the surrounding expression using the values shown here.
+// Continue the surrounding expression with `export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({`.
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   // Define the head field, callback, or option in this contract.
   head: () => ({
@@ -215,7 +215,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 // Close the preceding block or object.
 });
 
-// Evaluate this part of the surrounding expression using the values shown here.
+// Define RootShell and the inputs used by this part of the application.
 function RootShell({ children }: { children: ReactNode }) {
   // Begin the value returned by this function.
   return (
@@ -229,7 +229,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       {/* Render body for this part of the workspace. */}
       <body>
-        {/* Evaluate this part of the surrounding expression using the values shown here. */}
+        {/* Insert the value or conditional result of children into this view. */}
         {children}
         {/* Render Scripts for this part of the workspace. */}
         <Scripts />
@@ -243,9 +243,9 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 // Shared providers stay outside the leaf page: navigating changes Outlet, not workspace ownership.
-// Evaluate this part of the surrounding expression using the values shown here.
+// Define RootComponent and the inputs used by this part of the application.
 function RootComponent() {
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the operation on const { queryClient } = Route using the shown method or property.
   const { queryClient } = Route.useRouteContext();
 
   // Begin the value returned by this function.

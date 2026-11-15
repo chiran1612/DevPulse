@@ -49,13 +49,13 @@ public class PasswordResetService {
 
   // Define this method and its inputs for the following operation.
   public PasswordResetService(
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `JdbcTemplate db,`.
     JdbcTemplate db,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `UserRepository users,`.
     UserRepository users,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `JavaMailSender mail,`.
     JavaMailSender mail,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `PasswordEncoder encoder,`.
     PasswordEncoder encoder,
     // Inject the deployment setting shown below, instead of hardcoding its value.
     @Value("${app.mail-enabled}") boolean enabled,
@@ -63,7 +63,7 @@ public class PasswordResetService {
     @Value("${app.frontend-url}") String frontend,
     // Inject the deployment setting shown below, instead of hardcoding its value.
     @Value("${app.mail-from}") String from
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `) {`.
   ) {
     // Store the injected db dependency or setting on this instance.
     this.db = db;
@@ -95,21 +95,21 @@ public class PasswordResetService {
       "Password-reset email delivery has not been configured."
     // Close the preceding argument list.
     );
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on users using the shown method or property.
     users.findByEmail(email.strip().toLowerCase(Locale.ROOT)).ifPresent(u -> {
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the surrounding expression with `byte[] bytes = new byte[32];`.
       byte[] bytes = new byte[32];
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on new SecureRandom() using the shown method or property.
       new SecureRandom().nextBytes(bytes);
       // Calculate or store token for the following steps.
       String token = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
       // Delete password reset tokens using bound parameters rather than concatenating user input.
       db.update("DELETE FROM password_reset_tokens WHERE user_id=?", u.id);
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on db using the shown method or property.
       db.update(
         // Insert password reset tokens using bound parameters rather than concatenating user input.
         "INSERT INTO password_reset_tokens VALUES (?,?,now()+interval '20 minutes')",
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the surrounding expression with `hash(token),`.
         hash(token),
         // Pass u.id to the surrounding call or object.
         u.id
@@ -125,7 +125,7 @@ public class PasswordResetService {
       msg.setSubject("Reset your DevPulse password");
       // Update text so React refreshes the affected view.
       msg.setText(frontend + "/reset-password?token=" + token);
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on mail using the shown method or property.
       mail.send(msg);
     // Close the preceding block or object.
     });
@@ -143,7 +143,7 @@ public class PasswordResetService {
       "DELETE FROM password_reset_tokens WHERE token_hash=? AND expires_at>now() RETURNING user_id",
       // Pass UUID.class to the surrounding call or object.
       UUID.class,
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the surrounding expression with `hash(token)`.
       hash(token)
     // Close the preceding argument list.
     );
@@ -155,13 +155,13 @@ public class PasswordResetService {
       "Reset link is invalid or expired."
     // Close the preceding argument list.
     );
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on db using the shown method or property.
     db.update(
       // Supply this literal value to the surrounding call or catalogue entry.
       "UPDATE users SET password_hash=? WHERE id=?",
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on encoder using the shown method or property.
       encoder.encode(password),
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on ids using the shown method or property.
       ids.getFirst()
     // Close the preceding argument list.
     );
@@ -170,13 +170,13 @@ public class PasswordResetService {
   // Close the preceding block or object.
   }
 
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `static String hash(String value) {`.
   static String hash(String value) {
     // Start work whose failures are handled by the following catch block.
     try {
       // Return the computed result to the caller.
       return HexFormat.of().formatHex(
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on MessageDigest using the shown method or property.
         MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8))
       // Close the preceding argument list.
       );

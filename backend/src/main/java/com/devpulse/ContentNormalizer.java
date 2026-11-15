@@ -27,7 +27,7 @@ public class ContentNormalizer {
   // Reject non-web/user-info URLs; remove tracking parameters and fragments, then normalize.
   // Define this method and its inputs for the following operation.
   public String canonical(String url) {
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on URI uri = URI using the shown method or property.
     URI uri = URI.create(url);
     // Check the following condition before continuing.
     if (
@@ -35,9 +35,9 @@ public class ContentNormalizer {
       !List.of("http", "https").contains(uri.getScheme()) ||
       // Allow either this condition or the preceding alternative.
       uri.getHost() == null ||
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on uri using the shown method or property.
       uri.getUserInfo() != null
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `) throw new IllegalArgumentException("Invalid original URL");`.
     ) throw new IllegalArgumentException("Invalid original URL");
     // Calculate or store query for the following steps.
     String query = uri.getRawQuery();
@@ -47,23 +47,23 @@ public class ContentNormalizer {
       .filter(p -> !p.toLowerCase(Locale.ROOT).matches("^(utm_.*|fbclid|gclid)=.*"))
       // Apply sorted to the preceding result to build the next value.
       .sorted()
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .reduce((a, b) -> a + "&" + b)
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on  using the shown method or property.
       .orElse(null);
     // Start work whose failures are handled by the following catch block.
     try {
       // Return the newly constructed response or object to the caller.
       return new URI(
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on uri using the shown method or property.
         uri.getScheme().toLowerCase(Locale.ROOT),
         // Pass null to the surrounding call or object.
         null,
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on uri using the shown method or property.
         uri.getHost().toLowerCase(Locale.ROOT),
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on uri using the shown method or property.
         uri.getPort(),
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on uri using the shown method or property.
         uri.getPath(),
         // Pass query to the surrounding call or object.
         query,
@@ -71,9 +71,9 @@ public class ContentNormalizer {
         null
       // Close the preceding argument list.
       )
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on  using the shown method or property.
         .normalize()
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on  using the shown method or property.
         .toString();
     // Handle a failure from the preceding operation without pretending it succeeded.
     } catch (Exception e) {
@@ -88,7 +88,7 @@ public class ContentNormalizer {
   public String fingerprint(String title, String description) {
     // Return the computed result to the caller.
     return hash(
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on clean(title) using the shown method or property.
       clean(title).toLowerCase(Locale.ROOT) + "|" + clean(description).toLowerCase(Locale.ROOT)
     // Close the preceding argument list.
     );
@@ -108,7 +108,7 @@ public class ContentNormalizer {
     try {
       // Return the computed result to the caller.
       return HexFormat.of().formatHex(
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on MessageDigest using the shown method or property.
         MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8))
       // Close the preceding argument list.
       );

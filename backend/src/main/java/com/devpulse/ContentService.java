@@ -51,11 +51,11 @@ public class ContentService {
     double relevance,
     // Explanation of the personalization match.
     String why,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `Map<String, Object> repository,`.
     Map<String, Object> repository,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `Map<String, Object> release`.
     Map<String, Object> release
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `) {}`.
   ) {}
 
   // Define an immutable Page value that carries data between layers.
@@ -70,13 +70,13 @@ public class ContentService {
 
   // Define this method and its inputs for the following operation.
   public ContentService(
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `JdbcTemplate db,`.
     JdbcTemplate db,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `PreferenceService preferences,`.
     PreferenceService preferences,
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `RelevanceService relevance`.
     RelevanceService relevance
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `) {`.
   ) {
     // Store the injected db dependency or setting on this instance.
     this.db = db;
@@ -112,7 +112,7 @@ public class ContentService {
     boolean history,
     // Calculate or store since for the following steps.
     Instant since
-  // Evaluate this part of the surrounding expression using the values shown here.
+  // Continue the surrounding expression with `) {`.
   ) {
     // Check the following condition before continuing.
     if (
@@ -122,9 +122,9 @@ public class ContentService {
       size < 1 ||
       // Allow either this condition or the preceding alternative.
       size > 100 ||
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on !List using the shown method or property.
       !List.of("relevant", "latest", "important").contains(sort)
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `) throw new IllegalArgumentException("Invalid pagination or sorting");`.
     ) throw new IllegalArgumentException("Invalid pagination or sorting");
     // Load the viewer's preferences and related-topic set once for this list.
     // Calculate or store p for the following steps.
@@ -142,41 +142,41 @@ public class ContentService {
     // EXISTS filters avoid duplicate content rows and isolate saved/history ownership.
     // Check the following condition before continuing.
     if (saved) {
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on sql using the shown method or property.
       sql.append(
         // Read user saved content using bound parameters rather than concatenating user input.
         " AND EXISTS(SELECT 1 FROM user_saved_content b WHERE b.content_id=c.id AND b.user_id=?)"
       // Close the preceding argument list.
       );
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on params using the shown method or property.
       params.add(user);
     // Close the preceding block or object.
     }
     // Check the following condition before continuing.
     if (history) {
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on sql using the shown method or property.
       sql.append(
         // Read user read history using bound parameters rather than concatenating user input.
         " AND EXISTS(SELECT 1 FROM user_read_history h WHERE h.content_id=c.id AND h.user_id=?)"
       // Close the preceding argument list.
       );
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on params using the shown method or property.
       params.add(user);
     // Close the preceding block or object.
     }
     // Check the following condition before continuing.
     if (category != null && !category.isBlank()) {
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on sql using the shown method or property.
       sql.append(" AND c.category=?");
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on params using the shown method or property.
       params.add(category);
     // Close the preceding block or object.
     }
     // Check the following condition before continuing.
     if (source != null && !source.isBlank()) {
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on sql using the shown method or property.
       sql.append(" AND s.name=?");
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on params using the shown method or property.
       params.add(source);
     // Close the preceding block or object.
     }
@@ -184,9 +184,9 @@ public class ContentService {
     if (importantOnly) sql.append(" AND c.important");
     // Check the following condition before continuing.
     if (since != null) {
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on sql using the shown method or property.
       sql.append(" AND c.published_at>=?");
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on params using the shown method or property.
       params.add(java.sql.Timestamp.from(since));
     // Close the preceding block or object.
     }
@@ -195,7 +195,7 @@ public class ContentService {
     if (search != null) for (String word : search.strip().split("\\s+")) {
       // Check the following condition before continuing.
       if (!word.isBlank()) {
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on sql using the shown method or property.
         sql.append(
           // Read content technology tags using bound parameters rather than concatenating user input.
           " AND (c.title ILIKE ? OR c.description ILIKE ? OR s.name ILIKE ? OR EXISTS(SELECT 1 FROM content_technology_tags ct JOIN technologies t ON t.id=ct.technology_id WHERE ct.content_id=c.id AND t.name ILIKE ?))"
@@ -212,7 +212,7 @@ public class ContentService {
     // Close the preceding block or object.
     }
     // Candidate window is bounded to avoid unbounded external-source growth. SQL filters precede scoring.
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on sql using the shown method or property.
     sql.append(" ORDER BY c.published_at DESC LIMIT 1000");
     // Calculate or store candidates for the following steps.
     var candidates = db.queryForList(sql.toString(), params.toArray());
@@ -234,32 +234,32 @@ public class ContentService {
       case "latest" -> Comparator.comparing(Item::publishedAt).reversed();
       // Handle the important source type or sorting option.
       case "important" -> Comparator.comparing(Item::important)
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on  using the shown method or property.
         .reversed()
         // Apply thenComparing to the preceding result to build the next value.
         .thenComparing(Comparator.comparing(Item::relevance).reversed());
       // Handle values not covered by the preceding cases.
       default -> Comparator.comparing(Item::relevance)
-        // Evaluate this part of the surrounding expression using the values shown here.
+        // Continue the operation on  using the shown method or property.
         .reversed()
         // Apply thenComparing to the preceding result to build the next value.
         .thenComparing(Comparator.comparing(Item::publishedAt).reversed());
     // Close the preceding block or object.
     };
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on scored using the shown method or property.
     scored.sort(cmp);
     // Use long multiplication before clamping to avoid page*size integer overflow; total is window-local.
     // Calculate or store start for the following steps.
     int start = (int) Math.min((long) page * size, scored.size());
     // Return the newly constructed response or object to the caller.
     return new Page(
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on scored using the shown method or property.
       scored.subList(start, Math.min(start + size, scored.size())),
       // Pass page to the surrounding call or object.
       page,
       // Pass size to the surrounding call or object.
       size,
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on scored using the shown method or property.
       scored.size()
     // Close the preceding argument list.
     );
@@ -287,17 +287,17 @@ public class ContentService {
     double score = relevance.score(
       // Pass tags to the surrounding call or object.
       tags,
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on row using the shown method or property.
       row.get("title") + " " + row.get("description"),
       // Pass date to the surrounding call or object.
       date,
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on (boolean) row using the shown method or property.
       (boolean) row.get("important"),
       // Pass p to the surrounding call or object.
       p,
       // Pass related to the surrounding call or object.
       related,
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on Instant using the shown method or property.
       Instant.now()
     // Close the preceding argument list.
     );
@@ -313,21 +313,21 @@ public class ContentService {
     return new Item(
       // Pass id to the surrounding call or object.
       id,
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on (String) row using the shown method or property.
       (String) row.get("title"),
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on (String) row using the shown method or property.
       (String) row.get("description"),
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on (String) row using the shown method or property.
       (String) row.get("source_name"),
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on (String) row using the shown method or property.
       (String) row.get("canonical_url"),
       // Pass date to the surrounding call or object.
       date,
       // Pass tags to the surrounding call or object.
       tags,
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on (String) row using the shown method or property.
       (String) row.get("category"),
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the operation on (boolean) row using the shown method or property.
       (boolean) row.get("important"),
       // Pass false to the surrounding call or object.
       false,
@@ -335,7 +335,7 @@ public class ContentService {
       score,
       // Pass why to the surrounding call or object.
       why,
-      // Evaluate this part of the surrounding expression using the values shown here.
+      // Continue the surrounding expression with `first(`.
       first(
         // Read github repositories using bound parameters rather than concatenating user input.
         "SELECT full_name,language,stars,forks,updated_at FROM github_repositories WHERE content_id=?",
@@ -383,9 +383,9 @@ public class ContentService {
   @Transactional
   // Define this method and its inputs for the following operation.
   public void save(UUID user, UUID id) {
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `detail(user, id);`.
     detail(user, id);
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on db using the shown method or property.
     db.update(
       // Insert user saved content using bound parameters rather than concatenating user input; duplicate-key handling makes this write safe to repeat.
       "INSERT INTO user_saved_content(user_id,content_id) VALUES (?,?) ON CONFLICT DO NOTHING",
@@ -438,9 +438,9 @@ public class ContentService {
   // Reopening updates viewed_at instead of creating a duplicate history entry.
   // Define this method and its inputs for the following operation.
   public void viewed(UUID user, UUID id) {
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the surrounding expression with `detail(user, id);`.
     detail(user, id);
-    // Evaluate this part of the surrounding expression using the values shown here.
+    // Continue the operation on db using the shown method or property.
     db.update(
       // Insert user read history using bound parameters rather than concatenating user input; duplicate-key handling makes this write safe to repeat.
       "INSERT INTO user_read_history(user_id,content_id) VALUES (?,?) ON CONFLICT(user_id,content_id) DO UPDATE SET viewed_at=now()",
