@@ -11,3 +11,4 @@
 - [ ] Production hosting — requires a separate Java-capable deployment, not supplied by Lovable hosting.
 - [ ] SMTP delivery verification — requires externally configured mail credentials and explicit activation.
 - [ ] Docker execution verification — Docker is unavailable in this sandbox; configuration and Java packaging were checked separately.
+- [x] AI "Ask the Code Flow" page grounded in the documented flow
