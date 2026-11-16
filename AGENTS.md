@@ -37,3 +37,4 @@ use the editor.
 - Java persistence uses JPA repositories for users/content and parameterized JDBC for relational joins; controllers expose DTOs, never entities.
 - Authenticate Java requests with revocable HttpOnly JWT cookies and fresh CSRF tokens; keep role assignment separate and administrator-only at the database boundary.
 - Never retain backend/target build artifacts in the project after testing; the platform manages ignore rules and binary output exceeds repository limits.
+- Explain request routing: AI ask page grounded in docs/CODE_FLOW.md lives at /ask; keep prompts and LOVABLE_API_KEY server-side in src/lib/ai/*.server.ts.
