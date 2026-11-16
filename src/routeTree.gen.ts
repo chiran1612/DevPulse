@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AskRouteImport } from './routes/ask'
 import { Route as DigestRouteImport } from './routes/digest'
 import { Route as GithubRouteImport } from './routes/github'
 import { Route as HistoryRouteImport } from './routes/history'
@@ -21,10 +22,16 @@ import { Route as SecurityRouteImport } from './routes/security'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TechnologiesRouteImport } from './routes/technologies'
 import { Route as TutorialsRouteImport } from './routes/tutorials'
+import { Route as ApiCodeFlowChatRouteImport } from './routes/api/code-flow-chat'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AskRoute = AskRouteImport.update({
+  id: '/ask',
+  path: '/ask',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DigestRoute = DigestRouteImport.update({
@@ -82,9 +89,15 @@ const TutorialsRoute = TutorialsRouteImport.update({
   path: '/tutorials',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCodeFlowChatRoute = ApiCodeFlowChatRouteImport.update({
+  id: '/api/code-flow-chat',
+  path: '/api/code-flow-chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ask': typeof AskRoute
   '/digest': typeof DigestRoute
   '/github': typeof GithubRoute
   '/history': typeof HistoryRoute
@@ -96,9 +109,11 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRoute
   '/technologies': typeof TechnologiesRoute
   '/tutorials': typeof TutorialsRoute
+  '/api/code-flow-chat': typeof ApiCodeFlowChatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ask': typeof AskRoute
   '/digest': typeof DigestRoute
   '/github': typeof GithubRoute
   '/history': typeof HistoryRoute
@@ -110,10 +125,12 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/technologies': typeof TechnologiesRoute
   '/tutorials': typeof TutorialsRoute
+  '/api/code-flow-chat': typeof ApiCodeFlowChatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ask': typeof AskRoute
   '/digest': typeof DigestRoute
   '/github': typeof GithubRoute
   '/history': typeof HistoryRoute
@@ -125,11 +142,13 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRoute
   '/technologies': typeof TechnologiesRoute
   '/tutorials': typeof TutorialsRoute
+  '/api/code-flow-chat': typeof ApiCodeFlowChatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/ask'
     | '/digest'
     | '/github'
     | '/history'
@@ -141,9 +160,11 @@ export interface FileRouteTypes {
     | '/settings'
     | '/technologies'
     | '/tutorials'
+    | '/api/code-flow-chat'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/ask'
     | '/digest'
     | '/github'
     | '/history'
@@ -155,9 +176,11 @@ export interface FileRouteTypes {
     | '/settings'
     | '/technologies'
     | '/tutorials'
+    | '/api/code-flow-chat'
   id:
     | '__root__'
     | '/'
+    | '/ask'
     | '/digest'
     | '/github'
     | '/history'
@@ -169,10 +192,12 @@ export interface FileRouteTypes {
     | '/settings'
     | '/technologies'
     | '/tutorials'
+    | '/api/code-flow-chat'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AskRoute: typeof AskRoute
   DigestRoute: typeof DigestRoute
   GithubRoute: typeof GithubRoute
   HistoryRoute: typeof HistoryRoute
@@ -184,6 +209,7 @@ export interface RootRouteChildren {
   SettingsRoute: typeof SettingsRoute
   TechnologiesRoute: typeof TechnologiesRoute
   TutorialsRoute: typeof TutorialsRoute
+  ApiCodeFlowChatRoute: typeof ApiCodeFlowChatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -193,6 +219,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ask': {
+      id: '/ask'
+      path: '/ask'
+      fullPath: '/ask'
+      preLoaderRoute: typeof AskRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/digest': {
@@ -272,11 +305,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TutorialsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/code-flow-chat': {
+      id: '/api/code-flow-chat'
+      path: '/api/code-flow-chat'
+      fullPath: '/api/code-flow-chat'
+      preLoaderRoute: typeof ApiCodeFlowChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AskRoute: AskRoute,
   DigestRoute: DigestRoute,
   GithubRoute: GithubRoute,
   HistoryRoute: HistoryRoute,
@@ -288,6 +329,7 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsRoute: SettingsRoute,
   TechnologiesRoute: TechnologiesRoute,
   TutorialsRoute: TutorialsRoute,
+  ApiCodeFlowChatRoute: ApiCodeFlowChatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
