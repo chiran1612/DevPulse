@@ -33,6 +33,9 @@ app:
   github-token: ${GITHUB_TOKEN:}
   mail-enabled: ${MAIL_ENABLED:false}
   mail-from: ${MAIL_FROM:}
+  demo-user:
+    # Local demo sign-in is off by default; only application-local.yml enables it.
+    enabled: ${DEMO_USER_ENABLED:false}
 springdoc:
   swagger-ui:
     path: /swagger-ui.html

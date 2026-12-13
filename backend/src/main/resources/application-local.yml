@@ -1,3 +1,6 @@
 # Local HTTP only; do not enable this profile in production.
 app:
   cookie-secure: false
+  demo-user:
+    # Public demo account for local sign-in; set DEMO_USER_ENABLED=false to skip it.
+    enabled: ${DEMO_USER_ENABLED:true}

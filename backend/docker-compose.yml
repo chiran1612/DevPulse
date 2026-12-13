@@ -18,6 +18,8 @@ services:
     ports:
       - "8090:8090"
     environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-local}
+      DEMO_USER_ENABLED: ${DEMO_USER_ENABLED:-true}
       DATABASE_URL: jdbc:postgresql://postgres:5432/devpulse
       DATABASE_USER: ${DATABASE_USER:-devpulse}
       DATABASE_PASSWORD: ${DATABASE_PASSWORD:?Set DATABASE_PASSWORD}

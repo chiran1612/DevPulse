@@ -23,7 +23,18 @@ bun install
 bun run dev -- --port 8080
 ```
 
-Open `http://localhost:8080`. Register, select technologies, and wait for ingestion. The first scheduled run starts approximately 15 seconds after the backend starts. No articles are seeded by migrations.
+Open `http://localhost:8080`. Register, select technologies, and wait for ingestion, or sign in with the local demo account below. The first scheduled run starts approximately 15 seconds after the backend starts. No articles are seeded by migrations.
+
+### Local demo account
+
+Docker Compose activates the `local` Spring profile, which creates one demo account at startup when it does not already exist:
+
+- Email: `demo@devpulse.local`
+- Password: `DevPulseDemo123!`
+
+The account is always `USER`, never `ADMIN`. It starts with `related` discovery, `Intermediate` experience, and Java/Spring Boot/React preferences, with Spring Boot as the only priority. The password is intentionally public and is only appropriate for local development.
+
+Seeding happens after Flyway and checks the normalized email first, so restarts and rebuilds do not create duplicate users, roles, settings, or preferences. It is not a Flyway migration. Without an explicit override, the default and production profiles never create the account. To skip it under the `local` profile, set `DEMO_USER_ENABLED=false` (or `app.demo-user.enabled=false`) in the backend environment; `backend/.env.example` lists the commented switch.
 
 ### Run Java without Docker
 

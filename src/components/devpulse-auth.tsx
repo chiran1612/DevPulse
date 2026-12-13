@@ -20,10 +20,12 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
   // reset is route-controlled; mode switches the normal account form without leaving the page.
   // Create mode state and its setMode updater; the argument is the initial value.
   const [mode, setMode] = useState<"login" | "register" | "forgot">(reset ? "forgot" : "login");
+  // The local backend seeds this account only with the local Spring profile.
+  // import.meta.env.DEV is replaced at build time, so production has no demo credentials.
   // Create email state and its setEmail updater; the argument is the initial value.
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(import.meta.env.DEV && !reset ? "demo@devpulse.local" : "");
   // Create password state and its setPassword updater; the argument is the initial value.
-  const [password, setPassword] = useState("");
+  const [password, setPassword] = useState(import.meta.env.DEV && !reset ? "DevPulseDemo123!" : "");
   // busy prevents repeat submissions; message displays either a service response or a caught error.
   // Create message state and its setMessage updater; the argument is the initial value.
   const [message, setMessage] = useState("");
@@ -142,6 +144,15 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
             }}
           // Close the preceding argument list.
           >
+            {/* Vite removes this dev-only hint and the prefilled credentials from production. */}
+            {import.meta.env.DEV && !reset && mode === "login" && (
+              // Render p for this part of the workspace.
+              <p className="text-[10px] text-muted-foreground mb-5">
+                {/* Display this label or explanatory text in the current view. */}
+                Local demo: demo@devpulse.local
+              {/* Close the p element. */}
+              </p>
+            )}
             {/* Require this condition as well as the preceding condition. */}
             {!reset && (
               // Render label for this part of the workspace.
