@@ -1,8 +1,8 @@
 // Place this class in the DevPulse package so Spring can discover it.
 package com.devpulse;
 
-// Import com.fasterxml.jackson.databind.JsonNode for use in this class.
-import com.fasterxml.jackson.databind.JsonNode;
+// Import tools.jackson.databind.JsonNode for use in this class.
+import tools.jackson.databind.JsonNode;
 // Import com.rometools.rome.io.SyndFeedInput for use in this class.
 import com.rometools.rome.io.SyndFeedInput;
 // Import java.io.StringReader for use in this class.

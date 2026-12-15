@@ -16,7 +16,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 // Validate or bind the following value using SpringBootApplication.
 @SpringBootApplication(
   // Continue the operation on exclude = org using the shown method or property.
-  exclude = org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration.class
+  exclude = org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration.class
 // Close the preceding argument list.
 )
 // Enable the annotated ingestion and weekly-digest jobs.

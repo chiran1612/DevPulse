@@ -1,8 +1,8 @@
 // Place this class in the DevPulse package so Spring can discover it.
 package com.devpulse;
 
-// Import com.fasterxml.jackson.databind.* for use in this class.
-import com.fasterxml.jackson.databind.*;
+// Import tools.jackson.databind.* for use in this class.
+import tools.jackson.databind.*;
 // Import java.io.IOException for use in this class.
 import java.io.IOException;
 // Import java.net.* for use in this class.
