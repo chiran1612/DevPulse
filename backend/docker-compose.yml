@@ -29,6 +29,8 @@ services:
       COOKIE_SECURE: ${COOKIE_SECURE:-true}
       INGESTION_ENABLED: ${INGESTION_ENABLED:-true}
       GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2}
       MAIL_ENABLED: ${MAIL_ENABLED:-false}
       SMTP_HOST: ${SMTP_HOST:-localhost}
       SMTP_PORT: ${SMTP_PORT:-587}
