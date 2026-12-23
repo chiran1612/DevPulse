@@ -1,5 +1,5 @@
 // Import the types and helpers from react.
-import { GitBranch } from "lucide-react";
+import { Bot, GitBranch } from "lucide-react";
 import { useEffect, useState, type ElementType } from "react";
 // Import the helpers from @tanstack/react-router.
 import { Link } from "@tanstack/react-router";
@@ -136,6 +136,8 @@ const routes = [
   { title: "Saved", path: "/saved", icon: Bookmark },
   // Opens the AI guide that explains the documented request flow.
   { title: "Ask the Code Flow", path: "/ask", icon: GitBranch },
+  // Opens the local Ollama chat interface.
+  { title: "AI Chat", path: "/chat", icon: Bot },
 // Continue the surrounding expression with `] as const;`.
 ] as const;
 // Calculate or store tech symbols for the following steps.

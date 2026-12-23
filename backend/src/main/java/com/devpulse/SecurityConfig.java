@@ -83,8 +83,17 @@ public class SecurityConfig {
     return http
       // Continue the operation on  using the shown method or property.
       .cors(c -> c.configurationSource(source))
-      // Validate cookie-authenticated writes using the echoed CSRF token.
-      .csrf(c -> c.csrfTokenRepository(csrf).csrfTokenRequestHandler(requestHandler))
+      // Validate cookie-authenticated writes using the echoed CSRF token; exempt the chat SSE
+      // endpoint because SSE is same-origin only and the JWT cookie already authenticates it.
+      .csrf(c ->
+        c
+          // Store the CSRF token in a cookie so the browser can read and echo it.
+          .csrfTokenRepository(csrf)
+          // Use the attribute-based handler to resolve the token from the request.
+          .csrfTokenRequestHandler(requestHandler)
+          // Exempt the chat endpoint: SSE is same-origin only, so CSRF adds no value here.
+          .ignoringRequestMatchers("/api/v1/chat")
+      )
       // Disable servlet login sessions because DevPulse uses revocable JWT cookies.
       .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
       // Rule order matters: public auth paths first, ADMIN paths next, authenticated everything else.

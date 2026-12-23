@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AskRouteImport } from './routes/ask'
+import { Route as ChatRouteImport } from './routes/chat'
 import { Route as DigestRouteImport } from './routes/digest'
 import { Route as GithubRouteImport } from './routes/github'
 import { Route as HistoryRouteImport } from './routes/history'
@@ -23,6 +24,7 @@ import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TechnologiesRouteImport } from './routes/technologies'
 import { Route as TutorialsRouteImport } from './routes/tutorials'
 import { Route as ApiCodeFlowChatRouteImport } from './routes/api/code-flow-chat'
+import { Route as ApiOllamaChatRouteImport } from './routes/api/ollama-chat'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -32,6 +34,11 @@ const IndexRoute = IndexRouteImport.update({
 const AskRoute = AskRouteImport.update({
   id: '/ask',
   path: '/ask',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChatRoute = ChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DigestRoute = DigestRouteImport.update({
@@ -94,10 +101,16 @@ const ApiCodeFlowChatRoute = ApiCodeFlowChatRouteImport.update({
   path: '/api/code-flow-chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiOllamaChatRoute = ApiOllamaChatRouteImport.update({
+  id: '/api/ollama-chat',
+  path: '/api/ollama-chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ask': typeof AskRoute
+  '/chat': typeof ChatRoute
   '/digest': typeof DigestRoute
   '/github': typeof GithubRoute
   '/history': typeof HistoryRoute
@@ -110,10 +123,12 @@ export interface FileRoutesByFullPath {
   '/technologies': typeof TechnologiesRoute
   '/tutorials': typeof TutorialsRoute
   '/api/code-flow-chat': typeof ApiCodeFlowChatRoute
+  '/api/ollama-chat': typeof ApiOllamaChatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ask': typeof AskRoute
+  '/chat': typeof ChatRoute
   '/digest': typeof DigestRoute
   '/github': typeof GithubRoute
   '/history': typeof HistoryRoute
@@ -126,11 +141,13 @@ export interface FileRoutesByTo {
   '/technologies': typeof TechnologiesRoute
   '/tutorials': typeof TutorialsRoute
   '/api/code-flow-chat': typeof ApiCodeFlowChatRoute
+  '/api/ollama-chat': typeof ApiOllamaChatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/ask': typeof AskRoute
+  '/chat': typeof ChatRoute
   '/digest': typeof DigestRoute
   '/github': typeof GithubRoute
   '/history': typeof HistoryRoute
@@ -143,12 +160,14 @@ export interface FileRoutesById {
   '/technologies': typeof TechnologiesRoute
   '/tutorials': typeof TutorialsRoute
   '/api/code-flow-chat': typeof ApiCodeFlowChatRoute
+  '/api/ollama-chat': typeof ApiOllamaChatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/ask'
+    | '/chat'
     | '/digest'
     | '/github'
     | '/history'
@@ -161,10 +180,12 @@ export interface FileRouteTypes {
     | '/technologies'
     | '/tutorials'
     | '/api/code-flow-chat'
+    | '/api/ollama-chat'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/ask'
+    | '/chat'
     | '/digest'
     | '/github'
     | '/history'
@@ -177,10 +198,12 @@ export interface FileRouteTypes {
     | '/technologies'
     | '/tutorials'
     | '/api/code-flow-chat'
+    | '/api/ollama-chat'
   id:
     | '__root__'
     | '/'
     | '/ask'
+    | '/chat'
     | '/digest'
     | '/github'
     | '/history'
@@ -193,11 +216,13 @@ export interface FileRouteTypes {
     | '/technologies'
     | '/tutorials'
     | '/api/code-flow-chat'
+    | '/api/ollama-chat'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AskRoute: typeof AskRoute
+  ChatRoute: typeof ChatRoute
   DigestRoute: typeof DigestRoute
   GithubRoute: typeof GithubRoute
   HistoryRoute: typeof HistoryRoute
@@ -210,6 +235,7 @@ export interface RootRouteChildren {
   TechnologiesRoute: typeof TechnologiesRoute
   TutorialsRoute: typeof TutorialsRoute
   ApiCodeFlowChatRoute: typeof ApiCodeFlowChatRoute
+  ApiOllamaChatRoute: typeof ApiOllamaChatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -226,6 +252,13 @@ declare module '@tanstack/react-router' {
       path: '/ask'
       fullPath: '/ask'
       preLoaderRoute: typeof AskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chat': {
+      id: '/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof ChatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/digest': {
@@ -312,12 +345,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCodeFlowChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/ollama-chat': {
+      id: '/api/ollama-chat'
+      path: '/api/ollama-chat'
+      fullPath: '/api/ollama-chat'
+      preLoaderRoute: typeof ApiOllamaChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AskRoute: AskRoute,
+  ChatRoute: ChatRoute,
   DigestRoute: DigestRoute,
   GithubRoute: GithubRoute,
   HistoryRoute: HistoryRoute,
@@ -330,6 +371,7 @@ const rootRouteChildren: RootRouteChildren = {
   TechnologiesRoute: TechnologiesRoute,
   TutorialsRoute: TutorialsRoute,
   ApiCodeFlowChatRoute: ApiCodeFlowChatRoute,
+  ApiOllamaChatRoute: ApiOllamaChatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
