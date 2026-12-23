@@ -36,7 +36,9 @@
  </dependencies>
  <build><plugins><plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId>
    <configuration>
-     <envFile>.env</envFile>
+     <profiles>
+       <profile>local</profile>
+     </profiles>
    </configuration>
  </plugin></plugins></build>
 </project>
