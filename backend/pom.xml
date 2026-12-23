@@ -34,5 +34,9 @@
   <!-- Spring AI -->
   <dependency><groupId>org.springframework.ai</groupId><artifactId>spring-ai-starter-model-ollama</artifactId></dependency>
  </dependencies>
- <build><plugins><plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId></plugin></plugins></build>
+ <build><plugins><plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId>
+   <configuration>
+     <envFile>.env</envFile>
+   </configuration>
+ </plugin></plugins></build>
 </project>
