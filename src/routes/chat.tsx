@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useRef, useEffect } from "react";
+import { useMutation } from "@tanstack/react-query";
 import { ArrowLeft, Bot, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { apiOrigin } from "@/lib/spring-api";
@@ -34,38 +35,17 @@ const suggestions = [
 function ChatPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
-  const [streaming, setStreaming] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
-
-  // Auto-scroll to the bottom whenever messages update or streaming state changes.
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, streaming]);
-
-  async function sendMessage(text: string) {
-    const trimmed = text.trim();
-    if (!trimmed || streaming) return;
-
-    // Snapshot the current messages as history before appending the new user turn.
-    const historySnapshot = messages.map((m) => ({ role: m.role, content: m.content }));
-
-    // Append the user message immediately so the UI feels responsive.
-    const userMsg: ChatMessage = {
-      id: crypto.randomUUID(),
-      role: "user",
-      content: trimmed,
-    };
-    setMessages((prev) => [...prev, userMsg]);
-    setInput("");
-    setStreaming(true);
-    setError(null);
-
-    // Reserve a slot for the assistant reply; content will grow as tokens arrive.
-    const assistantId = crypto.randomUUID();
-    setMessages((prev) => [...prev, { id: assistantId, role: "assistant", content: "" }]);
-
-    try {
+  const sendMutation = useMutation({
+    mutationFn: async ({
+      text,
+      history,
+      assistantId,
+    }: {
+      text: string;
+      history: { role: ChatMessage["role"]; content: string }[];
+      assistantId: string;
+    }) => {
       console.log("[chat] apiOrigin:", apiOrigin);
       console.log("[chat] sending to:", `${apiOrigin}/api/v1/chat`);
 
@@ -73,33 +53,25 @@ function ChatPage() {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: trimmed, history: historySnapshot }),
+        body: JSON.stringify({ message: text, history }),
       });
 
       console.log("[chat] response status:", response.status);
 
       if (!response.ok) {
-        let msg = "The request could not be completed.";
+        let message = "The request could not be completed.";
         try {
-          const err = (await response.json()) as { error?: string; message?: string };
-          if (err.error) msg = err.error;
-          else if (err.message) msg = err.message;
+          const error = (await response.json()) as { error?: string; message?: string };
+          if (error.error) message = error.error;
+          else if (error.message) message = error.message;
         } catch {
-          // Ignore parse failure.
+          // Use the generic message when the response body is not valid JSON.
         }
-        setError(msg);
-        // Remove the empty assistant placeholder on failure.
-        setMessages((prev) => prev.filter((m) => m.id !== assistantId));
-        return;
+        throw new Error(message);
       }
 
-      // Read the SSE stream and append tokens to the assistant message.
       const reader = response.body?.getReader();
-      if (!reader) {
-        setError("No response body received.");
-        setMessages((prev) => prev.filter((m) => m.id !== assistantId));
-        return;
-      }
+      if (!reader) throw new Error("No response body received.");
 
       const decoder = new TextDecoder();
       let buffer = "";
@@ -110,36 +82,67 @@ function ChatPage() {
 
         buffer += decoder.decode(value, { stream: true });
 
-        // SSE lines are separated by "\n". Process all complete lines in the buffer.
         const lines = buffer.split("\n");
-        // The last element may be an incomplete line; keep it in the buffer.
         buffer = lines.pop() ?? "";
 
         for (const line of lines) {
-          // Skip blank lines (SSE event separators) and "event:" lines.
-          if (line.startsWith("event:")) continue;
-          if (!line.startsWith("data:")) continue;
+          if (line.startsWith("event:") || !line.startsWith("data:")) continue;
 
-          const token = line.slice(5); // Strip the "data:" prefix.
-
-          // Append the token to the assistant message content.
+          const token = line.slice(5);
           setMessages((prev) =>
-            prev.map((m) =>
-              m.id === assistantId ? { ...m, content: m.content + token } : m,
+            prev.map((message) =>
+              message.id === assistantId
+                ? { ...message, content: message.content + token }
+                : message,
             ),
           );
         }
       }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "An unexpected error occurred.");
-      setMessages((prev) => prev.filter((m) => m.id !== assistantId));
-    } finally {
-      setStreaming(false);
-    }
+    },
+    onError: (_error, { assistantId }) => {
+      setMessages((prev) => prev.filter((message) => message.id !== assistantId));
+    },
+  });
+  const isPending = sendMutation.isPending;
+
+  // Auto-scroll to the bottom whenever messages update or the mutation is pending.
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, isPending]);
+
+  function sendMessage(text: string) {
+    const trimmed = text.trim();
+    if (!trimmed || isPending) return;
+
+    // Snapshot the current messages as history before appending the new user turn.
+    const history = messages.map((message) => ({
+      role: message.role,
+      content: message.content,
+    }));
+
+    // Append the user message immediately so the UI feels responsive.
+    const userMsg: ChatMessage = {
+      id: crypto.randomUUID(),
+      role: "user",
+      content: trimmed,
+    };
+    setMessages((prev) => [...prev, userMsg]);
+    setInput("");
+
+    // Reserve a slot for the assistant reply; content will grow as tokens arrive.
+    const assistantId = crypto.randomUUID();
+    setMessages((prev) => [...prev, { id: assistantId, role: "assistant", content: "" }]);
+    sendMutation.mutate({ text: trimmed, history, assistantId });
   }
 
+  const error =
+    sendMutation.error instanceof Error
+      ? sendMutation.error.message
+      : sendMutation.error
+        ? "An unexpected error occurred."
+        : null;
   const isLastMessageStreaming =
-    streaming && messages.length > 0 && messages[messages.length - 1]?.role === "assistant";
+    isPending && messages.length > 0 && messages[messages.length - 1]?.role === "assistant";
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -167,7 +170,7 @@ function ChatPage() {
         {/* Message area */}
         <main className="flex-1 space-y-5 pb-4">
           {/* Suggestion chips shown when no conversation has started */}
-          {messages.length === 0 && !streaming && (
+          {messages.length === 0 && !isPending && (
             <div className="grid gap-2 sm:grid-cols-2">
               {suggestions.map((s) => (
                 <button
@@ -191,12 +194,12 @@ function ChatPage() {
               </div>
             ) : (
               <div key={m.id} className="whitespace-pre-wrap text-sm leading-relaxed">
-                {m.content === "" && isLastMessageStreaming && m.id === messages[messages.length - 1]?.id ? (
+                {m.content === "" &&
+                isLastMessageStreaming &&
+                m.id === messages[messages.length - 1]?.id ? (
                   <span className="animate-pulse text-muted-foreground">...</span>
                 ) : (
-                  m.content || (
-                    <span className="text-muted-foreground">Thinking…</span>
-                  )
+                  m.content || <span className="text-muted-foreground">Thinking…</span>
                 )}
               </div>
             ),
@@ -236,13 +239,13 @@ function ChatPage() {
             rows={2}
             placeholder="Ask anything about software development…"
             aria-label="Your message"
-            disabled={streaming}
+            disabled={isPending}
             className="flex-1 resize-none bg-transparent px-2 py-1 text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:opacity-60"
           />
           <Button
             type="submit"
             aria-label="Send"
-            disabled={!input.trim() || streaming}
+            disabled={!input.trim() || isPending}
             size="icon"
             className="shrink-0"
           >
