@@ -24,10 +24,10 @@ export const getRouter = () => {
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
     // Define the default preload stale time field, callback, or option in this contract.
     defaultPreloadStaleTime: 0,
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   });
 
   // Return the computed result to the caller.
   return router;
-// Close the preceding block or object.
+  // Close the preceding block or object.
 };

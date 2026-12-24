@@ -21,11 +21,11 @@ export const Route = createFileRoute("/reset-password")({
       { property: "og:type", content: "website" },
       // Set the meta option in this object.
       { name: "twitter:card", content: "summary_large_image" },
-    // Close the preceding list.
+      // Close the preceding list.
     ],
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   }),
   // Define the component field, callback, or option in this contract.
   component: () => <AccountForm reset />,
-// Close the preceding block or object.
+  // Close the preceding block or object.
 });

@@ -37,11 +37,11 @@ export interface ContentItem {
     forks?: number;
     // Repository update timestamp supplied by GitHub.
     updated_at?: string;
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   };
   // Define the release field, callback, or option in this contract.
   release?: { technology?: string; version?: string };
-// Close the preceding block or object.
+  // Close the preceding block or object.
 }
 // Deliberately illustrative: no fabricated dates, versions, scores or repository metrics.
 // Define the sample content field, callback, or option in this contract.
@@ -68,7 +68,7 @@ export const sampleContent: ContentItem[] = [
     important: true,
     // Explicitly marks illustrative content so it is not mistaken for live news.
     demo: true,
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   },
   // Begin the next record or block.
   {
@@ -92,7 +92,7 @@ export const sampleContent: ContentItem[] = [
     important: true,
     // Explicitly marks illustrative content so it is not mistaken for live news.
     demo: true,
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   },
   // Begin the next record or block.
   {
@@ -116,7 +116,7 @@ export const sampleContent: ContentItem[] = [
     important: false,
     // Explicitly marks illustrative content so it is not mistaken for live news.
     demo: true,
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   },
   // Begin the next record or block.
   {
@@ -140,7 +140,7 @@ export const sampleContent: ContentItem[] = [
     important: false,
     // Explicitly marks illustrative content so it is not mistaken for live news.
     demo: true,
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   },
   // Begin the next record or block.
   {
@@ -164,7 +164,7 @@ export const sampleContent: ContentItem[] = [
     important: false,
     // Explicitly marks illustrative content so it is not mistaken for live news.
     demo: true,
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   },
   // Begin the next record or block.
   {
@@ -188,9 +188,9 @@ export const sampleContent: ContentItem[] = [
     important: false,
     // Explicitly marks illustrative content so it is not mistaken for live news.
     demo: true,
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   },
-// Close the preceding list.
+  // Close the preceding list.
 ];
 // Catalogue used by the preview/editor. The Java catalogue is seeded separately through Flyway metadata.
 // Define the technology categories field, callback, or option in this contract.
@@ -213,7 +213,7 @@ export const technologyCategories: Record<string, string[]> = {
     "C#",
     // Set the programming languages option in this object.
     "Rust",
-  // Close the preceding list.
+    // Close the preceding list.
   ],
   // Define the backend field, callback, or option in this contract.
   Backend: [
@@ -237,7 +237,7 @@ export const technologyCategories: Record<string, string[]> = {
     "REST APIs",
     // Set the backend option in this object.
     "GraphQL",
-  // Close the preceding list.
+    // Close the preceding list.
   ],
   // Define the databases field, callback, or option in this contract.
   Databases: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Elasticsearch"],
@@ -259,9 +259,9 @@ export const technologyCategories: Record<string, string[]> = {
     "Performance Engineering",
     // Set the architecture option in this object.
     "Application Security",
-  // Close the preceding list.
+    // Close the preceding list.
   ],
-// Close the preceding block or object.
+  // Close the preceding block or object.
 };
 // Sample-only filtering: AND between filters and between search words; a word can match any text field.
 // Live filtering and scoring happen in ContentService/RelevanceService, not this helper.
@@ -281,9 +281,9 @@ export function filterContent(
     category?: string;
     // IDs of bookmarked items, shared across pages.
     saved?: string[] | undefined;
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   },
-// Continue the surrounding expression with `) {`.
+  // Continue the surrounding expression with `) {`.
 ) {
   // Calculate or store words for the following steps.
   const words = options.search.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -298,25 +298,26 @@ export function filterContent(
       // Require this condition as well as the preceding condition.
       (!options.saved || options.saved.includes(item.id)) &&
       // Define the callback used by the surrounding render or operation.
-      words.every((word) =>
-        // Continue the operation on `${item using the shown method or property.
-        `${item.title} ${item.description} ${item.tags.join(" ")} ${item.source}`
-          // Continue the operation on  using the shown method or property.
-          .toLowerCase()
-          // Apply includes to the preceding result to build the next value.
-          .includes(word),
-      // Close the preceding argument list.
+      words.every(
+        (word) =>
+          // Continue the operation on `${item using the shown method or property.
+          `${item.title} ${item.description} ${item.tags.join(" ")} ${item.source}`
+            // Continue the operation on  using the shown method or property.
+            .toLowerCase()
+            // Apply includes to the preceding result to build the next value.
+            .includes(word),
+        // Close the preceding argument list.
       ),
-  // Close the preceding argument list.
+    // Close the preceding argument list.
   );
-// Close the preceding block or object.
+  // Close the preceding block or object.
 }
 // Return a new array so React detects the update; existing IDs are removed, missing IDs are appended.
 // Define toggleSaved and the inputs used by this part of the application.
 export function toggleSaved(saved: string[], id: string) {
   // Return the computed result to the caller.
   return saved.includes(id) ? saved.filter((value) => value !== id) : [...saved, id];
-// Close the preceding block or object.
+  // Close the preceding block or object.
 }
 
 /** Contract for the future independently hosted service. No credentials or private keys belong here. */
@@ -332,7 +333,7 @@ export interface DevPulsePreferences {
   discovery: "strict" | "related" | "explore";
   // Custom terms used to match relevant content.
   keywords: string[];
-// Close the preceding block or object.
+  // Close the preceding block or object.
 }
 // Continue the surrounding expression with `export const apiPaths = {`.
 export const apiPaths = {
@@ -350,5 +351,5 @@ export const apiPaths = {
   releases: "/api/v1/releases",
   // Define the weekly digest field, callback, or option in this contract.
   weeklyDigest: "/api/v1/digests/weekly",
-// Continue the surrounding expression with `} as const;`.
+  // Continue the surrounding expression with `} as const;`.
 } as const;

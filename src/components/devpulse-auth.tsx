@@ -46,7 +46,7 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
           <Activity className="brand-mark" />
           {/* Display this label or explanatory text in the current view. */}
           DevPulse<span className="text-primary">.</span>
-        {/* Close the Link element. */}
+          {/* Close the Link element. */}
         </Link>
         {/* Render div for this part of the workspace. */}
         <div className="eyebrow">Your personal intelligence hub</div>
@@ -54,19 +54,19 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
         <h1 className="page-title">
           {/* Insert the value or conditional result of reset into this view. */}
           {reset
-            // Use this value when the preceding condition is true.
-            ? "Choose a new password"
-            // Use this value when the preceding condition is false.
-            : mode === "register"
-              // Use this value when the preceding condition is true.
-              ? "Create your account"
-              // Use this value when the preceding condition is false.
-              : mode === "forgot"
-                // Use this value when the preceding condition is true.
-                ? "Reset your password"
-                // Use this value when the preceding condition is false.
-                : "Welcome back"}
-        {/* Close the h1 element. */}
+            ? // Use this value when the preceding condition is true.
+              "Choose a new password"
+            : // Use this value when the preceding condition is false.
+              mode === "register"
+              ? // Use this value when the preceding condition is true.
+                "Create your account"
+              : // Use this value when the preceding condition is false.
+                mode === "forgot"
+                ? // Use this value when the preceding condition is true.
+                  "Reset your password"
+                : // Use this value when the preceding condition is false.
+                  "Welcome back"}
+          {/* Close the h1 element. */}
         </h1>
         {/* Render p for this part of the workspace. */}
         <p className="page-subtitle mb-7">Less noise. More signal. A workspace for your stack.</p>
@@ -78,7 +78,7 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
             <p className="page-subtitle">
               {/* Display this label or explanatory text in the current view. */}
               The Java service has not been connected to this preview.
-            {/* Close the p element. */}
+              {/* Close the p element. */}
             </p>
             {/* Render Button for this part of the workspace. */}
             <Button variant="outline" asChild className="mt-5">
@@ -88,14 +88,14 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
                 Return to preview
                 {/* Render ArrowRight for this part of the workspace. */}
                 <ArrowRight />
-              {/* Close the Link element. */}
+                {/* Close the Link element. */}
               </Link>
-            {/* Close the Button element. */}
+              {/* Close the Button element. */}
             </Button>
-          {/* Render or close the displayed element in this part of the page. */}
+            {/* Render or close the displayed element in this part of the page. */}
           </>
-        // Continue the surrounding expression with `) : (`.
         ) : (
+          // Continue the surrounding expression with `) : (`.
           // Render form for this part of the workspace.
           <form
             // Handle submission through the secure API rather than navigating.
@@ -118,31 +118,31 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
                   await api("/auth/reset-password", "POST", { token, password });
                   // Update the visible status or failure message with this result.
                   setMessage("Password updated. You can sign in now.");
-                // Use this alternative when the previous condition does not hold.
+                  // Use this alternative when the previous condition does not hold.
                 } else if (mode === "forgot") {
                   // Calculate or store result for the following steps.
                   const result = await api<{ message: string }>("/auth/forgot-password", "POST", {
                     // Pass email to the surrounding call or object.
                     email,
-                  // Close the preceding block or object.
+                    // Close the preceding block or object.
                   });
                   // Update the visible status or failure message with this result.
                   setMessage(result.message);
-                // Use this alternative when the previous condition does not hold.
+                  // Use this alternative when the previous condition does not hold.
                 } else await state.authenticate(email, password, mode === "register");
-              // Handle a failure from the preceding operation without pretending it succeeded.
+                // Handle a failure from the preceding operation without pretending it succeeded.
               } catch (e) {
                 // Update the visible status or failure message with this result.
                 setMessage(e instanceof Error ? e.message : "Unable to complete this request.");
-              // Run cleanup whether the preceding operation succeeds or fails.
+                // Run cleanup whether the preceding operation succeeds or fails.
               } finally {
                 // Update busy so React refreshes the affected view.
                 setBusy(false);
-              // Close the preceding block or object.
+                // Close the preceding block or object.
               }
-            // Close the preceding block or object.
+              // Close the preceding block or object.
             }}
-          // Close the preceding argument list.
+            // Close the preceding argument list.
           >
             {/* Vite removes this dev-only hint and the prefilled credentials from production. */}
             {import.meta.env.DEV && !reset && mode === "login" && (
@@ -150,7 +150,7 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
               <p className="text-[10px] text-muted-foreground mb-5">
                 {/* Display this label or explanatory text in the current view. */}
                 Local demo: demo@devpulse.local
-              {/* Close the p element. */}
+                {/* Close the p element. */}
               </p>
             )}
             {/* Require this condition as well as the preceding condition. */}
@@ -173,11 +173,11 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
                   value={email}
                   // Update email so React refreshes the affected view.
                   onChange={(event) => setEmail(event.target.value)}
-                // Render input for this part of the workspace.
+                  // Render input for this part of the workspace.
                 />
-              {/* Close the label element. */}
+                {/* Close the label element. */}
               </label>
-            // Close the preceding block or object.
+              // Close the preceding block or object.
             )}
             {/* Require this condition as well as the preceding condition. */}
             {(reset || mode !== "forgot") && (
@@ -203,17 +203,17 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
                   value={password}
                   // Update password so React refreshes the affected view.
                   onChange={(event) => setPassword(event.target.value)}
-                // Render input for this part of the workspace.
+                  // Render input for this part of the workspace.
                 />
                 {/* Render span for this part of the workspace. */}
                 <span className="text-[10px] text-muted-foreground block mt-2">
                   {/* Display this label or explanatory text in the current view. */}
                   At least 12 characters
-                {/* Close the span element. */}
+                  {/* Close the span element. */}
                 </span>
-              {/* Close the label element. */}
+                {/* Close the label element. */}
               </label>
-            // Close the preceding block or object.
+              // Close the preceding block or object.
             )}
             {/* Require this condition as well as the preceding condition. */}
             {message && (
@@ -221,33 +221,33 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
               <p role="status" className="text-sm text-security mb-5">
                 {/* Insert the value or conditional result of message into this view. */}
                 {message}
-              {/* Close the p element. */}
+                {/* Close the p element. */}
               </p>
-            // Close the preceding block or object.
+              // Close the preceding block or object.
             )}
             {/* Render Button for this part of the workspace. */}
             <Button type="submit" className="w-full" disabled={busy}>
               {/* Insert the value or conditional result of busy into this view. */}
               {busy
-                // Use this value when the preceding condition is true.
-                ? "Please wait…"
-                // Use this value when the preceding condition is false.
-                : reset
-                  // Use this value when the preceding condition is true.
-                  ? "Update password"
-                  // Use this value when the preceding condition is false.
-                  : mode === "register"
-                    // Use this value when the preceding condition is true.
-                    ? "Create account"
-                    // Use this value when the preceding condition is false.
-                    : mode === "forgot"
-                      // Use this value when the preceding condition is true.
-                      ? "Send reset link"
-                      // Use this value when the preceding condition is false.
-                      : "Sign in"}
+                ? // Use this value when the preceding condition is true.
+                  "Please wait…"
+                : // Use this value when the preceding condition is false.
+                  reset
+                  ? // Use this value when the preceding condition is true.
+                    "Update password"
+                  : // Use this value when the preceding condition is false.
+                    mode === "register"
+                    ? // Use this value when the preceding condition is true.
+                      "Create account"
+                    : // Use this value when the preceding condition is false.
+                      mode === "forgot"
+                      ? // Use this value when the preceding condition is true.
+                        "Send reset link"
+                      : // Use this value when the preceding condition is false.
+                        "Sign in"}
               {/* Render ArrowRight for this part of the workspace. */}
               <ArrowRight />
-            {/* Close the Button element. */}
+              {/* Close the Button element. */}
             </Button>
             {/* Require this condition as well as the preceding condition. */}
             {!reset && (
@@ -265,13 +265,13 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
                     setMode(mode === "register" ? "login" : "register");
                     // Update the visible status or failure message with this result.
                     setMessage("");
-                  // Close the preceding block or object.
+                    // Close the preceding block or object.
                   }}
-                // Close the preceding argument list.
+                  // Close the preceding argument list.
                 >
                   {/* Insert the value or conditional result of mode === "register" ? "Already have an account?" : "Create an account" into this view. */}
                   {mode === "register" ? "Already have an account?" : "Create an account"}
-                {/* Close the Button element. */}
+                  {/* Close the Button element. */}
                 </Button>
                 {/* Render Button for this part of the workspace. */}
                 <Button
@@ -285,17 +285,17 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
                     setMode(mode === "forgot" ? "login" : "forgot");
                     // Update the visible status or failure message with this result.
                     setMessage("");
-                  // Close the preceding block or object.
+                    // Close the preceding block or object.
                   }}
-                // Close the preceding argument list.
+                  // Close the preceding argument list.
                 >
                   {/* Insert the value or conditional result of mode === "forgot" ? "Back to sign in" : "Forgot password?" into this view. */}
                   {mode === "forgot" ? "Back to sign in" : "Forgot password?"}
-                {/* Close the Button element. */}
+                  {/* Close the Button element. */}
                 </Button>
-              {/* Close the div element. */}
+                {/* Close the div element. */}
               </div>
-            // Close the preceding block or object.
+              // Close the preceding block or object.
             )}
             {/* Require this condition as well as the preceding condition. */}
             {reset && (
@@ -303,19 +303,19 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
               <Button asChild variant="link" className="mt-4">
                 {/* Render Link for this part of the workspace. */}
                 <Link to="/">Back to sign in</Link>
-              {/* Close the Button element. */}
+                {/* Close the Button element. */}
               </Button>
-            // Close the preceding block or object.
+              // Close the preceding block or object.
             )}
-          {/* Close the form element. */}
+            {/* Close the form element. */}
           </form>
-        // Close the preceding block or object.
+          // Close the preceding block or object.
         )}
-      {/* Close the section element. */}
+        {/* Close the section element. */}
       </section>
-    {/* Close the main element. */}
+      {/* Close the main element. */}
     </main>
-  // Close the preceding argument list.
+    // Close the preceding argument list.
   );
-// Close the preceding block or object.
+  // Close the preceding block or object.
 }

@@ -56,8 +56,10 @@ export async function handleCodeFlowChat(request: Request) {
     result.toUIMessageStreamResponse({
       onError: (error) => {
         const status = (error as { statusCode?: number })?.statusCode;
-        if (status === 402) return "AI credits are used up. Add credits in Settings → Plans & credits.";
-        if (status === 429) return "Too many requests right now. Please wait a moment and ask again.";
+        if (status === 402)
+          return "AI credits are used up. Add credits in Settings → Plans & credits.";
+        if (status === 429)
+          return "Too many requests right now. Please wait a moment and ask again.";
         if (status === 403) return "AI access is blocked for this workspace.";
         return "The answer could not be generated. Please try again.";
       },

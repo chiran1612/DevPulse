@@ -49,7 +49,7 @@ interface PreviewState {
   preferences: DevPulsePreferences;
   // Define the update preferences field, callback, or option in this contract.
   updatePreferences: (value: DevPulsePreferences) => void;
-// Close the preceding block or object.
+  // Close the preceding block or object.
 }
 // Calculate or store preview context for the following steps.
 const PreviewContext = createContext<PreviewState | null>(null);
@@ -66,7 +66,7 @@ const initial: DevPulsePreferences = {
   discovery: "strict",
   // Custom terms used to match relevant content.
   keywords: [],
-// Close the preceding block or object.
+  // Close the preceding block or object.
 };
 // Root-mounted owner of the workspace state. See docs/CODE_FLOW.md for the complete request sequence.
 // Define DevPulseProvider and the inputs used by this part of the application.
@@ -119,7 +119,7 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
         api<string[]>("/saved/ids"),
         // Continue the surrounding expression with `api<string[]>("/history/ids"),`.
         api<string[]>("/history/ids"),
-      // Close the preceding list.
+        // Close the preceding list.
       ]);
       // Update preferences so React refreshes the affected view.
       setPreferences(p);
@@ -131,7 +131,7 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
       setError("");
       // Update revision so React refreshes the affected view.
       setRevision((value) => value + 1);
-    // Handle a failure from the preceding operation without pretending it succeeded.
+      // Handle a failure from the preceding operation without pretending it succeeded.
     } catch (e) {
       // Check whether the session is missing or expired.
       if (e instanceof ApiFailure && e.status === 401) {
@@ -141,15 +141,15 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
         setSaved([]);
         // Update history so React refreshes the affected view.
         setHistory([]);
-      // Use this alternative when the previous condition does not hold.
+        // Use this alternative when the previous condition does not hold.
       } else setError(e instanceof Error ? e.message : "Unable to load your workspace.");
-    // Run cleanup whether the preceding operation succeeds or fails.
+      // Run cleanup whether the preceding operation succeeds or fails.
     } finally {
       // Update loading so React refreshes the affected view.
       setLoading(false);
-    // Close the preceding block or object.
+      // Close the preceding block or object.
     }
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   };
   // Choose live/sample mode after hydration so server and browser initial renders agree.
   // Run this side effect after rendering; the dependency list controls when it repeats.
@@ -160,15 +160,15 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
       setLive(true);
       // Update preferences so React refreshes the affected view.
       setPreferences({ ...initial, technologies: [] });
-    // Use this alternative when the previous condition does not hold.
+      // Use this alternative when the previous condition does not hold.
     } else setLoading(false);
-  // Continue the surrounding expression with `}, []);`.
+    // Continue the surrounding expression with `}, []);`.
   }, []);
   // Run this side effect after rendering; the dependency list controls when it repeats.
   useEffect(() => {
     // Check the following condition before continuing.
     if (live) void reload();
-  // Continue the surrounding expression with `}, [live]);`.
+    // Continue the surrounding expression with `}, [live]);`.
   }, [live]);
   // Preview changes are memory-only. Live changes are optimistic, queued, and reloaded on rejection.
   // Calculate or store update preferences for the following steps.
@@ -179,7 +179,7 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
       setPreferences(value);
       // Continue the surrounding expression with `return;`.
       return;
-    // Close the preceding block or object.
+      // Close the preceding block or object.
     }
     // Check whether a signed-in account is available.
     if (!account) return;
@@ -195,17 +195,17 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
         setError("");
         // Update revision so React refreshes the affected view.
         setRevision((n) => n + 1);
-      // Handle a failure from the preceding operation without pretending it succeeded.
+        // Handle a failure from the preceding operation without pretending it succeeded.
       } catch (e) {
         // Update the visible status or failure message with this result.
         setError(e instanceof Error ? e.message : "Unable to save preferences.");
         // Wait for this asynchronous result before using it in the next step.
         await reload();
-      // Close the preceding block or object.
+        // Close the preceding block or object.
       }
-    // Close the preceding block or object.
+      // Close the preceding block or object.
     });
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   };
   // Do not assume a live write succeeded: read saved IDs back from the service, then refresh the list.
   // Calculate or store save for the following steps.
@@ -216,7 +216,7 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
       setSaved((values) => toggleSaved(values, id));
       // Continue the surrounding expression with `return;`.
       return;
-    // Close the preceding block or object.
+      // Close the preceding block or object.
     }
     // Start the asynchronous operation; the attached handlers process its result and errors.
     void springApi
@@ -228,11 +228,11 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
         setSaved(await api<string[]>("/saved/ids"));
         // Update revision so React refreshes the affected view.
         setRevision((value) => value + 1);
-      // Close the preceding block or object.
+        // Close the preceding block or object.
       })
       // Handle a failure from the preceding operation without pretending it succeeded.
       .catch((e) => setError(e instanceof Error ? e.message : "Unable to save item."));
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   };
   // Preview history de-duplicates IDs; live history is persisted per user and read back from the service.
   // Calculate or store viewed for the following steps.
@@ -243,7 +243,7 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
       setHistory((values) => [id, ...values.filter((value) => value !== id)]);
       // Continue the surrounding expression with `return;`.
       return;
-    // Close the preceding block or object.
+      // Close the preceding block or object.
     }
     // Start the asynchronous operation; the attached handlers process its result and errors.
     void springApi
@@ -253,7 +253,7 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
       .then(async () => setHistory(await api<string[]>("/history/ids")))
       // Handle a failure from the preceding operation without pretending it succeeded.
       .catch((e) => setError(e instanceof Error ? e.message : "Unable to update history."));
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   };
   // The auth request sets an HttpOnly cookie; reload reads the account and workspace using that cookie.
   // Calculate or store authenticate for the following steps.
@@ -262,7 +262,7 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
     await (register ? springApi.register : springApi.login)(email, password);
     // Wait for this asynchronous result before using it in the next step.
     await reload();
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   };
   // Revoke on the service first, then clear account-specific state so the next user does not see it.
   // Calculate or store logout for the following steps.
@@ -281,7 +281,7 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
     setSearch("");
     // Update revision so React refreshes the affected view.
     setRevision((value) => value + 1);
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   };
   // Removing a followed technology also removes its priority flag. strict is a convenience view of discovery.
   // Begin the value returned by this function.
@@ -301,12 +301,13 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
             // Set the set topics option in this object.
             technologies,
             // Selected technologies that receive additional ranking weight.
-            priorityTechnologies: current.current.priorityTechnologies.filter((tag) =>
-              // Selected technologies that receive additional ranking weight.
-              technologies.includes(tag),
-            // Close the preceding argument list.
+            priorityTechnologies: current.current.priorityTechnologies.filter(
+              (tag) =>
+                // Selected technologies that receive additional ranking weight.
+                technologies.includes(tag),
+              // Close the preceding argument list.
             ),
-          // Close the preceding block or object.
+            // Close the preceding block or object.
           }),
         // Pass saved to the surrounding call or object.
         saved,
@@ -346,17 +347,17 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
         preferences,
         // Pass updatePreferences to the surrounding call or object.
         updatePreferences,
-      // Close the preceding block or object.
+        // Close the preceding block or object.
       }}
-    // Close the preceding argument list.
+      // Close the preceding argument list.
     >
       {/* Insert the value or conditional result of children into this view. */}
       {children}
-    {/* Close the PreviewContext.Provider element. */}
+      {/* Close the PreviewContext.Provider element. */}
     </PreviewContext.Provider>
-  // Close the preceding argument list.
+    // Close the preceding argument list.
   );
-// Close the preceding block or object.
+  // Close the preceding block or object.
 }
 // Fail clearly if a feature is accidentally rendered outside the root workspace provider.
 // Define useDevPulse and the inputs used by this part of the application.
@@ -367,5 +368,5 @@ export function useDevPulse() {
   if (!state) throw new Error("DevPulse context is missing");
   // Return the shared workspace state to the caller.
   return state;
-// Close the preceding block or object.
+  // Close the preceding block or object.
 }

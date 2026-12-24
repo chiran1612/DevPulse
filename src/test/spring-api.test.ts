@@ -1,19 +1,51 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-afterEach(()=>{vi.unstubAllGlobals();vi.unstubAllEnvs();vi.resetModules();});
-describe('Spring API integration',()=>{
- it('gets fresh CSRF tokens for every mutation and includes cookies',async()=>{
-  vi.stubEnv('VITE_API_BASE_URL','https://api.example.test');
-  const fetcher=vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({token:'first'}))).mockResolvedValueOnce(new Response('',{status:200})).mockResolvedValueOnce(new Response(JSON.stringify({token:'second'}))).mockResolvedValueOnce(new Response('',{status:200}));
-  vi.stubGlobal('fetch',fetcher);const {api}=await import('@/lib/spring-api');await api('/content/123/save','POST');await api('/content/123/save','DELETE');
-  expect(fetcher.mock.calls[0]?.[0]).toBe('https://api.example.test/api/v1/auth/csrf');
-  expect(fetcher.mock.calls[1]?.[1]).toMatchObject({credentials:'include',headers:{'X-XSRF-TOKEN':'first'}});
-  expect(fetcher.mock.calls[3]?.[1]).toMatchObject({credentials:'include',headers:{'X-XSRF-TOKEN':'second'}});
- });
- it('reports an API failure instead of returning sample news',async()=>{
-  vi.stubEnv('VITE_API_BASE_URL','https://api.example.test');vi.stubGlobal('fetch',vi.fn().mockResolvedValue(new Response(JSON.stringify({message:'Service unavailable'}),{status:503})));
-  const {api}=await import('@/lib/spring-api');await expect(api('/feed')).rejects.toThrow('Service unavailable');
- });
- it('does not attempt a connection when the origin is absent',async()=>{
-  vi.stubEnv('VITE_API_BASE_URL','');const fetcher=vi.fn();vi.stubGlobal('fetch',fetcher);const {api}=await import('@/lib/spring-api');await expect(api('/feed')).rejects.toThrow('No API address is configured.');expect(fetcher).not.toHaveBeenCalled();
- });
+import { afterEach, describe, expect, it, vi } from "vitest";
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+  vi.resetModules();
+});
+describe("Spring API integration", () => {
+  it("gets fresh CSRF tokens for every mutation and includes cookies", async () => {
+    vi.stubEnv("VITE_API_BASE_URL", "https://api.example.test");
+    const fetcher = vi
+      .fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ token: "first" })))
+      .mockResolvedValueOnce(new Response("", { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ token: "second" })))
+      .mockResolvedValueOnce(new Response("", { status: 200 }));
+    vi.stubGlobal("fetch", fetcher);
+    const { api } = await import("@/lib/spring-api");
+    await api("/content/123/save", "POST");
+    await api("/content/123/save", "DELETE");
+    expect(fetcher.mock.calls[0]?.[0]).toBe("https://api.example.test/api/v1/auth/csrf");
+    expect(fetcher.mock.calls[1]?.[1]).toMatchObject({
+      credentials: "include",
+      headers: { "X-XSRF-TOKEN": "first" },
+    });
+    expect(fetcher.mock.calls[3]?.[1]).toMatchObject({
+      credentials: "include",
+      headers: { "X-XSRF-TOKEN": "second" },
+    });
+  });
+  it("reports an API failure instead of returning sample news", async () => {
+    vi.stubEnv("VITE_API_BASE_URL", "https://api.example.test");
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValue(
+          new Response(JSON.stringify({ message: "Service unavailable" }), { status: 503 }),
+        ),
+    );
+    const { api } = await import("@/lib/spring-api");
+    await expect(api("/feed")).rejects.toThrow("Service unavailable");
+  });
+  it("does not attempt a connection when the origin is absent", async () => {
+    vi.stubEnv("VITE_API_BASE_URL", "");
+    const fetcher = vi.fn();
+    vi.stubGlobal("fetch", fetcher);
+    const { api } = await import("@/lib/spring-api");
+    await expect(api("/feed")).rejects.toThrow("No API address is configured.");
+    expect(fetcher).not.toHaveBeenCalled();
+  });
 });

@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
         name: "description",
         // Define the content field, callback, or option in this contract.
         content: "A focused developer intelligence feed for your technology stack.",
-      // Close the preceding block or object.
+        // Close the preceding block or object.
       },
       // Set the meta option in this object.
       { property: "og:title", content: "For You — DevPulse" },
@@ -29,19 +29,19 @@ export const Route = createFileRoute("/")({
         property: "og:description",
         // Define the content field, callback, or option in this contract.
         content: "A focused developer intelligence feed for your technology stack.",
-      // Close the preceding block or object.
+        // Close the preceding block or object.
       },
       // Set the meta option in this object.
       { property: "og:type", content: "website" },
       // Set the meta option in this object.
       { name: "twitter:card", content: "summary_large_image" },
-    // Close the preceding list.
+      // Close the preceding list.
     ],
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   }),
   // Define the component field, callback, or option in this contract.
   component: Index,
-// Close the preceding block or object.
+  // Close the preceding block or object.
 });
 
 // The home leaf selects the default personalized view; __root supplies its shared workspace state.
@@ -49,5 +49,5 @@ export const Route = createFileRoute("/")({
 function Index() {
   // Return the computed result to the caller.
   return <Dashboard />;
-// Close the preceding block or object.
+  // Close the preceding block or object.
 }

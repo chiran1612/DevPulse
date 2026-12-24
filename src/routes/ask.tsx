@@ -9,9 +9,15 @@ export const Route = createFileRoute("/ask")({
   head: () => ({
     meta: [
       { title: "Ask the Code Flow — DevPulse" },
-      { name: "description", content: "Ask AI how DevPulse requests travel from React to Spring Boot and back." },
+      {
+        name: "description",
+        content: "Ask AI how DevPulse requests travel from React to Spring Boot and back.",
+      },
       { property: "og:title", content: "Ask the Code Flow — DevPulse" },
-      { property: "og:description", content: "AI explanations of DevPulse's frontend and Spring Boot code paths." },
+      {
+        property: "og:description",
+        content: "AI explanations of DevPulse's frontend and Spring Boot code paths.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -42,7 +48,11 @@ function AskPage() {
     <div className="min-h-screen bg-background text-foreground">
       <div className="mx-auto flex min-h-screen max-w-3xl flex-col px-4 py-6">
         <header className="mb-6 flex items-center gap-3">
-          <Link to="/" className="rounded-md p-2 text-muted-foreground hover:bg-accent" aria-label="Back to feed">
+          <Link
+            to="/"
+            className="rounded-md p-2 text-muted-foreground hover:bg-accent"
+            aria-label="Back to feed"
+          >
             <ArrowLeft className="h-4 w-4" />
           </Link>
           <div className="flex h-9 w-9 items-center justify-center rounded-md bg-primary text-primary-foreground">
@@ -74,7 +84,9 @@ function AskPage() {
             const text = m.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
             return m.role === "user" ? (
               <div key={m.id} className="flex justify-end">
-                <div className="max-w-[85%] rounded-lg bg-primary px-3 py-2 text-sm text-primary-foreground">{text}</div>
+                <div className="max-w-[85%] rounded-lg bg-primary px-3 py-2 text-sm text-primary-foreground">
+                  {text}
+                </div>
               </div>
             ) : (
               <div key={m.id} className="whitespace-pre-wrap text-sm leading-relaxed">
@@ -82,9 +94,14 @@ function AskPage() {
               </div>
             );
           })}
-          {status === "submitted" && <p className="text-sm text-muted-foreground">Tracing the code path…</p>}
+          {status === "submitted" && (
+            <p className="text-sm text-muted-foreground">Tracing the code path…</p>
+          )}
           {error && (
-            <p role="alert" className="rounded-md border border-destructive/50 p-3 text-sm text-destructive">
+            <p
+              role="alert"
+              className="rounded-md border border-destructive/50 p-3 text-sm text-destructive"
+            >
               {error.message || "The answer could not be generated."}
             </p>
           )}
@@ -112,11 +129,21 @@ function AskPage() {
             className="flex-1 resize-none bg-transparent px-2 py-1 text-sm text-foreground outline-none placeholder:text-muted-foreground"
           />
           {busy ? (
-            <button type="button" onClick={stop} aria-label="Stop" className="rounded-md bg-secondary p-2 text-secondary-foreground">
+            <button
+              type="button"
+              onClick={stop}
+              aria-label="Stop"
+              className="rounded-md bg-secondary p-2 text-secondary-foreground"
+            >
               <Square className="h-4 w-4" />
             </button>
           ) : (
-            <button type="submit" aria-label="Ask" disabled={!input.trim()} className="rounded-md bg-primary p-2 text-primary-foreground disabled:opacity-50">
+            <button
+              type="submit"
+              aria-label="Ask"
+              disabled={!input.trim()}
+              className="rounded-md bg-primary p-2 text-primary-foreground disabled:opacity-50"
+            >
               <Send className="h-4 w-4" />
             </button>
           )}

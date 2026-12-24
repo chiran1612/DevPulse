@@ -16,13 +16,13 @@ export class ApiFailure extends Error {
     public status: number,
     // Define the message field, callback, or option in this contract.
     message: string,
-  // Continue the surrounding expression with `) {`.
+    // Continue the surrounding expression with `) {`.
   ) {
     // Continue the surrounding expression with `super(message);`.
     super(message);
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   }
-// Close the preceding block or object.
+  // Close the preceding block or object.
 }
 // Calculate or store csrf for the following steps.
 let csrf: string | undefined;
@@ -43,7 +43,7 @@ export async function api<T>(path: string, method = "GET", body?: unknown): Prom
       throw new ApiFailure(response.status, "Unable to establish a secure request.");
     // Assign the computed value to csrf for use in the following steps.
     csrf = ((await response.json()) as { token: string }).token;
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   }
   // Calculate or store response for the following steps.
   let response: Response;
@@ -59,13 +59,13 @@ export async function api<T>(path: string, method = "GET", body?: unknown): Prom
       headers: { "Content-Type": "application/json", ...(csrf ? { "X-XSRF-TOKEN": csrf } : {}) },
       // Continue the operation on  using the shown method or property.
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-    // Close the preceding block or object.
+      // Close the preceding block or object.
     });
-  // Continue the surrounding expression with `} catch {`.
+    // Continue the surrounding expression with `} catch {`.
   } catch {
     // Stop this operation with the specified validation or service error.
     throw new ApiFailure(503, "Cannot reach the DevPulse service. Please try again.");
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   }
   // Live failures propagate to the UI; they must never trigger sample-content fallback.
   // Check the following condition before continuing.
@@ -80,7 +80,7 @@ export async function api<T>(path: string, method = "GET", body?: unknown): Prom
     if (response.status === 403) csrf = undefined;
     // Stop this operation with the specified validation or service error.
     throw new ApiFailure(response.status, error.message ?? "The request could not be completed.");
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   }
   // Some controllers return no body; handle both explicit empty responses and an empty text body below.
   // Check the following condition before continuing.
@@ -91,7 +91,7 @@ export async function api<T>(path: string, method = "GET", body?: unknown): Prom
   const text = await response.text();
   // Return the computed result to the caller.
   return text ? (JSON.parse(text) as T) : (undefined as T);
-// Close the preceding block or object.
+  // Close the preceding block or object.
 }
 // Response contracts mirror controller DTOs. Password hashes and JWT values are intentionally absent.
 // Define the Account contract without adding runtime behavior.
@@ -102,7 +102,7 @@ export interface Account {
   email: string;
   // Account permissions returned without password or token data.
   roles: string[];
-// Close the preceding block or object.
+  // Close the preceding block or object.
 }
 // Define the FeedPage contract without adding runtime behavior.
 export interface FeedPage {
@@ -114,7 +114,7 @@ export interface FeedPage {
   size: number;
   // Number of matching rows in the service candidate window.
   total: number;
-// Close the preceding block or object.
+  // Close the preceding block or object.
 }
 // Define the WeeklyDigest contract without adding runtime behavior.
 export interface WeeklyDigest {
@@ -126,7 +126,7 @@ export interface WeeklyDigest {
   weekStart: string;
   // Define the items field, callback, or option in this contract.
   items: ContentItem[];
-// Close the preceding block or object.
+  // Close the preceding block or object.
 }
 // Feature-level helpers keep endpoint paths and save-vs-unsave HTTP methods out of UI components.
 // Continue the surrounding expression with `export const springApi = {`.
@@ -155,5 +155,5 @@ export const springApi = {
   save: (id: string, saved: boolean) => api<void>(`/content/${id}/save`, saved ? "DELETE" : "POST"),
   // Define the viewed field, callback, or option in this contract.
   viewed: (id: string) => api<void>(`/content/${id}/view`, "POST"),
-// Close the preceding block or object.
+  // Close the preceding block or object.
 };

@@ -65,7 +65,7 @@ import {
   Rss,
   // Pass CheckCheck to the surrounding call or object.
   CheckCheck,
-// Load the listed exports from lucide-react.
+  // Load the listed exports from lucide-react.
 } from "lucide-react";
 // Import the helpers from @/components/ui/button.
 import { Button } from "@/components/ui/button";
@@ -81,7 +81,7 @@ import {
   technologyCategories,
   // Continue the surrounding expression with `type ContentItem,`.
   type ContentItem,
-// Load the listed exports from @/lib/devpulse.
+  // Load the listed exports from @/lib/devpulse.
 } from "@/lib/devpulse";
 // Import the types and helpers from @/lib/spring-api.
 import { api, springApi, type FeedPage, type WeeklyDigest } from "@/lib/spring-api";
@@ -138,7 +138,7 @@ const routes = [
   { title: "Ask the Code Flow", path: "/ask", icon: GitBranch },
   // Opens the local Ollama chat interface.
   { title: "AI Chat", path: "/chat", icon: Bot },
-// Continue the surrounding expression with `] as const;`.
+  // Continue the surrounding expression with `] as const;`.
 ] as const;
 // Calculate or store tech symbols for the following steps.
 const techSymbols: Record<string, string> = {
@@ -152,7 +152,7 @@ const techSymbols: Record<string, string> = {
   Docker: "D",
   // Set the generative ai option in this object.
   "Generative AI": "AI",
-// Close the preceding block or object.
+  // Close the preceding block or object.
 };
 // Define IconButton and the inputs used by this part of the application.
 function IconButton({
@@ -164,7 +164,7 @@ function IconButton({
   onClick,
   // Accept {   icon: Icon,   label,   onClick,   active = false, } as an input to this operation.
   active = false,
-// Accept {   icon: Icon,   label,   onClick,   active = false, } as an input to this operation.
+  // Accept {   icon: Icon,   label,   onClick,   active = false, } as an input to this operation.
 }: {
   // Define the icon field, callback, or option in this contract.
   icon: ElementType;
@@ -174,7 +174,7 @@ function IconButton({
   onClick: () => void;
   // Define the active field, callback, or option in this contract.
   active?: boolean;
-// Accept {   icon: Icon,   label,   onClick,   active = false, } as an input to this operation.
+  // Accept {   icon: Icon,   label,   onClick,   active = false, } as an input to this operation.
 }) {
   // Begin the value returned by this function.
   return (
@@ -192,15 +192,15 @@ function IconButton({
       onClick={onClick}
       // Apply the shared visual styles without changing the data.
       className={active ? "text-primary" : ""}
-    // Close the preceding argument list.
+      // Close the preceding argument list.
     >
       {/* Render Icon for this part of the workspace. */}
       <Icon />
-    {/* Close the Button element. */}
+      {/* Close the Button element. */}
     </Button>
-  // Close the preceding argument list.
+    // Close the preceding argument list.
   );
-// Close the preceding block or object.
+  // Close the preceding block or object.
 }
 
 // Main interaction layer: local filters/modals + shared provider state + real API list/detail reads.
@@ -250,7 +250,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
     "GitHub Projects": "GitHub Project",
     // Define the tutorials field, callback, or option in this contract.
     Tutorials: "Tutorial",
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   };
   // Sample filtering runs locally only for preview display. In live mode the service owns ranking/filtering.
   // Calculate or store items for the following steps.
@@ -265,11 +265,11 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
     category: viewCategory[view] || category,
     // IDs of bookmarked items, shared across pages.
     saved: view === "Saved" ? state.saved : view === "Recently Viewed" ? state.history : undefined,
-  // Continue the operation on }) using the shown method or property.
+    // Continue the operation on }) using the shown method or property.
   }).filter(
     // Require this condition as well as the preceding condition.
     (item) => (source === "All" || item.source === source) && (!importance || item.important),
-  // Close the preceding argument list.
+    // Close the preceding argument list.
   );
   // Check the following condition before continuing.
   if (state.live) items = liveItems;
@@ -284,7 +284,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
   useEffect(() => {
     // Update page so React refreshes the affected view.
     setPage(0);
-  // Continue the operation on }, [view, state using the shown method or property.
+    // Continue the operation on }, [view, state using the shown method or property.
   }, [view, state.search, category, source, importance, sort]);
   // Real list flow: translate filters to query parameters, fetch the correct resource, replace displayed rows.
   // An active flag ignores late responses after this effect is cleaned up; it does not cancel network traffic.
@@ -308,7 +308,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
       page: String(page),
       // Maximum number of rows requested on a page.
       size: "20",
-    // Close the preceding block or object.
+      // Close the preceding block or object.
     });
     // Check the following condition before continuing.
     if ((viewCategory[view] || category) !== "All")
@@ -327,8 +327,8 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
     const task =
       // Continue the surrounding expression with `view === "Weekly Digest"`.
       view === "Weekly Digest"
-        // Use this value when the preceding condition is true.
-        ? api<WeeklyDigest>("/digests/weekly").then((data) => {
+        ? // Use this value when the preceding condition is true.
+          api<WeeklyDigest>("/digests/weekly").then((data) => {
             // Check the following condition before continuing.
             if (active) {
               // Update live items so React refreshes the affected view.
@@ -339,21 +339,21 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
               setDigestId(data.id);
               // Update digest read so React refreshes the affected view.
               setDigestRead(data.isRead);
-            // Close the preceding block or object.
+              // Close the preceding block or object.
             }
-          // Close the preceding block or object.
+            // Close the preceding block or object.
           })
-        // Use this value when the preceding condition is false.
-        : api<FeedPage>(`${path}?${query}`).then((data) => {
+        : // Use this value when the preceding condition is false.
+          api<FeedPage>(`${path}?${query}`).then((data) => {
             // Check the following condition before continuing.
             if (active) {
               // Update live items so React refreshes the affected view.
               setLiveItems(data.items);
               // Update total so React refreshes the affected view.
               setTotal(data.total);
-            // Close the preceding block or object.
+              // Close the preceding block or object.
             }
-          // Close the preceding block or object.
+            // Close the preceding block or object.
           });
     // On a live failure clear live rows and show the error. Never substitute illustrative samples.
     // Start the asynchronous operation; the attached handlers process its result and errors.
@@ -366,23 +366,23 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
           setLiveItems([]);
           // Update the visible status or failure message with this result.
           setLiveError(e instanceof Error ? e.message : "Unable to load updates.");
-        // Close the preceding block or object.
+          // Close the preceding block or object.
         }
-      // Close the preceding block or object.
+        // Close the preceding block or object.
       })
       // Run cleanup whether the preceding operation succeeds or fails.
       .finally(() => {
         // Check the following condition before continuing.
         if (active) setFetching(false);
-      // Close the preceding block or object.
+        // Close the preceding block or object.
       });
     // Return the computed result to the caller.
     return () => {
       // Continue the surrounding expression with `active = false;`.
       active = false;
-    // Close the preceding block or object.
+      // Close the preceding block or object.
     };
-  // Continue the surrounding expression with `}, [`.
+    // Continue the surrounding expression with `}, [`.
   }, [
     // Pass state.live to the surrounding call or object.
     state.live,
@@ -406,7 +406,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
     page,
     // Pass since to the surrounding call or object.
     since,
-  // Close the preceding list.
+    // Close the preceding list.
   ]);
   // Fetch complete live detail before opening the modal, then record a view through the provider.
   // Calculate or store open for the following steps.
@@ -419,7 +419,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
       state.viewed(item.id);
       // Continue the surrounding expression with `return;`.
       return;
-    // Close the preceding block or object.
+      // Close the preceding block or object.
     }
     // Start the asynchronous operation; the attached handlers process its result and errors.
     void springApi
@@ -431,11 +431,11 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
         setArticle(data);
         // Continue the operation on state using the shown method or property.
         state.viewed(item.id);
-      // Close the preceding block or object.
+        // Close the preceding block or object.
       })
       // Handle a failure from the preceding operation without pretending it succeeded.
       .catch((e) => setLiveError(e instanceof Error ? e.message : "Unable to load article."));
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   };
   // The workspace must restore its session before showing protected content or the account form.
   // Check the following condition before continuing.
@@ -448,9 +448,9 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
         <h1 className="page-title">DevPulse</h1>
         {/* Render p for this part of the workspace. */}
         <p className="page-subtitle">Loading your workspace…</p>
-      {/* Close the main element. */}
+        {/* Close the main element. */}
       </main>
-    // Close the preceding argument list.
+      // Close the preceding argument list.
     );
   // Check whether a signed-in account is available.
   if (state.live && !state.account)
@@ -466,13 +466,13 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
           <p role="alert" className="text-security text-center">
             {/* Insert the value or conditional result of state.error into this view. */}
             {state.error}
-          {/* Close the p element. */}
+            {/* Close the p element. */}
           </p>
-        // Close the preceding block or object.
+          // Close the preceding block or object.
         )}
-      {/* Render or close the displayed element in this part of the page. */}
+        {/* Render or close the displayed element in this part of the page. */}
       </>
-    // Close the preceding argument list.
+      // Close the preceding argument list.
     );
 
   // Begin the value returned by this function.
@@ -487,7 +487,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
           <Activity className="brand-mark" />
           {/* Display this label or explanatory text in the current view. */}
           DevPulse<span className="text-primary">.</span>
-        {/* Close the Link element. */}
+          {/* Close the Link element. */}
         </Link>
         {/* Render div for this part of the workspace. */}
         <div className="nav-label">Your intelligence hub</div>
@@ -505,7 +505,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
               onClick={() => setMobile(false)}
               // Apply the shared visual styles without changing the data.
               className={`nav-item ${view === title ? "active" : ""}`}
-            // Close the preceding argument list.
+              // Close the preceding argument list.
             >
               {/* Render Icon for this part of the workspace. */}
               <Icon />
@@ -515,7 +515,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
               {title === "Saved" && state.saved.length > 0 && (
                 // Render span for this part of the workspace.
                 <span className="nav-count">{state.saved.length}</span>
-              // Close the preceding block or object.
+                // Close the preceding block or object.
               )}
               {/* Require this condition as well as the preceding condition. */}
               {title === "For You" && (
@@ -523,15 +523,15 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                 <span className="nav-count">
                   {/* Render span for this part of the workspace. */}
                   <span className="topic-dot inline-block" />
-                {/* Close the span element. */}
+                  {/* Close the span element. */}
                 </span>
-              // Close the preceding block or object.
+                // Close the preceding block or object.
               )}
-            {/* Close the Link element. */}
+              {/* Close the Link element. */}
             </Link>
-          // Close the preceding block or object.
+            // Close the preceding block or object.
           ))}
-        {/* Close the nav element. */}
+          {/* Close the nav element. */}
         </nav>
         {/* Render div for this part of the workspace. */}
         <div className="nav-label flex justify-between items-center">
@@ -539,7 +539,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
           Following
           {/* Update modal so React refreshes the affected view. */}
           <IconButton icon={Plus} label="Add technologies" onClick={() => setModal("topics")} />
-        {/* Close the div element. */}
+          {/* Close the div element. */}
         </div>
         {/* Define the callback used by the surrounding render or operation. */}
         {state.topics.slice(0, 5).map((topic) => (
@@ -553,15 +553,15 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
             className="justify-start text-muted-foreground h-9 px-3 text-xs"
             // Update search so React refreshes the affected view.
             onClick={() => state.setSearch(state.search === topic ? "" : topic)}
-          // Close the preceding argument list.
+            // Close the preceding argument list.
           >
             {/* Render span for this part of the workspace. */}
             <span className="topic-dot" />
             {/* Insert the value or conditional result of topic into this view. */}
             {topic}
-          {/* Close the Button element. */}
+            {/* Close the Button element. */}
           </Button>
-        // Close the preceding block or object.
+          // Close the preceding block or object.
         ))}
         {/* Render Link for this part of the workspace. */}
         <Link to="/technologies" className="nav-item text-xs">
@@ -569,7 +569,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
           <SlidersHorizontal />
           {/* Display this label or explanatory text in the current view. */}
           Manage technologies
-        {/* Close the Link element. */}
+          {/* Close the Link element. */}
         </Link>
         {/* Render div for this part of the workspace. */}
         <div className="sidebar-bottom">
@@ -579,7 +579,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
             <Settings2 />
             {/* Display this label or explanatory text in the current view. */}
             Settings
-          {/* Close the Link element. */}
+            {/* Close the Link element. */}
           </Link>
           {/* Render div for this part of the workspace. */}
           <div className="flex gap-3 items-center px-3 pt-3">
@@ -587,7 +587,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
             <div className="tech-icon">
               {/* Render Code2 for this part of the workspace. */}
               <Code2 size={15} />
-            {/* Close the div element. */}
+              {/* Close the div element. */}
             </div>
             {/* Render div for this part of the workspace. */}
             <div>
@@ -597,15 +597,15 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
               <p className="text-[10px] text-muted-foreground mt-1">
                 {/* Insert the value or conditional result of state.live ? "Connected account" : "Preview session" into this view. */}
                 {state.live ? "Connected account" : "Preview session"}
-              {/* Close the p element. */}
+                {/* Close the p element. */}
               </p>
-            {/* Close the div element. */}
+              {/* Close the div element. */}
             </div>
-          {/* Close the div element. */}
+            {/* Close the div element. */}
           </div>
-        {/* Close the div element. */}
+          {/* Close the div element. */}
         </div>
-      {/* Close the aside element. */}
+        {/* Close the aside element. */}
       </aside>
       {/* Render div for this part of the workspace. */}
       <div className="min-w-0">
@@ -623,11 +623,11 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
             aria-label="Open navigation"
             // Update mobile so React refreshes the affected view.
             onClick={() => setMobile(!mobile)}
-          // Close the preceding argument list.
+            // Close the preceding argument list.
           >
             {/* Render Menu for this part of the workspace. */}
             <Menu />
-          {/* Close the Button element. */}
+            {/* Close the Button element. */}
           </Button>
           {/* Render div for this part of the workspace. */}
           <div className="search-box">
@@ -643,19 +643,19 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
               value={state.search}
               // Update search so React refreshes the affected view.
               onChange={(event) => state.setSearch(event.target.value)}
-            // Render input for this part of the workspace.
+              // Render input for this part of the workspace.
             />
             {/* Insert the value or conditional result of state.search ? ( into this view. */}
             {state.search ? (
               // Update search so React refreshes the affected view.
               <IconButton icon={X} label="Clear search" onClick={() => state.setSearch("")} />
-            // Continue the surrounding expression with `) : (`.
             ) : (
+              // Continue the surrounding expression with `) : (`.
               // Render span for this part of the workspace.
               <span className="keycap">SEARCH</span>
-            // Close the preceding block or object.
+              // Close the preceding block or object.
             )}
-          {/* Close the div element. */}
+            {/* Close the div element. */}
           </div>
           {/* Render div for this part of the workspace. */}
           <div className="flex items-center gap-4">
@@ -665,7 +665,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
               <span className="topic-dot" />
               {/* Insert the value or conditional result of state.live ? "Live workspace" : "Preview workspace" into this view. */}
               {state.live ? "Live workspace" : "Preview workspace"}
-            {/* Close the span element. */}
+              {/* Close the span element. */}
             </span>
             {/* Render span for this part of the workspace. */}
             <span className="h-5 border-l border-border" />
@@ -677,17 +677,17 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
               label="Notifications"
               // Update modal so React refreshes the affected view.
               onClick={() => setModal("notifications")}
-            // Render IconButton for this part of the workspace.
+              // Render IconButton for this part of the workspace.
             />
             {/* Render Link for this part of the workspace. */}
             <Link to="/settings" aria-label="Workspace settings" className="tech-icon">
               {/* Render Code2 for this part of the workspace. */}
               <Code2 size={15} />
-            {/* Close the Link element. */}
+              {/* Close the Link element. */}
             </Link>
-          {/* Close the div element. */}
+            {/* Close the div element. */}
           </div>
-        {/* Close the header element. */}
+          {/* Close the header element. */}
         </header>
         {/* Render main for this part of the workspace. */}
         <main className="workspace">
@@ -701,37 +701,37 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                 <span className="topic-dot" />
                 {/* Display this label or explanatory text in the current view. */}
                 Curated for your stack
-              {/* Close the div element. */}
+                {/* Close the div element. */}
               </div>
               {/* Render h1 for this part of the workspace. */}
               <h1 className="page-title">
                 {/* Insert the value or conditional result of view === "For You" ? "Your daily developer pulse" : view into this view. */}
                 {view === "For You" ? "Your daily developer pulse" : view}
-              {/* Close the h1 element. */}
+                {/* Close the h1 element. */}
               </h1>
               {/* Render p for this part of the workspace. */}
               <p className="page-subtitle">
                 {/* Insert the value or conditional result of view === "For You" into this view. */}
                 {view === "For You"
-                  // Use this value when the preceding condition is true.
-                  ? "Less noise. More signal. Stay ahead of what matters to you."
-                  // Use this value when the preceding condition is false.
-                  : view === "Saved"
-                    // Use this value when the preceding condition is true.
-                    ? "Your reading list, ready when you are."
-                    // Use this value when the preceding condition is false.
-                    : view === "My Technologies"
-                      // Use this value when the preceding condition is true.
-                      ? "The technologies and ideas that shape your feed."
-                      // Use this value when the preceding condition is false.
-                      : view === "Settings"
-                        // Use this value when the preceding condition is true.
-                        ? "A workspace that works the way you do."
-                        // Use this value when the preceding condition is false.
-                        : `A focused view of ${view.toLowerCase()} for your technology stack.`}
-              {/* Close the p element. */}
+                  ? // Use this value when the preceding condition is true.
+                    "Less noise. More signal. Stay ahead of what matters to you."
+                  : // Use this value when the preceding condition is false.
+                    view === "Saved"
+                    ? // Use this value when the preceding condition is true.
+                      "Your reading list, ready when you are."
+                    : // Use this value when the preceding condition is false.
+                      view === "My Technologies"
+                      ? // Use this value when the preceding condition is true.
+                        "The technologies and ideas that shape your feed."
+                      : // Use this value when the preceding condition is false.
+                        view === "Settings"
+                        ? // Use this value when the preceding condition is true.
+                          "A workspace that works the way you do."
+                        : // Use this value when the preceding condition is false.
+                          `A focused view of ${view.toLowerCase()} for your technology stack.`}
+                {/* Close the p element. */}
               </p>
-            {/* Close the div element. */}
+              {/* Close the div element. */}
             </div>
             {/* Update modal so React refreshes the affected view. */}
             <Button variant="outline" size="sm" className="mt-3" onClick={() => setModal("topics")}>
@@ -739,9 +739,9 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
               <SlidersHorizontal />
               {/* Render span for this part of the workspace. */}
               <span className="hidden sm:inline">Customize feed</span>
-            {/* Close the Button element. */}
+              {/* Close the Button element. */}
             </Button>
-          {/* Close the div element. */}
+            {/* Close the div element. */}
           </div>
           {/* Render div for this part of the workspace. */}
           <div className="preview-note">
@@ -751,13 +751,13 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
             <span>
               {/* Insert the value or conditional result of state.live into this view. */}
               {state.live
-                // Use this value when the preceding condition is true.
-                ? "Connected to your DevPulse service · Original source links preserved."
-                // Use this value when the preceding condition is false.
-                : "Preview mode · Sample reading-list items, not live news. No backend connected."}
-            {/* Close the span element. */}
+                ? // Use this value when the preceding condition is true.
+                  "Connected to your DevPulse service · Original source links preserved."
+                : // Use this value when the preceding condition is false.
+                  "Preview mode · Sample reading-list items, not live news. No backend connected."}
+              {/* Close the span element. */}
             </span>
-          {/* Close the div element. */}
+            {/* Close the div element. */}
           </div>
           {/* Require this condition as well as the preceding condition. */}
           {(state.error || liveError) && (
@@ -765,20 +765,20 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
             <p role="alert" className="text-security text-sm mb-5">
               {/* Allow either this condition or the preceding alternative. */}
               {state.error || liveError}
-            {/* Close the p element. */}
+              {/* Close the p element. */}
             </p>
-          // Close the preceding block or object.
+            // Close the preceding block or object.
           )}
           {/* Insert the value or conditional result of view === "My Technologies" ? ( into this view. */}
           {view === "My Technologies" ? (
             // Render TechnologyPanel for this part of the workspace.
             <TechnologyPanel />
-          // Continue the surrounding expression with `) : view === "Settings" ? (`.
-          ) : view === "Settings" ? (
+          ) : // Continue the surrounding expression with `) : view === "Settings" ? (`.
+          view === "Settings" ? (
             // Render SettingsPanel for this part of the workspace.
             <SettingsPanel />
-          // Continue the surrounding expression with `) : (`.
           ) : (
+            // Continue the surrounding expression with `) : (`.
             // Render div for this part of the workspace.
             <div className="content-grid">
               {/* Render section for this part of the workspace. */}
@@ -797,7 +797,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                       height={576}
                       // Describe the cover image for readers who cannot see it.
                       alt="Layered glass computing architecture"
-                    // Render img for this part of the workspace.
+                      // Render img for this part of the workspace.
                     />
                     {/* Render div for this part of the workspace. */}
                     <div className="digest-copy">
@@ -807,17 +807,17 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                         <Sparkles size={12} />
                         {/* Display this label or explanatory text in the current view. */}
                         The weekly perspective
-                      {/* Close the span element. */}
+                        {/* Close the span element. */}
                       </span>
                       {/* Render h2 for this part of the workspace. */}
                       <h2>Your stack. In focus.</h2>
                       {/* Render p for this part of the workspace. */}
                       <p>
-                        {/* Display this label or explanatory text in the current view. */}
-                        A quieter way to catch up on releases,
+                        {/* Display this label or explanatory text in the current view. */}A quieter
+                        way to catch up on releases,
                         {/* Render br for this part of the workspace. */}
                         <br className="hidden sm:block" /> engineering ideas, and projects.
-                      {/* Close the p element. */}
+                        {/* Close the p element. */}
                       </p>
                       {/* Insert the value or conditional result of view === "For You" ? ( into this view. */}
                       {view === "For You" ? (
@@ -829,12 +829,12 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                             {state.live ? "Read weekly digest" : "Explore sample digest"}
                             {/* Render ArrowRight for this part of the workspace. */}
                             <ArrowRight />
-                          {/* Close the Link element. */}
+                            {/* Close the Link element. */}
                           </Link>
-                        {/* Close the Button element. */}
+                          {/* Close the Button element. */}
                         </Button>
-                      // Continue the surrounding expression with `) : (`.
                       ) : (
+                        // Continue the surrounding expression with `) : (`.
                         // Render Button for this part of the workspace.
                         <Button
                           // Select the existing button appearance.
@@ -855,23 +855,23 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                                 .then(() => setDigestRead(true))
                                 // Handle a failure from the preceding operation without pretending it succeeded.
                                 .catch((e) => setLiveError(e.message));
-                          // Close the preceding block or object.
+                            // Close the preceding block or object.
                           }}
-                        // Close the preceding argument list.
+                          // Close the preceding argument list.
                         >
                           {/* Render CheckCheck for this part of the workspace. */}
                           <CheckCheck />
                           {/* Insert the value or conditional result of digestRead ? "Marked as read" : "Mark as read" into this view. */}
                           {digestRead ? "Marked as read" : "Mark as read"}
-                        {/* Close the Button element. */}
+                          {/* Close the Button element. */}
                         </Button>
-                      // Close the preceding block or object.
+                        // Close the preceding block or object.
                       )}
-                    {/* Close the div element. */}
+                      {/* Close the div element. */}
                     </div>
-                  {/* Close the div element. */}
+                    {/* Close the div element. */}
                   </div>
-                // Close the preceding block or object.
+                  // Close the preceding block or object.
                 )}
                 {/* Render div for this part of the workspace. */}
                 <div className="section-heading">
@@ -885,29 +885,29 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                         <Sparkles size={16} className="text-primary" />
                         {/* Display this label or explanatory text in the current view. */}
                         Your personalized feed
-                      {/* Render or close the displayed element in this part of the page. */}
+                        {/* Render or close the displayed element in this part of the page. */}
                       </>
-                    // Continue the surrounding expression with `) : view === "Weekly Digest" ? (`.
-                    ) : view === "Weekly Digest" ? (
+                    ) : // Continue the surrounding expression with `) : view === "Weekly Digest" ? (`.
+                    view === "Weekly Digest" ? (
                       // Continue the operation on state using the shown method or property.
                       state.live ? (
                         // Supply this literal value to the surrounding contract, catalogue, or request.
                         "Weekly reading list"
-                      // Continue the surrounding expression with `) : (`.
                       ) : (
+                        // Continue the surrounding expression with `) : (`.
                         // Supply this literal value to the surrounding contract, catalogue, or request.
                         "Sample weekly reading list"
-                      // Close the preceding argument list.
+                        // Close the preceding argument list.
                       )
-                    // Continue the surrounding expression with `) : (`.
                     ) : (
+                      // Continue the surrounding expression with `) : (`.
                       // Continue the surrounding expression with ``${view} updates``.
                       `${view} updates`
-                    // Close the preceding block or object.
+                      // Close the preceding block or object.
                     )}
                     {/* Render span for this part of the workspace. */}
                     <span className="count-label">{items.length}</span>
-                  {/* Close the h2 element. */}
+                    {/* Close the h2 element. */}
                   </h2>
                   {/* Render div for this part of the workspace. */}
                   <div className="flex items-center gap-1 text-muted-foreground text-[10px]">
@@ -915,9 +915,9 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                     {state.strict ? "Strict matching" : "Explore mode"}
                     {/* Render span for this part of the workspace. */}
                     <span className="topic-dot ml-1" />
-                  {/* Close the div element. */}
+                    {/* Close the div element. */}
                   </div>
-                {/* Close the div element. */}
+                  {/* Close the div element. */}
                 </div>
                 {/* Render div for this part of the workspace. */}
                 <div className="feed-toolbar">
@@ -937,27 +937,27 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                         className={`filter-chip ${category === value ? "text-foreground" : "text-muted-foreground"}`}
                         // Update category so React refreshes the affected view.
                         onClick={() => setCategory(value)}
-                      // Close the preceding argument list.
+                        // Close the preceding argument list.
                       >
                         {/* Insert the value or conditional result of value === "All" into this view. */}
                         {value === "All"
-                          // Use this value when the preceding condition is true.
-                          ? "All updates"
-                          // Use this value when the preceding condition is false.
-                          : value === "GitHub Project"
-                            // Use this value when the preceding condition is true.
-                            ? "Projects"
-                            // Use this value when the preceding condition is false.
-                            : value === "Security"
-                              // Use this value when the preceding condition is true.
-                              ? "Security"
-                              // Use this value when the preceding condition is false.
-                              : value + "s"}
-                      {/* Close the Button element. */}
+                          ? // Use this value when the preceding condition is true.
+                            "All updates"
+                          : // Use this value when the preceding condition is false.
+                            value === "GitHub Project"
+                            ? // Use this value when the preceding condition is true.
+                              "Projects"
+                            : // Use this value when the preceding condition is false.
+                              value === "Security"
+                              ? // Use this value when the preceding condition is true.
+                                "Security"
+                              : // Use this value when the preceding condition is false.
+                                value + "s"}
+                        {/* Close the Button element. */}
                       </Button>
-                    // Close the preceding block or object.
+                      // Close the preceding block or object.
                     ))}
-                  {/* Close the div element. */}
+                    {/* Close the div element. */}
                   </div>
                   {/* Render div for this part of the workspace. */}
                   <div className="flex items-center gap-2">
@@ -971,13 +971,13 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                       onChange={(event) => setSort(event.target.value)}
                       // Apply the shared visual styles without changing the data.
                       className="bg-background text-muted-foreground text-[10px] max-w-24"
-                    // Close the preceding argument list.
+                      // Close the preceding argument list.
                     >
                       {/* Render option for this part of the workspace. */}
                       <option value="Relevant">Most relevant</option>
                       {/* Render option for this part of the workspace. */}
                       <option value="Important">Most important</option>
-                    {/* Close the select element. */}
+                      {/* Close the select element. */}
                     </select>
                     {/* Render IconButton for this part of the workspace. */}
                     <IconButton
@@ -987,11 +987,11 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                       label="Filter updates"
                       // Update modal so React refreshes the affected view.
                       onClick={() => setModal("filters")}
-                    // Render IconButton for this part of the workspace.
+                      // Render IconButton for this part of the workspace.
                     />
-                  {/* Close the div element. */}
+                    {/* Close the div element. */}
                   </div>
-                {/* Close the div element. */}
+                  {/* Close the div element. */}
                 </div>
                 {/* Require this condition as well as the preceding condition. */}
                 {fetching && <p className="page-subtitle py-5">Loading updates…</p>}
@@ -999,7 +999,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                 {items.map((item) => (
                   // Render ArticleCard for this part of the workspace.
                   <ArticleCard key={item.id} item={item} onOpen={() => open(item)} />
-                // Close the preceding block or object.
+                  // Close the preceding block or object.
                 ))}
                 {/* Require this condition as well as the preceding condition. */}
                 {items.length === 0 && !fetching && !liveError && (
@@ -1011,21 +1011,21 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                     <h2>
                       {/* Insert the value or conditional result of view === "Saved" ? "Your reading list starts here" : "No matching updates" into this view. */}
                       {view === "Saved" ? "Your reading list starts here" : "No matching updates"}
-                    {/* Close the h2 element. */}
+                      {/* Close the h2 element. */}
                     </h2>
                     {/* Render p for this part of the workspace. */}
                     <p className="page-subtitle">
                       {/* Insert the value or conditional result of view === "Saved" into this view. */}
                       {view === "Saved"
-                        // Use this value when the preceding condition is true.
-                        ? state.live
-                          // Use this value when the preceding condition is true.
-                          ? "Your saved articles will appear here."
-                          // Use this value when the preceding condition is false.
-                          : "Saved items will appear in this preview session."
-                        // Use this value when the preceding condition is false.
-                        : "Try another technology or a broader filter."}
-                    {/* Close the p element. */}
+                        ? // Use this value when the preceding condition is true.
+                          state.live
+                          ? // Use this value when the preceding condition is true.
+                            "Your saved articles will appear here."
+                          : // Use this value when the preceding condition is false.
+                            "Saved items will appear in this preview session."
+                        : // Use this value when the preceding condition is false.
+                          "Try another technology or a broader filter."}
+                      {/* Close the p element. */}
                     </p>
                     {/* Insert the value or conditional result of view === "Saved" ? ( into this view. */}
                     {view === "Saved" ? (
@@ -1037,12 +1037,12 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                           Browse your feed
                           {/* Render ArrowRight for this part of the workspace. */}
                           <ArrowRight />
-                        {/* Close the Link element. */}
+                          {/* Close the Link element. */}
                         </Link>
-                      {/* Close the Button element. */}
+                        {/* Close the Button element. */}
                       </Button>
-                    // Continue the surrounding expression with `) : (`.
                     ) : (
+                      // Continue the surrounding expression with `) : (`.
                       // Render Button for this part of the workspace.
                       <Button
                         // Select the existing button appearance.
@@ -1061,19 +1061,19 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                           setImportance(false);
                           // Update strict so React refreshes the affected view.
                           state.setStrict(false);
-                        // Close the preceding block or object.
+                          // Close the preceding block or object.
                         }}
-                      // Close the preceding argument list.
+                        // Close the preceding argument list.
                       >
                         {/* Display this label or explanatory text in the current view. */}
                         Clear filters
-                      {/* Close the Button element. */}
+                        {/* Close the Button element. */}
                       </Button>
-                    // Close the preceding block or object.
+                      // Close the preceding block or object.
                     )}
-                  {/* Close the div element. */}
+                    {/* Close the div element. */}
                   </div>
-                // Close the preceding block or object.
+                  // Close the preceding block or object.
                 )}
                 {/* Require this condition as well as the preceding condition. */}
                 {items.length > 0 && (
@@ -1083,13 +1083,13 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                     <Check size={14} className="text-primary" />
                     {/* Insert the value or conditional result of state.live into this view. */}
                     {state.live
-                      // Use this value when the preceding condition is true.
-                      ? "You’re caught up on this page."
-                      // Use this value when the preceding condition is false.
-                      : "You’re all caught up on your sample feed."}
-                  {/* Close the div element. */}
+                      ? // Use this value when the preceding condition is true.
+                        "You’re caught up on this page."
+                      : // Use this value when the preceding condition is false.
+                        "You’re all caught up on your sample feed."}
+                    {/* Close the div element. */}
                   </div>
-                // Close the preceding block or object.
+                  // Close the preceding block or object.
                 )}
                 {/* Require this condition as well as the preceding condition. */}
                 {state.live && view !== "Weekly Digest" && total > 20 && (
@@ -1103,17 +1103,17 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                       disabled={page === 0}
                       // Update page so React refreshes the affected view.
                       onClick={() => setPage((value) => value - 1)}
-                    // Close the preceding argument list.
+                      // Close the preceding argument list.
                     >
                       {/* Display this label or explanatory text in the current view. */}
                       Previous
-                    {/* Close the Button element. */}
+                      {/* Close the Button element. */}
                     </Button>
                     {/* Render span for this part of the workspace. */}
                     <span className="text-xs text-muted-foreground">
                       {/* Display this label or explanatory text in the current view. */}
                       Page {page + 1} of {Math.ceil(total / 20)}
-                    {/* Close the span element. */}
+                      {/* Close the span element. */}
                     </span>
                     {/* Render Button for this part of the workspace. */}
                     <Button
@@ -1123,17 +1123,17 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                       disabled={(page + 1) * 20 >= total}
                       // Update page so React refreshes the affected view.
                       onClick={() => setPage((value) => value + 1)}
-                    // Close the preceding argument list.
+                      // Close the preceding argument list.
                     >
                       {/* Display this label or explanatory text in the current view. */}
                       Next
-                    {/* Close the Button element. */}
+                      {/* Close the Button element. */}
                     </Button>
-                  {/* Close the div element. */}
+                    {/* Close the div element. */}
                   </div>
-                // Close the preceding block or object.
+                  // Close the preceding block or object.
                 )}
-              {/* Close the section element. */}
+                {/* Close the section element. */}
               </section>
               {/* Render aside for this part of the workspace. */}
               <aside className="right-rail">
@@ -1147,11 +1147,11 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                       <Flame size={15} className="text-security" />
                       {/* Display this label or explanatory text in the current view. */}
                       Worth your attention
-                    {/* Close the span element. */}
+                      {/* Close the span element. */}
                     </span>
                     {/* Render span for this part of the workspace. */}
                     <span className="count-label">{state.live ? "LIVE" : "SAMPLE"}</span>
-                  {/* Close the div element. */}
+                    {/* Close the div element. */}
                   </div>
                   {/* Insert the value or conditional result of (state.live ? liveItems : sampleContent) into this view. */}
                   {(state.live ? liveItems : sampleContent)
@@ -1161,7 +1161,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                       (item) =>
                         // Require this condition as well as the preceding condition.
                         item.important && item.tags.some((tag) => state.topics.includes(tag)),
-                    // Close the preceding argument list.
+                      // Close the preceding argument list.
                     )
                     // Apply map to the preceding result to build the next value.
                     .map((item) => (
@@ -1179,31 +1179,31 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                             className="h-auto text-foreground p-0 text-left whitespace-normal justify-start"
                             // Connect a click to this workspace action.
                             onClick={() => open(item)}
-                          // Close the preceding argument list.
+                            // Close the preceding argument list.
                           >
                             {/* Render h3 for this part of the workspace. */}
                             <h3>{item.title}</h3>
-                          {/* Close the Button element. */}
+                            {/* Close the Button element. */}
                           </Button>
                           {/* Render p for this part of the workspace. */}
                           <p>
                             {/* Insert the value or conditional result of item.source} · {item.category into this view. */}
                             {item.source} · {item.category}
-                          {/* Close the p element. */}
+                            {/* Close the p element. */}
                           </p>
-                        {/* Close the div element. */}
+                          {/* Close the div element. */}
                         </div>
-                      {/* Close the div element. */}
+                        {/* Close the div element. */}
                       </div>
-                    // Close the preceding block or object.
+                      // Close the preceding block or object.
                     ))}
                   {/* Render p for this part of the workspace. */}
                   <p className="text-[10px] text-muted-foreground">
                     {/* Display this label or explanatory text in the current view. */}
                     Official advisories are the source of truth.
-                  {/* Close the p element. */}
+                    {/* Close the p element. */}
                   </p>
-                {/* Close the section element. */}
+                  {/* Close the section element. */}
                 </section>
                 {/* Render section for this part of the workspace. */}
                 <section className="rail-section">
@@ -1215,7 +1215,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                       <Activity size={15} className="text-primary" />
                       {/* Display this label or explanatory text in the current view. */}
                       Your technology watchlist
-                    {/* Close the span element. */}
+                      {/* Close the span element. */}
                     </span>
                     {/* Render IconButton for this part of the workspace. */}
                     <IconButton
@@ -1225,9 +1225,9 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                       label="Edit watchlist"
                       // Update modal so React refreshes the affected view.
                       onClick={() => setModal("topics")}
-                    // Render IconButton for this part of the workspace.
+                      // Render IconButton for this part of the workspace.
                     />
-                  {/* Close the div element. */}
+                    {/* Close the div element. */}
                   </div>
                   {/* Define the callback used by the surrounding render or operation. */}
                   {state.topics.slice(0, 5).map((topic) => (
@@ -1241,7 +1241,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                         <h3>{topic}</h3>
                         {/* Render p for this part of the workspace. */}
                         <p>{state.live ? "Following" : "Following · Preview"}</p>
-                      {/* Close the div element. */}
+                        {/* Close the div element. */}
                       </div>
                       {/* Render Button for this part of the workspace. */}
                       <Button
@@ -1253,15 +1253,15 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                         aria-label={`Filter by ${topic}`}
                         // Update search so React refreshes the affected view.
                         onClick={() => state.setSearch(topic)}
-                      // Close the preceding argument list.
+                        // Close the preceding argument list.
                       >
                         {/* Render ChevronRight for this part of the workspace. */}
                         <ChevronRight size={13} />
-                      {/* Close the Button element. */}
+                        {/* Close the Button element. */}
                       </Button>
-                    {/* Close the div element. */}
+                      {/* Close the div element. */}
                     </div>
-                  // Close the preceding block or object.
+                    // Close the preceding block or object.
                   ))}
                   {/* Render Button for this part of the workspace. */}
                   <Button variant="outline" size="sm" className="w-full mt-2 text-xs" asChild>
@@ -1271,11 +1271,11 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                       Manage watchlist
                       {/* Render ArrowUpRight for this part of the workspace. */}
                       <ArrowUpRight />
-                    {/* Close the Link element. */}
+                      {/* Close the Link element. */}
                     </Link>
-                  {/* Close the Button element. */}
+                    {/* Close the Button element. */}
                   </Button>
-                {/* Close the section element. */}
+                  {/* Close the section element. */}
                 </section>
                 {/* Render section for this part of the workspace. */}
                 <section className="rail-section">
@@ -1287,9 +1287,9 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                       <History size={15} />
                       {/* Display this label or explanatory text in the current view. */}
                       Recently viewed
-                    {/* Close the span element. */}
+                      {/* Close the span element. */}
                     </span>
-                  {/* Close the div element. */}
+                    {/* Close the div element. */}
                   </div>
                   {/* Insert the value or conditional result of state.history.length === 0 ? ( into this view. */}
                   {state.history.length === 0 ? (
@@ -1297,17 +1297,17 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                     <p className="rail-footnote">
                       {/* Display this label or explanatory text in the current view. */}
                       Your next great idea starts with a little curiosity.
-                    {/* Close the p element. */}
+                      {/* Close the p element. */}
                     </p>
-                  // Continue the surrounding expression with `) : (`.
                   ) : (
+                    // Continue the surrounding expression with `) : (`.
                     // Define the callback used by the surrounding render or operation.
                     state.history.slice(0, 3).map((id) => {
                       // Calculate or store item for the following steps.
                       const item = (state.live ? liveItems : sampleContent).find(
                         // Define the callback used by the surrounding render or operation.
                         (value) => value.id === id,
-                      // Close the preceding argument list.
+                        // Close the preceding argument list.
                       );
                       // Return the computed result to the caller.
                       return item ? (
@@ -1321,17 +1321,17 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                           className="text-muted-foreground h-auto whitespace-normal text-left text-xs p-0 mb-3"
                           // Connect a click to this workspace action.
                           onClick={() => open(item)}
-                        // Close the preceding argument list.
+                          // Close the preceding argument list.
                         >
                           {/* Insert the value or conditional result of item.title into this view. */}
                           {item.title}
-                        {/* Close the Button element. */}
+                          {/* Close the Button element. */}
                         </Button>
-                      // Continue the surrounding expression with `) : null;`.
-                      ) : null;
-                    // Close the preceding block or object.
+                      ) : // Continue the surrounding expression with `) : null;`.
+                      null;
+                      // Close the preceding block or object.
                     })
-                  // Close the preceding block or object.
+                    // Close the preceding block or object.
                   )}
                   {/* Render Link for this part of the workspace. */}
                   <Link
@@ -1339,15 +1339,15 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                     to="/history"
                     // Apply the shared visual styles without changing the data.
                     className="text-[10px] text-primary flex gap-2 items-center mt-4"
-                  // Close the preceding argument list.
+                    // Close the preceding argument list.
                   >
                     {/* Display this label or explanatory text in the current view. */}
                     View reading history
                     {/* Render ArrowRight for this part of the workspace. */}
                     <ArrowRight size={12} />
-                  {/* Close the Link element. */}
+                    {/* Close the Link element. */}
                   </Link>
-                {/* Close the section element. */}
+                  {/* Close the section element. */}
                 </section>
                 {/* Render div for this part of the workspace. */}
                 <div className="flex items-start gap-3">
@@ -1361,27 +1361,27 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                     <p className="rail-footnote">
                       {/* Display this label or explanatory text in the current view. */}
                       Good intelligence isn’t more information. It’s the right information.
-                    {/* Close the p element. */}
+                      {/* Close the p element. */}
                     </p>
                     {/* Render p for this part of the workspace. */}
                     <p className="font-mono text-[9px] text-muted-foreground mt-4">
                       {/* Display this label or explanatory text in the current view. */}
                       DEVPULSE / PERSONAL INTELLIGENCE
-                    {/* Close the p element. */}
+                      {/* Close the p element. */}
                     </p>
-                  {/* Close the div element. */}
+                    {/* Close the div element. */}
                   </div>
-                {/* Close the div element. */}
+                  {/* Close the div element. */}
                 </div>
-              {/* Close the aside element. */}
+                {/* Close the aside element. */}
               </aside>
-            {/* Close the div element. */}
+              {/* Close the div element. */}
             </div>
-          // Close the preceding block or object.
+            // Close the preceding block or object.
           )}
-        {/* Close the main element. */}
+          {/* Close the main element. */}
         </main>
-      {/* Close the div element. */}
+        {/* Close the div element. */}
       </div>
       {/* Require this condition as well as the preceding condition. */}
       {modal === "topics" && (
@@ -1397,11 +1397,11 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
             <Check />
             {/* Insert the value or conditional result of state.live ? "Done" : "Apply to preview feed" into this view. */}
             {state.live ? "Done" : "Apply to preview feed"}
-          {/* Close the Button element. */}
+            {/* Close the Button element. */}
           </Button>
-        {/* Close the Modal element. */}
+          {/* Close the Modal element. */}
         </Modal>
-      // Close the preceding block or object.
+        // Close the preceding block or object.
       )}
       {/* Require this condition as well as the preceding condition. */}
       {modal === "filters" && (
@@ -1421,7 +1421,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                 value={source}
                 // Update source so React refreshes the affected view.
                 onChange={(event) => setSource(event.target.value)}
-              // Close the preceding argument list.
+                // Close the preceding argument list.
               >
                 {/* Render option for this part of the workspace. */}
                 <option>All</option>
@@ -1429,15 +1429,15 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                 {[
                   // Define the callback used by the surrounding render or operation.
                   ...new Set((state.live ? liveItems : sampleContent).map((item) => item.source)),
-                // Define the callback used by the surrounding render or operation.
+                  // Define the callback used by the surrounding render or operation.
                 ].map((value) => (
                   // Render option for this part of the workspace.
                   <option key={value}>{value}</option>
-                // Close the preceding block or object.
+                  // Close the preceding block or object.
                 ))}
-              {/* Close the select element. */}
+                {/* Close the select element. */}
               </select>
-            {/* Close the label element. */}
+              {/* Close the label element. */}
             </label>
             {/* Render label for this part of the workspace. */}
             <label className="flex gap-3 text-sm">
@@ -1449,11 +1449,11 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                 checked={importance}
                 // Update importance so React refreshes the affected view.
                 onChange={(event) => setImportance(event.target.checked)}
-              // Render input for this part of the workspace.
+                // Render input for this part of the workspace.
               />
               {/* Display this label or explanatory text in the current view. */}
               Important items only
-            {/* Close the label element. */}
+              {/* Close the label element. */}
             </label>
             {/* Render label for this part of the workspace. */}
             <label className="flex gap-3 text-sm">
@@ -1465,11 +1465,11 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                 checked={state.strict}
                 // Update strict so React refreshes the affected view.
                 onChange={(event) => state.setStrict(event.target.checked)}
-              // Render input for this part of the workspace.
+                // Render input for this part of the workspace.
               />
               {/* Display this label or explanatory text in the current view. */}
               Only technologies I follow
-            {/* Close the label element. */}
+              {/* Close the label element. */}
             </label>
             {/* Render label for this part of the workspace. */}
             <label className="block text-xs">
@@ -1487,9 +1487,9 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                 value={since}
                 // Update since so React refreshes the affected view.
                 onChange={(event) => setSince(event.target.value)}
-              // Render input for this part of the workspace.
+                // Render input for this part of the workspace.
               />
-            {/* Close the label element. */}
+              {/* Close the label element. */}
             </label>
             {/* Update modal so React refreshes the affected view. */}
             <Button className="w-full" onClick={() => setModal(null)}>
@@ -1497,13 +1497,13 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
               Apply filters
               {/* Render Check for this part of the workspace. */}
               <Check />
-            {/* Close the Button element. */}
+              {/* Close the Button element. */}
             </Button>
-          {/* Close the div element. */}
+            {/* Close the div element. */}
           </div>
-        {/* Close the Modal element. */}
+          {/* Close the Modal element. */}
         </Modal>
-      // Close the preceding block or object.
+        // Close the preceding block or object.
       )}
       {/* Require this condition as well as the preceding condition. */}
       {modal === "notifications" && (
@@ -1517,11 +1517,11 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
             <h2>A little quiet is a good thing.</h2>
             {/* Render p for this part of the workspace. */}
             <p className="page-subtitle">There are no live notifications in this preview.</p>
-          {/* Close the div element. */}
+            {/* Close the div element. */}
           </div>
-        {/* Close the Modal element. */}
+          {/* Close the Modal element. */}
         </Modal>
-      // Close the preceding block or object.
+        // Close the preceding block or object.
       )}
       {/* Require this condition as well as the preceding condition. */}
       {article && (
@@ -1535,15 +1535,15 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
             {article.source} ·{" "}
             {/* Insert the value or conditional result of article.demo into this view. */}
             {article.demo
-              // Use this value when the preceding condition is true.
-              ? "Sample item"
-              // Use this value when the preceding condition is false.
-              : article.publishedAt
-                // Use this value when the preceding condition is true.
-                ? new Date(article.publishedAt).toLocaleDateString()
-                // Use this value when the preceding condition is false.
-                : "Verified source"}
-          {/* Close the div element. */}
+              ? // Use this value when the preceding condition is true.
+                "Sample item"
+              : // Use this value when the preceding condition is false.
+                article.publishedAt
+                ? // Use this value when the preceding condition is true.
+                  new Date(article.publishedAt).toLocaleDateString()
+                : // Use this value when the preceding condition is false.
+                  "Verified source"}
+            {/* Close the div element. */}
           </div>
           {/* Render p for this part of the workspace. */}
           <p className="page-subtitle mt-5">{article.description}</p>
@@ -1555,33 +1555,33 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
               <Sparkles size={15} className="text-primary" />
               {/* Display this label or explanatory text in the current view. */}
               Why am I seeing this?
-            {/* Close the h3 element. */}
+              {/* Close the h3 element. */}
             </h3>
             {/* Render p for this part of the workspace. */}
             <p className="page-subtitle mt-2">
               {/* Insert the value or conditional result of state.live into this view. */}
               {state.live
-                // Use this value when the preceding condition is true.
-                ? article.why
-                // Use this value when the preceding condition is false.
-                : article.tags.filter((tag) => state.topics.includes(tag)).length
-                  // Use this value when the preceding condition is true.
-                  ? `You follow ${article.tags.filter((tag) => state.topics.includes(tag)).join(" and ")}.`
-                  // Use this value when the preceding condition is false.
-                  : "You have enabled broader technology discovery."}
-            {/* Close the p element. */}
+                ? // Use this value when the preceding condition is true.
+                  article.why
+                : // Use this value when the preceding condition is false.
+                  article.tags.filter((tag) => state.topics.includes(tag)).length
+                  ? // Use this value when the preceding condition is true.
+                    `You follow ${article.tags.filter((tag) => state.topics.includes(tag)).join(" and ")}.`
+                  : // Use this value when the preceding condition is false.
+                    "You have enabled broader technology discovery."}
+              {/* Close the p element. */}
             </p>
-          {/* Close the div element. */}
+            {/* Close the div element. */}
           </div>
           {/* Render p for this part of the workspace. */}
           <p className="page-subtitle mt-5">
             {/* Insert the value or conditional result of article.demo into this view. */}
             {article.demo
-              // Use this value when the preceding condition is true.
-              ? "This is an illustrative reading-list entry, not a verified current update."
-              // Use this value when the preceding condition is false.
-              : "Read the original source for full technical details. AI explanations are not enabled."}
-          {/* Close the p element. */}
+              ? // Use this value when the preceding condition is true.
+                "This is an illustrative reading-list entry, not a verified current update."
+              : // Use this value when the preceding condition is false.
+                "Read the original source for full technical details. AI explanations are not enabled."}
+            {/* Close the p element. */}
           </p>
           {/* Render div for this part of the workspace. */}
           <div className="flex gap-3 mt-6">
@@ -1593,9 +1593,9 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
                 Visit original source
                 {/* Render ExternalLink for this part of the workspace. */}
                 <ExternalLink />
-              {/* Close the a element. */}
+                {/* Close the a element. */}
               </a>
-            {/* Close the Button element. */}
+              {/* Close the Button element. */}
             </Button>
             {/* Render Button for this part of the workspace. */}
             <Button variant="outline" onClick={() => state.save(article.id)}>
@@ -1603,19 +1603,19 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
               <Bookmark />
               {/* Insert the value or conditional result of state.saved.includes(article.id) ? "Unsave" : "Save item" into this view. */}
               {state.saved.includes(article.id) ? "Unsave" : "Save item"}
-            {/* Close the Button element. */}
+              {/* Close the Button element. */}
             </Button>
-          {/* Close the div element. */}
+            {/* Close the div element. */}
           </div>
-        {/* Close the Modal element. */}
+          {/* Close the Modal element. */}
         </Modal>
-      // Close the preceding block or object.
+        // Close the preceding block or object.
       )}
-    {/* Close the div element. */}
+      {/* Close the div element. */}
     </div>
-  // Close the preceding argument list.
+    // Close the preceding argument list.
   );
-// Close the preceding block or object.
+  // Close the preceding block or object.
 }
 
 // Presentation of one DTO. Bookmark actions use shared state; an external link opens the original source.
@@ -1635,17 +1635,17 @@ function ArticleCard({ item, onOpen }: { item: ContentItem; onOpen: () => void }
           {item.source === "GitHub" ? (
             // Render Github for this part of the workspace.
             <Github size={13} />
-          // Continue the operation on ) : item using the shown method or property.
-          ) : item.source === "Spring Blog" ? (
+          ) : // Continue the operation on ) : item using the shown method or property.
+          item.source === "Spring Blog" ? (
             // Render Coffee for this part of the workspace.
             <Coffee size={13} />
-          // Continue the surrounding expression with `) : (`.
           ) : (
+            // Continue the surrounding expression with `) : (`.
             // Continue the operation on item using the shown method or property.
             item.source[0]
-          // Close the preceding block or object.
+            // Close the preceding block or object.
           )}
-        {/* Close the span element. */}
+          {/* Close the span element. */}
         </span>
         {/* Render span for this part of the workspace. */}
         <span>{item.source}</span>
@@ -1655,27 +1655,27 @@ function ArticleCard({ item, onOpen }: { item: ContentItem; onOpen: () => void }
         <span>
           {/* Insert the value or conditional result of item.demo into this view. */}
           {item.demo
-            // Use this value when the preceding condition is true.
-            ? "Sample item"
-            // Use this value when the preceding condition is false.
-            : item.publishedAt
-              // Use this value when the preceding condition is true.
-              ? new Date(item.publishedAt).toLocaleDateString()
-              // Use this value when the preceding condition is false.
-              : "Original source"}
-        {/* Close the span element. */}
+            ? // Use this value when the preceding condition is true.
+              "Sample item"
+            : // Use this value when the preceding condition is false.
+              item.publishedAt
+              ? // Use this value when the preceding condition is true.
+                new Date(item.publishedAt).toLocaleDateString()
+              : // Use this value when the preceding condition is false.
+                "Original source"}
+          {/* Close the span element. */}
         </span>
         {/* Render span for this part of the workspace. */}
         <span
           // Apply the shared visual styles without changing the data.
           className={`category ml-auto ${item.category === "Security" ? "security" : item.category === "GitHub Project" ? "github" : item.category === "Tutorial" ? "tutorial" : ""}`}
-        // Close the preceding argument list.
+          // Close the preceding argument list.
         >
           {/* Insert the value or conditional result of item.category into this view. */}
           {item.category}
-        {/* Close the span element. */}
+          {/* Close the span element. */}
         </span>
-      {/* Close the div element. */}
+        {/* Close the div element. */}
       </div>
       {/* Render h3 for this part of the workspace. */}
       <h3>
@@ -1687,19 +1687,19 @@ function ArticleCard({ item, onOpen }: { item: ContentItem; onOpen: () => void }
           className="p-0 h-auto text-foreground text-[length:inherit] font-[inherit] whitespace-normal text-left justify-start"
           // Connect a click to this workspace action.
           onClick={onOpen}
-        // Close the preceding argument list.
+          // Close the preceding argument list.
         >
           {/* Insert the value or conditional result of item.title into this view. */}
           {item.title}
-        {/* Close the Button element. */}
+          {/* Close the Button element. */}
         </Button>
-      {/* Close the h3 element. */}
+        {/* Close the h3 element. */}
       </h3>
       {/* Render p for this part of the workspace. */}
       <p className="article-description" data-feed-description="true">
         {/* Insert the value or conditional result of item.description into this view. */}
         {item.description}
-      {/* Close the p element. */}
+        {/* Close the p element. */}
       </p>
       {/* Require this condition as well as the preceding condition. */}
       {item.repository?.full_name && (
@@ -1709,9 +1709,9 @@ function ArticleCard({ item, onOpen }: { item: ContentItem; onOpen: () => void }
           {item.repository.language} · {item.repository.stars?.toLocaleString()} stars ·{" "}
           {/* Insert the value or conditional result of item.repository.forks?.toLocaleString()} forks into this view. */}
           {item.repository.forks?.toLocaleString()} forks
-        {/* Close the p element. */}
+          {/* Close the p element. */}
         </p>
-      // Close the preceding block or object.
+        // Close the preceding block or object.
       )}
       {/* Require this condition as well as the preceding condition. */}
       {item.release?.version && (
@@ -1719,9 +1719,9 @@ function ArticleCard({ item, onOpen }: { item: ContentItem; onOpen: () => void }
         <p className="page-subtitle mt-3">
           {/* Insert the value or conditional result of item.release.technology} · {item.release.version into this view. */}
           {item.release.technology} · {item.release.version}
-        {/* Close the p element. */}
+          {/* Close the p element. */}
         </p>
-      // Close the preceding block or object.
+        // Close the preceding block or object.
       )}
       {/* Render div for this part of the workspace. */}
       <div className="article-footer">
@@ -1733,11 +1733,11 @@ function ArticleCard({ item, onOpen }: { item: ContentItem; onOpen: () => void }
             <span className="tag" key={tag}>
               {/* Insert the value or conditional result of tag into this view. */}
               {tag}
-            {/* Close the span element. */}
+              {/* Close the span element. */}
             </span>
-          // Close the preceding block or object.
+            // Close the preceding block or object.
           ))}
-        {/* Close the div element. */}
+          {/* Close the div element. */}
         </div>
         {/* Render div for this part of the workspace. */}
         <div className="flex items-center shrink-0">
@@ -1751,13 +1751,13 @@ function ArticleCard({ item, onOpen }: { item: ContentItem; onOpen: () => void }
             className="why hidden sm:inline-flex h-7 px-2"
             // Connect a click to this workspace action.
             onClick={onOpen}
-          // Close the preceding argument list.
+            // Close the preceding argument list.
           >
             {/* Render Sparkles for this part of the workspace. */}
             <Sparkles size={12} />
             {/* Display this label or explanatory text in the current view. */}
             Why this matters
-          {/* Close the Button element. */}
+            {/* Close the Button element. */}
           </Button>
           {/* Render IconButton for this part of the workspace. */}
           <IconButton
@@ -1769,7 +1769,7 @@ function ArticleCard({ item, onOpen }: { item: ContentItem; onOpen: () => void }
             active={saved.includes(item.id)}
             // Connect a click to this workspace action.
             onClick={() => save(item.id)}
-          // Render IconButton for this part of the workspace.
+            // Render IconButton for this part of the workspace.
           />
           {/* Render Button for this part of the workspace. */}
           <Button
@@ -1783,25 +1783,25 @@ function ArticleCard({ item, onOpen }: { item: ContentItem; onOpen: () => void }
             title="Visit original source"
             // Name this control for assistive technology.
             aria-label={`Visit ${item.source}`}
-          // Close the preceding argument list.
+            // Close the preceding argument list.
           >
             {/* Render a for this part of the workspace. */}
             <a href={item.url} target="_blank" rel="noopener noreferrer">
               {/* Render ArrowUpRight for this part of the workspace. */}
               <ArrowUpRight />
-            {/* Close the a element. */}
+              {/* Close the a element. */}
             </a>
-          {/* Close the Button element. */}
+            {/* Close the Button element. */}
           </Button>
-        {/* Close the div element. */}
+          {/* Close the div element. */}
         </div>
-      {/* Close the div element. */}
+        {/* Close the div element. */}
       </div>
-    {/* Close the article element. */}
+      {/* Close the article element. */}
     </article>
-  // Close the preceding argument list.
+    // Close the preceding argument list.
   );
-// Close the preceding block or object.
+  // Close the preceding block or object.
 }
 // Backdrop closes the dialog; stopPropagation prevents clicks inside the dialog from closing it.
 // Define Modal and the inputs used by this part of the application.
@@ -1812,7 +1812,7 @@ function Modal({
   onClose,
   // Accept {   title,   onClose,   children, } as an input to this operation.
   children,
-// Accept {   title,   onClose,   children, } as an input to this operation.
+  // Accept {   title,   onClose,   children, } as an input to this operation.
 }: {
   // Human-readable title shown in the reading list.
   title: string;
@@ -1820,7 +1820,7 @@ function Modal({
   onClose: () => void;
   // Define the children field, callback, or option in this contract.
   children: React.ReactNode;
-// Accept {   title,   onClose,   children, } as an input to this operation.
+  // Accept {   title,   onClose,   children, } as an input to this operation.
 }) {
   // Begin the value returned by this function.
   return (
@@ -1838,7 +1838,7 @@ function Modal({
         aria-label={title}
         // Keep clicks inside the dialog from reaching its closing backdrop.
         onClick={(event) => event.stopPropagation()}
-      // Close the preceding argument list.
+        // Close the preceding argument list.
       >
         {/* Render div for this part of the workspace. */}
         <div className="flex items-start justify-between gap-4">
@@ -1846,17 +1846,17 @@ function Modal({
           <h2 className="text-xl font-semibold leading-relaxed">{title}</h2>
           {/* Render IconButton for this part of the workspace. */}
           <IconButton icon={X} label="Close dialog" onClick={onClose} />
-        {/* Close the div element. */}
+          {/* Close the div element. */}
         </div>
         {/* Insert the value or conditional result of children into this view. */}
         {children}
-      {/* Close the section element. */}
+        {/* Close the section element. */}
       </section>
-    {/* Close the div element. */}
+      {/* Close the div element. */}
     </div>
-  // Close the preceding argument list.
+    // Close the preceding argument list.
   );
-// Close the preceding block or object.
+  // Close the preceding block or object.
 }
 // Preference editor used on its page and in the customization modal; provider decides memory vs persistence.
 // Define TechnologyPanel and the inputs used by this part of the application.
@@ -1877,7 +1877,7 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
       ...state.preferences,
       // Selected experience level stored with the account preferences.
       experience: value as "Beginner" | "Intermediate" | "Advanced",
-    // Close the preceding block or object.
+      // Close the preceding block or object.
     });
   // Create keyword state and its setKeyword updater; the argument is the initial value.
   const [keyword, setKeyword] = useState("");
@@ -1899,9 +1899,9 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
           value={query}
           // Update query so React refreshes the affected view.
           onChange={(event) => setQuery(event.target.value)}
-        // Render input for this part of the workspace.
+          // Render input for this part of the workspace.
         />
-      {/* Close the div element. */}
+        {/* Close the div element. */}
       </div>
       {/* Render p for this part of the workspace. */}
       <p className="text-xs text-muted-foreground mb-5">
@@ -1909,7 +1909,7 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
         {topics.length} technologies selected ·{" "}
         {/* Insert the value or conditional result of state.live ? "Saved to your account" : "Session only" into this view. */}
         {state.live ? "Saved to your account" : "Session only"}
-      {/* Close the p element. */}
+        {/* Close the p element. */}
       </p>
       {/* Define the callback used by the surrounding render or operation. */}
       {Object.entries(technologyCategories).map(([category, values]) => {
@@ -1934,34 +1934,35 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
                     // Reflect whether this option is currently selected.
                     checked={topics.includes(topic)}
                     // Read the edited value and update its state.
-                    onChange={() =>
-                      // Update topics so React refreshes the affected view.
-                      setTopics(
-                        // Continue the operation on topics using the shown method or property.
-                        topics.includes(topic)
-                          // Use this value when the preceding condition is true.
-                          ? topics.filter((value) => value !== topic)
-                          // Use this value when the preceding condition is false.
-                          : [...topics, topic],
-                      // Close the preceding argument list.
-                      )
-                    // Close the preceding block or object.
+                    onChange={
+                      () =>
+                        // Update topics so React refreshes the affected view.
+                        setTopics(
+                          // Continue the operation on topics using the shown method or property.
+                          topics.includes(topic)
+                            ? // Use this value when the preceding condition is true.
+                              topics.filter((value) => value !== topic)
+                            : // Use this value when the preceding condition is false.
+                              [...topics, topic],
+                          // Close the preceding argument list.
+                        )
+                      // Close the preceding block or object.
                     }
-                  // Render input for this part of the workspace.
+                    // Render input for this part of the workspace.
                   />
                   {/* Render span for this part of the workspace. */}
                   <span>{topic}</span>
-                {/* Close the label element. */}
+                  {/* Close the label element. */}
                 </label>
-              // Close the preceding block or object.
+                // Close the preceding block or object.
               ))}
-            {/* Close the div element. */}
+              {/* Close the div element. */}
             </div>
-          {/* Close the div element. */}
+            {/* Close the div element. */}
           </div>
-        // Continue the surrounding expression with `) : null;`.
-        ) : null;
-      // Close the preceding block or object.
+        ) : // Continue the surrounding expression with `) : null;`.
+        null;
+        // Close the preceding block or object.
       })}
       {/* Render label for this part of the workspace. */}
       <label className="text-xs block mt-6">
@@ -1976,18 +1977,19 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
           // Display the current state value in this control.
           value={state.preferences.discovery}
           // Read the edited value and update its state.
-          onChange={(event) =>
-            // Continue the operation on state using the shown method or property.
-            state.updatePreferences({
-              // Pass ...state.preferences to the surrounding call or object.
-              ...state.preferences,
-              // Controls strict, related, or exploratory topic matching.
-              discovery: event.target.value as "strict" | "related" | "explore",
+          onChange={
+            (event) =>
+              // Continue the operation on state using the shown method or property.
+              state.updatePreferences({
+                // Pass ...state.preferences to the surrounding call or object.
+                ...state.preferences,
+                // Controls strict, related, or exploratory topic matching.
+                discovery: event.target.value as "strict" | "related" | "explore",
+                // Close the preceding block or object.
+              })
             // Close the preceding block or object.
-            })
-          // Close the preceding block or object.
           }
-        // Close the preceding argument list.
+          // Close the preceding argument list.
         >
           {/* Render option for this part of the workspace. */}
           <option value="strict">Strict — selected technologies only</option>
@@ -1995,9 +1997,9 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
           <option value="related">Related — include connected technologies</option>
           {/* Render option for this part of the workspace. */}
           <option value="explore">Explore — include new technologies</option>
-        {/* Close the select element. */}
+          {/* Close the select element. */}
         </select>
-      {/* Close the label element. */}
+        {/* Close the label element. */}
       </label>
       {/* Render div for this part of the workspace. */}
       <div className="mt-5">
@@ -2016,32 +2018,33 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
                 // Reflect whether this option is currently selected.
                 checked={state.preferences.priorityTechnologies.includes(topic)}
                 // Read the edited value and update its state.
-                onChange={() =>
-                  // Continue the operation on state using the shown method or property.
-                  state.updatePreferences({
-                    // Pass ...state.preferences to the surrounding call or object.
-                    ...state.preferences,
-                    // Selected technologies that receive additional ranking weight.
-                    priorityTechnologies: state.preferences.priorityTechnologies.includes(topic)
+                onChange={
+                  () =>
+                    // Continue the operation on state using the shown method or property.
+                    state.updatePreferences({
+                      // Pass ...state.preferences to the surrounding call or object.
+                      ...state.preferences,
                       // Selected technologies that receive additional ranking weight.
-                      ? state.preferences.priorityTechnologies.filter((value) => value !== topic)
-                      // Selected technologies that receive additional ranking weight.
-                      : [...state.preferences.priorityTechnologies, topic],
+                      priorityTechnologies: state.preferences.priorityTechnologies.includes(topic)
+                        ? // Selected technologies that receive additional ranking weight.
+                          state.preferences.priorityTechnologies.filter((value) => value !== topic)
+                        : // Selected technologies that receive additional ranking weight.
+                          [...state.preferences.priorityTechnologies, topic],
+                      // Close the preceding block or object.
+                    })
                   // Close the preceding block or object.
-                  })
-                // Close the preceding block or object.
                 }
-              // Render input for this part of the workspace.
+                // Render input for this part of the workspace.
               />
               {/* Insert the value or conditional result of topic into this view. */}
               {topic}
-            {/* Close the label element. */}
+              {/* Close the label element. */}
             </label>
-          // Close the preceding block or object.
+            // Close the preceding block or object.
           ))}
-        {/* Close the div element. */}
+          {/* Close the div element. */}
         </div>
-      {/* Close the div element. */}
+        {/* Close the div element. */}
       </div>
       {/* Render label for this part of the workspace. */}
       <label className="text-xs block mt-6">
@@ -2057,7 +2060,7 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
           value={experience}
           // Update experience so React refreshes the affected view.
           onChange={(event) => setExperience(event.target.value)}
-        // Close the preceding argument list.
+          // Close the preceding argument list.
         >
           {/* Render option for this part of the workspace. */}
           <option>Beginner</option>
@@ -2065,9 +2068,9 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
           <option>Intermediate</option>
           {/* Render option for this part of the workspace. */}
           <option>Advanced</option>
-        {/* Close the select element. */}
+          {/* Close the select element. */}
         </select>
-      {/* Close the label element. */}
+        {/* Close the label element. */}
       </label>
       {/* Render label for this part of the workspace. */}
       <label className="text-xs">Custom keyword</label>
@@ -2085,7 +2088,7 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
           value={keyword}
           // Update keyword so React refreshes the affected view.
           onChange={(event) => setKeyword(event.target.value)}
-        // Render input for this part of the workspace.
+          // Render input for this part of the workspace.
         />
         {/* Render Button for this part of the workspace. */}
         <Button
@@ -2107,19 +2110,19 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
                 ...state.preferences,
                 // Custom terms used to match relevant content.
                 keywords: [...state.preferences.keywords, keyword.trim()],
-              // Close the preceding block or object.
+                // Close the preceding block or object.
               });
             // Update keyword so React refreshes the affected view.
             setKeyword("");
-          // Close the preceding block or object.
+            // Close the preceding block or object.
           }}
-        // Close the preceding argument list.
+          // Close the preceding argument list.
         >
           {/* Render Plus for this part of the workspace. */}
           <Plus />
-        {/* Close the Button element. */}
+          {/* Close the Button element. */}
         </Button>
-      {/* Close the div element. */}
+        {/* Close the div element. */}
       </div>
       {/* Define the callback used by the surrounding render or operation. */}
       {state.preferences.keywords.map((topic) => (
@@ -2138,32 +2141,33 @@ function TechnologyPanel({ compact = false }: { compact?: boolean }) {
             // Name this control for assistive technology.
             aria-label={`Remove ${topic}`}
             // Connect a click to this workspace action.
-            onClick={() =>
-              // Continue the operation on state using the shown method or property.
-              state.updatePreferences({
-                // Pass ...state.preferences to the surrounding call or object.
-                ...state.preferences,
-                // Custom terms used to match relevant content.
-                keywords: state.preferences.keywords.filter((value) => value !== topic),
+            onClick={
+              () =>
+                // Continue the operation on state using the shown method or property.
+                state.updatePreferences({
+                  // Pass ...state.preferences to the surrounding call or object.
+                  ...state.preferences,
+                  // Custom terms used to match relevant content.
+                  keywords: state.preferences.keywords.filter((value) => value !== topic),
+                  // Close the preceding block or object.
+                })
               // Close the preceding block or object.
-              })
-            // Close the preceding block or object.
             }
-          // Close the preceding argument list.
+            // Close the preceding argument list.
           >
             {/* Render X for this part of the workspace. */}
             <X />
-          {/* Close the Button element. */}
+            {/* Close the Button element. */}
           </Button>
-        {/* Close the span element. */}
+          {/* Close the span element. */}
         </span>
-      // Close the preceding block or object.
+        // Close the preceding block or object.
       ))}
-    {/* Close the section element. */}
+      {/* Close the section element. */}
     </section>
-  // Close the preceding argument list.
+    // Close the preceding argument list.
   );
-// Close the preceding block or object.
+  // Close the preceding block or object.
 }
 // Settings reflects discovery/account state. Email digest delivery is not implemented by this panel.
 // Define SettingsPanel and the inputs used by this part of the application.
@@ -2190,13 +2194,13 @@ function SettingsPanel() {
             checked={strict}
             // Update strict so React refreshes the affected view.
             onChange={(event) => setStrict(event.target.checked)}
-          // Render input for this part of the workspace.
+            // Render input for this part of the workspace.
           />
           {/* Display this label or explanatory text in the current view. */}
           Strict matching — only technologies I follow
-        {/* Close the label element. */}
+          {/* Close the label element. */}
         </label>
-      {/* Close the section element. */}
+        {/* Close the section element. */}
       </section>
       {/* Render section for this part of the workspace. */}
       <section className="py-7 border-b border-border">
@@ -2206,21 +2210,21 @@ function SettingsPanel() {
         <p className="page-subtitle mt-3">
           {/* Insert the value or conditional result of state.live into this view. */}
           {state.live
-            // Use this value when the preceding condition is true.
-            ? `Signed in as ${state.account?.email}. Your preferences and bookmarks are saved to your account.`
-            // Use this value when the preceding condition is false.
-            : "No Spring Boot API is connected. Registration, sign-in, roles, and persistent preferences are not available yet."}
-        {/* Close the p element. */}
+            ? // Use this value when the preceding condition is true.
+              `Signed in as ${state.account?.email}. Your preferences and bookmarks are saved to your account.`
+            : // Use this value when the preceding condition is false.
+              "No Spring Boot API is connected. Registration, sign-in, roles, and persistent preferences are not available yet."}
+          {/* Close the p element. */}
         </p>
         {/* Render p for this part of the workspace. */}
         <p className="page-subtitle mt-3">
           {/* Insert the value or conditional result of state.live into this view. */}
           {state.live
-            // Use this value when the preceding condition is true.
-            ? "Session expires after one hour. Sign in again to continue."
-            // Use this value when the preceding condition is false.
-            : "Your current preview selections stay in this session and reset when the page is reloaded."}
-        {/* Close the p element. */}
+            ? // Use this value when the preceding condition is true.
+              "Session expires after one hour. Sign in again to continue."
+            : // Use this value when the preceding condition is false.
+              "Your current preview selections stay in this session and reset when the page is reloaded."}
+          {/* Close the p element. */}
         </p>
         {/* Require this condition as well as the preceding condition. */}
         {state.live && (
@@ -2228,11 +2232,11 @@ function SettingsPanel() {
           <Button variant="outline" className="mt-5" onClick={() => void state.logout()}>
             {/* Display this label or explanatory text in the current view. */}
             Sign out
-          {/* Close the Button element. */}
+            {/* Close the Button element. */}
           </Button>
-        // Close the preceding block or object.
+          // Close the preceding block or object.
         )}
-      {/* Close the section element. */}
+        {/* Close the section element. */}
       </section>
       {/* Render section for this part of the workspace. */}
       <section className="py-7">
@@ -2240,11 +2244,11 @@ function SettingsPanel() {
         <h2 className="font-semibold">Email digest</h2>
         {/* Render p for this part of the workspace. */}
         <p className="page-subtitle mt-3">Not configured. No emails will be sent.</p>
-      {/* Close the section element. */}
+        {/* Close the section element. */}
       </section>
-    {/* Close the div element. */}
+      {/* Close the div element. */}
     </div>
-  // Close the preceding argument list.
+    // Close the preceding argument list.
   );
-// Close the preceding block or object.
+  // Close the preceding block or object.
 }

@@ -18,7 +18,7 @@ export const Route = createFileRoute("/history")({
         name: "description",
         // Define the content field, callback, or option in this contract.
         content: "Recently Viewed for your developer technology stack in DevPulse.",
-      // Close the preceding block or object.
+        // Close the preceding block or object.
       },
       // Set the meta option in this object.
       { property: "og:title", content: "Recently Viewed — DevPulse" },
@@ -28,17 +28,17 @@ export const Route = createFileRoute("/history")({
         property: "og:description",
         // Define the content field, callback, or option in this contract.
         content: "Recently Viewed for your developer technology stack in DevPulse.",
-      // Close the preceding block or object.
+        // Close the preceding block or object.
       },
       // Set the meta option in this object.
       { property: "og:type", content: "website" },
       // Set the meta option in this object.
       { name: "twitter:card", content: "summary_large_image" },
-    // Close the preceding list.
+      // Close the preceding list.
     ],
-  // Close the preceding block or object.
+    // Close the preceding block or object.
   }),
   // Define the component field, callback, or option in this contract.
   component: () => <Dashboard view="Recently Viewed" />,
-// Close the preceding block or object.
+  // Close the preceding block or object.
 });
