@@ -720,6 +720,18 @@ mindmap
 | ⏳ | SMTP delivery verification — requires externally configured mail credentials and explicit activation. |
 | ⏳ | Docker execution verification — Docker is unavailable in this sandbox; configuration and Java packaging were checked separately. |
 
+## Documentation
+
+| Document | Description |
+|----------|-------------|
+| [Product](docs/product.md) | Vision, features, user journeys, delivery roadmap |
+| [Design](docs/design.md) | Architecture decisions, component breakdown, API contract, data model |
+| [Security](docs/security.md) | Threat model, authentication design, security controls, SDLC security process |
+| [SDLC Diagrams](docs/SDLC_DIAGRAMS.md) | Full set of architecture and flow diagrams (C4, ER, sequence, flowcharts) |
+| [Code Flow guide](docs/CODE_FLOW.md) | File-by-file reading guide with inline explanations |
+| [API Integration guide](docs/INTEGRATION.md) | Running the frontend and Spring Boot backend together |
+| [Backend setup](backend/README.md) | Java build, database setup, environment variables |
+
 ## Understand the code
 
 Start with [the code-flow reading guide](docs/CODE_FLOW.md). Application files include detailed comments for startup, navigation, authentication, preferences, feed ranking, bookmarks, source ingestion, and weekly digests. See [backend setup](backend/README.md) and [API integration](docs/INTEGRATION.md) for running the two parts together.
