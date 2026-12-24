@@ -34,10 +34,12 @@ const suggestions = [
 
 function AskPage() {
   const [input, setInput] = useState("");
+  // useChat sends the conversation to the TanStack Start route and updates messages as the reply streams in.
   const { messages, sendMessage, status, stop, error } = useChat({
     transport: new DefaultChatTransport({ api: "/api/code-flow-chat" }),
   });
   const busy = status === "submitted" || status === "streaming";
+  // Suggested questions, Enter and the Ask button all use this handler.
   const submit = (text: string) => {
     if (!text.trim() || busy) return;
     sendMessage({ text: text.trim() });
@@ -81,6 +83,7 @@ function AskPage() {
             </div>
           )}
           {messages.map((m) => {
+            // Join the text received so far so each reply grows in place as new parts arrive.
             const text = m.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
             return m.role === "user" ? (
               <div key={m.id} className="flex justify-end">
