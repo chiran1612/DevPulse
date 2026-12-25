@@ -69,6 +69,7 @@ import {
 } from "lucide-react";
 // Import the helpers from @/components/ui/button.
 import { Button } from "@/components/ui/button";
+import { ArticleAnalysis } from "@/components/article-analysis";
 // Import the helpers from @/components/devpulse-context.
 import { useDevPulse } from "@/components/devpulse-context";
 // Import { for use in this class.
@@ -1547,6 +1548,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
           </div>
           {/* Render p for this part of the workspace. */}
           <p className="page-subtitle mt-5">{article.description}</p>
+          <ArticleAnalysis key={article.id} article={article} />
           {/* Render div for this part of the workspace. */}
           <div className="mt-6 p-4 bg-secondary rounded-md">
             {/* Render h3 for this part of the workspace. */}
@@ -1580,11 +1582,11 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
               ? // Use this value when the preceding condition is true.
                 "This is an illustrative reading-list entry, not a verified current update."
               : // Use this value when the preceding condition is false.
-                "Read the original source for full technical details. AI explanations are not enabled."}
+                "Read the original source for full technical details."}
             {/* Close the p element. */}
           </p>
           {/* Render div for this part of the workspace. */}
-          <div className="flex gap-3 mt-6">
+          <div className="flex flex-wrap gap-3 mt-6">
             {/* Render Button for this part of the workspace. */}
             <Button asChild>
               {/* Render a for this part of the workspace. */}
