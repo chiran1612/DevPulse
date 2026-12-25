@@ -1,18 +1,4 @@
 services:
-  postgres:
-    image: postgres:17
-    environment:
-      POSTGRES_DB: devpulse
-      POSTGRES_USER: ${DATABASE_USER:-devpulse}
-      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?Set DATABASE_PASSWORD}
-    ports:
-      - "127.0.0.1:5432:5432"
-    volumes:
-      - postgres-data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d devpulse"]
-      interval: 5s
-      retries: 10
   backend:
     build: .
     ports:
@@ -20,8 +6,8 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-local}
       DEMO_USER_ENABLED: ${DEMO_USER_ENABLED:-true}
-      DATABASE_URL: jdbc:postgresql://postgres:5432/devpulse
-      DATABASE_USER: ${DATABASE_USER:-devpulse}
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL to your Neon JDBC URL}
+      DATABASE_USER: ${DATABASE_USER:?Set DATABASE_USER to your Neon role}
       DATABASE_PASSWORD: ${DATABASE_PASSWORD:?Set DATABASE_PASSWORD}
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET with your secret manager}
       FRONTEND_ORIGINS: ${FRONTEND_ORIGINS:-http://localhost:8080}
@@ -38,8 +24,6 @@ services:
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       MAIL_FROM: ${MAIL_FROM:-}
     depends_on:
-      postgres:
-        condition: service_healthy
       ollama:
         condition: service_healthy
   ollama:
@@ -54,20 +38,5 @@ services:
       interval: 10s
       retries: 20
       start_period: 120s
-  # Optional local-only database UI. Not started by default:
-  #   docker compose --profile tools up -d adminer
-  # Open http://localhost:8081 (System: PostgreSQL, Server: postgres,
-  # User/Password/Database from backend/.env).
-  adminer:
-    image: adminer:4
-    profiles: ["tools"]
-    ports:
-      - "127.0.0.1:8081:8080"
-    environment:
-      ADMINER_DEFAULT_SERVER: postgres
-    depends_on:
-      postgres:
-        condition: service_healthy
 volumes:
-  postgres-data:
   ollama-data:
