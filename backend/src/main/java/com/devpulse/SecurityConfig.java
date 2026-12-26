@@ -72,9 +72,11 @@ public class SecurityConfig {
     cors.setAllowedHeaders(List.of(
       "Content-Type",
       "X-XSRF-TOKEN",
+      "X-Lovable-AIG-Run-ID",
       "X-PostHog-Session-Id",
       "X-PostHog-Window-Id",
       "X-PostHog-Distinct-Id"));
+    cors.setExposedHeaders(List.of("X-Lovable-AIG-Run-ID"));
     // Update allow credentials so React refreshes the affected view.
     cors.setAllowCredentials(true);
     // Name of the original content provider.

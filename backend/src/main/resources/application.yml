@@ -37,6 +37,7 @@ app:
   ingestion-enabled: ${INGESTION_ENABLED:true}
   ingestion-delay-ms: ${INGESTION_DELAY_MS:3600000}
   github-token: ${GITHUB_TOKEN:}
+  lovable-api-key: ${LOVABLE_API_KEY:}
   mail-enabled: ${MAIL_ENABLED:false}
   mail-from: ${MAIL_FROM:}
   demo-user:

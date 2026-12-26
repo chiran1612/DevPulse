@@ -28,15 +28,23 @@ export class ApiFailure extends Error {
 let csrf: string | undefined;
 // Shared transport: obtain CSRF for writes -> send JSON with cookies -> translate errors -> parse optional JSON.
 // credentials: include lets the browser send/store the HttpOnly cookie without JavaScript reading it.
-// Continue the surrounding expression with `export async function api<T>(path: string, method = "GET", body?: unknown): Promise<T> {`.
-export async function api<T>(path: string, method = "GET", body?: unknown): Promise<T> {
+// Continue the surrounding expression with `export async function api<T>(path: string, method = "GET", body?: unknown, signal?: AbortSignal): Promise<T> {`.
+export async function api<T>(
+  path: string,
+  method = "GET",
+  body?: unknown,
+  signal?: AbortSignal,
+): Promise<T> {
   // Check the following condition before continuing.
   if (!apiOrigin) throw new ApiFailure(503, "No API address is configured.");
   // Fetch a fresh token before every mutation, including login/register. Spring validates the echoed header.
   // Check the following condition before continuing.
   if (method !== "GET") {
     // Send and accept the HttpOnly session cookies without reading them in JavaScript.
-    const response = await fetch(`${apiOrigin}/api/v1/auth/csrf`, { credentials: "include" });
+    const response = await fetch(`${apiOrigin}/api/v1/auth/csrf`, {
+      credentials: "include",
+      ...(signal ? { signal } : {}),
+    });
     // Check the following condition before continuing.
     if (!response.ok)
       // Stop this operation with the specified validation or service error.
@@ -57,12 +65,14 @@ export async function api<T>(path: string, method = "GET", body?: unknown): Prom
       credentials: "include",
       // Define the headers field, callback, or option in this contract.
       headers: { "Content-Type": "application/json", ...(csrf ? { "X-XSRF-TOKEN": csrf } : {}) },
+      ...(signal ? { signal } : {}),
       // Continue the operation on  using the shown method or property.
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       // Close the preceding block or object.
     });
-    // Continue the surrounding expression with `} catch {`.
-  } catch {
+    // Continue the surrounding expression with `} catch (e) {`.
+  } catch (e) {
+    if (signal?.aborted || (e instanceof Error && e.name === "AbortError")) throw e;
     // Stop this operation with the specified validation or service error.
     throw new ApiFailure(503, "Cannot reach the DevPulse service. Please try again.");
     // Close the preceding block or object.
@@ -128,6 +138,12 @@ export interface WeeklyDigest {
   items: ContentItem[];
   // Close the preceding block or object.
 }
+export interface ArticleAnalysisResult {
+  summary: string;
+  keyConcepts: string[];
+  whyItMatters: string;
+  whatToLearnNext: string;
+}
 // Feature-level helpers keep endpoint paths and save-vs-unsave HTTP methods out of UI components.
 // Continue the surrounding expression with `export const springApi = {`.
 export const springApi = {
@@ -151,6 +167,8 @@ export const springApi = {
   logout: () => api<void>("/auth/logout", "POST"),
   // Define the detail field, callback, or option in this contract.
   detail: (id: string) => api<ContentItem>(`/content/${id}`),
+  analyseArticle: (id: string, signal?: AbortSignal) =>
+    api<ArticleAnalysisResult>(`/content/${id}/analysis`, "POST", undefined, signal),
   // Define the save field, callback, or option in this contract.
   save: (id: string, saved: boolean) => api<void>(`/content/${id}/save`, saved ? "DELETE" : "POST"),
   // Define the viewed field, callback, or option in this contract.

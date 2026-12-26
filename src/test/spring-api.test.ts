@@ -48,4 +48,29 @@ describe("Spring API integration", () => {
     await expect(api("/feed")).rejects.toThrow("No API address is configured.");
     expect(fetcher).not.toHaveBeenCalled();
   });
+  it("forwards AbortSignal to CSRF and mutation requests and preserves abort errors", async () => {
+    vi.stubEnv("VITE_API_BASE_URL", "https://api.example.test");
+    const controller = new AbortController();
+    const abortError = new DOMException("Aborted", "AbortError");
+    const fetcher = vi
+      .fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ token: "tok" })))
+      .mockImplementationOnce(() => {
+        controller.abort();
+        return Promise.reject(abortError);
+      });
+    vi.stubGlobal("fetch", fetcher);
+    const { springApi } = await import("@/lib/spring-api");
+    await expect(springApi.analyseArticle("abc-123", controller.signal)).rejects.toBe(abortError);
+    expect(fetcher.mock.calls[0]?.[1]).toMatchObject({ signal: controller.signal });
+    expect(fetcher.mock.calls[1]?.[0]).toBe(
+      "https://api.example.test/api/v1/content/abc-123/analysis",
+    );
+    expect(fetcher.mock.calls[1]?.[1]).toMatchObject({
+      method: "POST",
+      credentials: "include",
+      signal: controller.signal,
+      headers: { "X-XSRF-TOKEN": "tok" },
+    });
+  });
 });

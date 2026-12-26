@@ -10,6 +10,8 @@ import org.springframework.security.core.Authentication;
 // Import org.springframework.web.bind.annotation.* for use in this class.
 import org.springframework.web.bind.annotation.*;
 
+import jakarta.servlet.http.HttpServletResponse;
+
 /**
  * Read/write API for feed, search, saved items, history, and content details.
  * Spring Security supplies the principal UUID; clients never choose the owner of a bookmark.
@@ -24,11 +26,13 @@ public class ContentController {
 
   // Keep this dependency or setting fixed for the lifetime of the service.
   private final ContentService service;
+  private final ArticleAnalysisService analysisService;
 
   // Define this method and its inputs for the following operation.
-  public ContentController(ContentService service) {
+  public ContentController(ContentService service, ArticleAnalysisService analysisService) {
     // Store the injected service dependency or setting on this instance.
     this.service = service;
+    this.analysisService = analysisService;
   // Close the preceding block or object.
   }
 
@@ -128,6 +132,24 @@ public class ContentController {
   // Close the preceding block or object.
   }
 
+  // Generate personalised AI analysis for one article preview; Spring supplies the reader UUID.
+ @PostMapping("/content/{id}/analysis")
+ArticleAnalysis analyse(
+    Authentication auth,
+    @PathVariable UUID id,
+    @RequestHeader(value = ArticleAnalysisService.RUN_ID_HEADER,
+                   required = false) String runId,
+    HttpServletResponse response
+) {
+    UUID userId = (UUID) auth.getPrincipal();
+
+    return analysisService.analyse(
+        userId,
+        id,
+        runId,
+        resultId -> response.setHeader(ArticleAnalysisService.RUN_ID_HEADER, resultId)
+    );
+}
   // Map POST requests /content/{id}/save.
   @PostMapping("/content/{id}/save")
   // Continue the surrounding expression with `void save(Authentication a, @PathVariable UUID id) {`.

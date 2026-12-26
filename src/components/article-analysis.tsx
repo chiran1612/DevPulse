@@ -3,32 +3,32 @@ import { ArrowRight, LoaderCircle, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { useDevPulse } from "@/components/devpulse-context";
 import { Button } from "@/components/ui/button";
-import { analyseArticle, type ArticlePreview } from "@/lib/ai/article-analysis";
+import { ApiFailure, springApi } from "@/lib/spring-api";
 import type { ContentItem } from "@/lib/devpulse";
 
 export function ArticleAnalysis({ article }: { article: ContentItem }) {
-  const { topics, preferences } = useDevPulse();
+  const { live, account } = useDevPulse();
   const [requested, setRequested] = useState(false);
-  const preview: ArticlePreview = {
-    title: article.title,
-    description: article.description,
-    tags: article.tags,
-    topics,
-    experience: preferences.experience,
-  };
 
   // Generate only on demand. Keep the result for this open article and cancel on close.
-  const { data, isFetching, isError, refetch } = useQuery({
-    queryKey: ["article-analysis", article.id, preview],
-    queryFn: ({ signal }) => analyseArticle({ data: preview, signal }),
-    enabled: requested,
+  const {
+    data: answer,
+    isFetching,
+    error,
+    refetch,
+  } = useQuery({
+    queryKey: ["article-analysis", account?.id, article.id],
+    queryFn: ({ signal }) => springApi.analyseArticle(article.id, signal),
+    enabled: requested && live && !!account,
     retry: false,
     staleTime: Infinity,
     gcTime: 0,
     refetchOnWindowFocus: false,
   });
-  const answer = data?.analysis;
-  const error = isError ? "Could not analyse this article. Please try again." : data?.error;
+
+  if (!live) {
+    return <p className="page-subtitle mt-5">AI analysis requires a live backend.</p>;
+  }
 
   return (
     <section className="mt-5" aria-label="AI Analysis">
@@ -57,7 +57,9 @@ export function ArticleAnalysis({ article }: { article: ContentItem }) {
       </div>
       {error && !isFetching && (
         <p role="alert" className="mt-2 text-sm text-destructive">
-          {error}
+          {error instanceof ApiFailure
+            ? error.message
+            : "Could not analyse this article. Please try again."}
         </p>
       )}
       {answer && (

@@ -361,6 +361,20 @@ public class ContentService {
 
   // Define this method and its inputs for the following operation.
   public Item detail(UUID user, UUID id) {
+    var row = requireRow(id);
+    // Calculate or store p for the following steps.
+    var p = preferences.get(user);
+    // Return the computed result to the caller.
+    return map(row, p, preferences.related(p.technologies()));
+  // Close the preceding block or object.
+  }
+
+  // Reuse already-loaded reader preferences so callers do not query them twice.
+  public Item detail(UUID id, PreferenceService.Preferences p) {
+    return map(requireRow(id), p, preferences.related(p.technologies()));
+  }
+
+  private Map<String, Object> requireRow(UUID id) {
     // Calculate or store rows for the following steps.
     var rows = db.queryForList(
       // Read content items using bound parameters rather than concatenating user input.
@@ -371,11 +385,7 @@ public class ContentService {
     );
     // Check whether the lookup found no matching record.
     if (rows.isEmpty()) throw new ApiError.Failure(HttpStatus.NOT_FOUND, "Article not found.");
-    // Calculate or store p for the following steps.
-    var p = preferences.get(user);
-    // Return the computed result to the caller.
-    return map(rows.getFirst(), p, preferences.related(p.technologies()));
-  // Close the preceding block or object.
+    return rows.getFirst();
   }
 
   // Check the article exists, then insert idempotently using the unique user/content pair.
