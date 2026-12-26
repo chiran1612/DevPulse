@@ -23,11 +23,14 @@ the practical use without assuming a personal background. Suggest one specific, 
 next step appropriate to that level. Use plain text without Markdown or section headings.`;
 
 export async function generateArticleAnalysis(preview: ArticlePreview) {
+  // Read the key on the server and stop here if the gateway is not configured.
   const apiKey = process.env["LOVABLE_API_KEY"];
   if (!apiKey) return { error: "AI analysis is not configured on this server." };
 
+  // Carry the incoming request's run ID through the gateway so we can trace this AI call.
   const request = getRequest();
   const gateway = createLovableAiGatewayRunIdFetch(getLovableAiGatewayRunId(request));
+  // Point the OpenAI client at Lovable's gateway and use its run ID helper for HTTP requests.
   const provider = createOpenAI({
     baseURL: "https://ai.gateway.lovable.dev/v1",
     apiKey,
@@ -36,22 +39,30 @@ export async function generateArticleAnalysis(preview: ArticlePreview) {
   });
 
   try {
+    // Wait for the complete answer so React can display all four sections together.
     const result = await generateText({
       model: provider.responses("openai/gpt-6-astra"),
+      // The system instructions describe the task. The prompt supplies this article and reader's preferences.
       system: instructions,
       prompt: JSON.stringify(preview),
+      // Ask for a structured answer and check its four fields against the Zod schema above.
       output: Output.object({ schema: analysis }),
+      // Ask the provider to disable response storage.
       providerOptions: { openai: { store: false } },
+      // Cancel generation if the request is aborted. Let the reader choose when to retry.
       abortSignal: request.signal,
       maxRetries: 0,
     });
+    // Return just the validated fields that the article panel displays.
     return { analysis: result.output };
   } catch (error) {
+    // Give the reader a specific message for rate limits or exhausted credits.
     const status = (error as { statusCode?: number })?.statusCode;
     if (status === 429) return { error: "Too many requests. Wait a moment and try again." };
     if (status === 402) return { error: "AI credits are used up for this workspace." };
     return { error: "Could not analyse this article. Please try again." };
   } finally {
+    // On success or failure, include the gateway's tracking ID if one is available.
     const runId = gateway.getRunId();
     if (runId) setResponseHeader("X-Lovable-AIG-Run-ID", runId);
   }
