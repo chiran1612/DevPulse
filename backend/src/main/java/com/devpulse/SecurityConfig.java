@@ -65,7 +65,16 @@ public class SecurityConfig {
     // Update allowed methods so React refreshes the affected view.
     cors.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
     // Update allowed headers so React refreshes the affected view.
-    cors.setAllowedHeaders(List.of("Content-Type", "X-XSRF-TOKEN"));
+    // The X-PostHog-* headers are added by PostHog's patched browser fetch
+    // (tracing_headers matches by hostname, port included in the origin check).
+    // Without them the CORS preflight approves only the other headers and Chrome
+    // blocks the actual cross-origin request to this API.
+    cors.setAllowedHeaders(List.of(
+      "Content-Type",
+      "X-XSRF-TOKEN",
+      "X-PostHog-Session-Id",
+      "X-PostHog-Window-Id",
+      "X-PostHog-Distinct-Id"));
     // Update allow credentials so React refreshes the affected view.
     cors.setAllowCredentials(true);
     // Name of the original content provider.
