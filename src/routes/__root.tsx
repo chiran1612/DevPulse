@@ -27,6 +27,15 @@ import appCss from "../styles.css?url";
 import { DevPulseProvider } from "@/components/devpulse-context";
 // Import the helpers from ../lib/lovable-error-reporting.
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { PostHogProvider } from "@posthog/react";
+// PostHog stays inert without a configured token; see src/lib/posthog.ts.
+import {
+  posthogHost,
+  posthogProjectToken,
+  posthogUiHost,
+  usePostHogSafe,
+  warnMissingPostHogToken,
+} from "../lib/posthog";
 
 // Define NotFoundComponent and the inputs used by this part of the application.
 function NotFoundComponent() {
@@ -77,12 +86,15 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   // Calculate or store router for the following steps.
   const router = useRouter();
+  const posthog = usePostHogSafe();
   // Run this side effect after rendering; the dependency list controls when it repeats.
   useEffect(() => {
     // Continue the surrounding expression with `reportLovableError(error, { boundary: "tanstack_root_error_component" });`.
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    // Mirror the root error to PostHog alongside the existing Lovable reporting.
+    posthog?.captureException(error);
     // Continue the surrounding expression with `}, [error]);`.
-  }, [error]);
+  }, [error, posthog]);
 
   // Begin the value returned by this function.
   return (
@@ -229,8 +241,25 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       {/* Render body for this part of the workspace. */}
       <body>
-        {/* Insert the value or conditional result of children into this view. */}
-        {children}
+        {/* PostHogProvider wraps the whole app (incl. the root error component) only
+            when a token is configured; without one the app renders unchanged. */}
+        {posthogProjectToken ? (
+          <PostHogProvider
+            apiKey={posthogProjectToken}
+            options={{
+              api_host: posthogHost,
+              ui_host: posthogUiHost,
+              defaults: "2026-08-30",
+              capture_exceptions: true,
+              debug: import.meta.env.DEV,
+              tracing_headers: typeof window !== "undefined" ? [window.location.hostname] : [],
+            }}
+          >
+            {children}
+          </PostHogProvider>
+        ) : (
+          children
+        )}
         {/* Render Scripts for this part of the workspace. */}
         <Scripts />
         {/* Close the body element. */}
@@ -247,6 +276,10 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   // Continue the operation on const { queryClient } = Route using the shown method or property.
   const { queryClient } = Route.useRouteContext();
+  // Fail loudly in development (only) when PostHog is unconfigured; production no-ops.
+  useEffect(() => {
+    warnMissingPostHogToken();
+  }, []);
 
   // Begin the value returned by this function.
   return (

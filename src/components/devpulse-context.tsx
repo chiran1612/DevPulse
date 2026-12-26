@@ -4,6 +4,8 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { toggleSaved, type DevPulsePreferences } from "@/lib/devpulse";
 // Import the types and helpers from @/lib/spring-api.
 import { api, apiOrigin, ApiFailure, springApi, type Account } from "@/lib/spring-api";
+// Null when PostHog is unconfigured, so every capture below is a safe no-op.
+import { usePostHogSafe } from "@/lib/posthog";
 
 // Shared workspace contract used by every page. Modal/filter state stays local to Dashboard,
 // but account, preferences, saved IDs, history IDs, and search survive leaf navigation.
@@ -97,6 +99,7 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState("");
   // Create revision state and its setRevision updater; the argument is the initial value.
   const [revision, setRevision] = useState(0);
+  const posthog = usePostHogSafe();
   // Restore session first; then read preferences/bookmarks/history in parallel. Only a 401 means signed out.
   // Other failures stay visible, and revision tells the dashboard to refresh after a successful read.
   // Calculate or store reload for the following steps.
@@ -111,6 +114,9 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
       const user = await springApi.me();
       // Update account so React refreshes the affected view.
       setAccount(user);
+      // Identify on every restored session (page refresh and right after login/register
+      // via reload). Email is a person property only, never an event property.
+      posthog?.identify(user.id, { email: user.email });
       // Start independent preference, bookmark, and history reads together.
       const [p, s, h] = await Promise.all([
         // Continue the operation on springApi using the shown method or property.
@@ -224,6 +230,10 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
       .save(id, saved.includes(id))
       // Apply then to the preceding result to build the next value.
       .then(async () => {
+        // Capture only after the service confirms the toggle; saved was read pre-call.
+        posthog?.capture(saved.includes(id) ? "article_unsaved" : "article_saved", {
+          article_id: id,
+        });
         // Update saved so React refreshes the affected view.
         setSaved(await api<string[]>("/saved/ids"));
         // Update revision so React refreshes the affected view.
@@ -262,6 +272,8 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
     await (register ? springApi.register : springApi.login)(email, password);
     // Wait for this asynchronous result before using it in the next step.
     await reload();
+    // identify() already ran inside reload(); capture the auth outcome in the handler.
+    posthog?.capture(register ? "user_signed_up" : "user_logged_in", { auth_method: "email" });
     // Close the preceding block or object.
   };
   // Revoke on the service first, then clear account-specific state so the next user does not see it.
@@ -269,6 +281,10 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
   const logout = async () => {
     // Wait for this asynchronous result before using it in the next step.
     await springApi.logout();
+    // Capture while still identified, then reset so the next person on this browser
+    // does not inherit this account's PostHog identity.
+    posthog?.capture("user_logged_out");
+    posthog?.reset();
     // Update account so React refreshes the affected view.
     setAccount(null);
     // Update saved so React refreshes the affected view.

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "runId": "1f1d7202-17e0-4cc9-91bb-e0daf2657a8e",
+  "tasks": [
+    {
+      "id": "5f948c29-f1b8-4646-863b-3a6cb2e419f3",
+      "type": "warehouse",
+      "status": "pending",
+      "dependsOn": [],
+      "inputs": {
+        "sources": [
+          {
+            "kind": "Github",
+            "label": "GitHub",
+            "matchedSignal": "found `GITHUB_TOKEN` in `backend/.env`"
+          },
+          {
+            "kind": "OpenAI",
+            "label": "OpenAI",
+            "matchedSignal": "found `@ai-sdk/openai` in package.json"
+          },
+          {
+            "kind": "Supabase",
+            "label": "Supabase",
+            "matchedSignal": "found `NEXT_PUBLIC_SUPABASE_URL` in `.env.local`"
+          }
+        ]
+      },
+      "attempts": 0,
+      "maxAttempts": 2,
+      "enqueuedBy": "orchestrator",
+      "optional": true,
+      "createdAt": "2026-12-26T16:04:21.386Z"
+    }
+  ]
+}

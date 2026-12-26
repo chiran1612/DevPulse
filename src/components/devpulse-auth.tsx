@@ -10,6 +10,8 @@ import { Button } from "@/components/ui/button";
 import { useDevPulse } from "./devpulse-context";
 // Import the helpers from @/lib/spring-api.
 import { api } from "@/lib/spring-api";
+// Null when PostHog is unconfigured, so captures below are safe no-ops.
+import { usePostHogSafe } from "@/lib/posthog";
 
 // One form covers login, registration, reset-link requests, and resetting with a URL token.
 // Auth mutations go through the shared CSRF/cookie client; passwords remain only in form state.
@@ -17,6 +19,7 @@ import { api } from "@/lib/spring-api";
 export function AccountForm({ reset = false }: { reset?: boolean }) {
   // Access the shared account, preferences, bookmarks, and workspace actions.
   const state = useDevPulse();
+  const posthog = usePostHogSafe();
   // reset is route-controlled; mode switches the normal account form without leaving the page.
   // Create mode state and its setMode updater; the argument is the initial value.
   const [mode, setMode] = useState<"login" | "register" | "forgot">(reset ? "forgot" : "login");
@@ -116,6 +119,8 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
                   if (!token) throw new Error("This reset link is invalid.");
                   // Wait for this asynchronous result before using it in the next step.
                   await api("/auth/reset-password", "POST", { token, password });
+                  // No email/token properties: the event marks completion only.
+                  posthog?.capture("password_reset_completed");
                   // Update the visible status or failure message with this result.
                   setMessage("Password updated. You can sign in now.");
                   // Use this alternative when the previous condition does not hold.
@@ -126,6 +131,8 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
                     email,
                     // Close the preceding block or object.
                   });
+                  // No email property: never send PII in capture properties.
+                  posthog?.capture("password_reset_requested");
                   // Update the visible status or failure message with this result.
                   setMessage(result.message);
                   // Use this alternative when the previous condition does not hold.
