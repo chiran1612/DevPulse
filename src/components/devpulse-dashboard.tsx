@@ -70,6 +70,7 @@ import {
 // Import the helpers from @/components/ui/button.
 import { Button } from "@/components/ui/button";
 import { ArticleAnalysis } from "@/components/article-analysis";
+import ReactMarkdown from "react-markdown";
 // Import the helpers from @/components/devpulse-context.
 import { useDevPulse } from "@/components/devpulse-context";
 // Import { for use in this class.
@@ -1547,9 +1548,26 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
             {/* Close the div element. */}
           </div>
           {/* Render p for this part of the workspace. */}
-          <p className="page-subtitle mt-5">{article.description}</p>
           <ArticleAnalysis key={article.id} article={article} />
-          {/* Render div for this part of the workspace. */}
+
+          {article.category === "Release" ? (
+            <div className="release-notes page-subtitle mt-5">
+              <ReactMarkdown
+                skipHtml
+                components={{
+                  a: ({ href, children }) => (
+                    <a href={href} target="_blank" rel="noopener noreferrer">
+                      {children}
+                    </a>
+                  ),
+                }}
+              >
+                {article.description}
+              </ReactMarkdown>
+            </div>
+          ) : (
+            <p className="page-subtitle mt-5">{article.description}</p>
+          )}
           <div className="mt-6 p-4 bg-secondary rounded-md">
             {/* Render h3 for this part of the workspace. */}
             <h3 className="text-sm font-semibold flex gap-2 items-center">
