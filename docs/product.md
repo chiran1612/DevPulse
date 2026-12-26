@@ -12,40 +12,46 @@ Developers waste time switching between RSS readers, Hacker News, GitHub notific
 
 ## Users
 
-| Persona | Goal |
-|---------|------|
-| **Developer** | Browse ranked tech news, save items, read weekly digests, chat with an AI grounded in the codebase |
-| **Administrator** | Manage content sources, trigger ingestion, monitor sync status |
+| Persona           | Goal                                                                                               |
+| ----------------- | -------------------------------------------------------------------------------------------------- |
+| **Developer**     | Browse ranked tech news, save items, read weekly digests, chat with an AI grounded in the codebase |
+| **Administrator** | Manage content sources, trigger ingestion, monitor sync status                                     |
 
 ---
 
 ## Core Features
 
 ### Personalized Feed
-Users select technology preferences (e.g. React, Java, PostgreSQL) and a discovery mode. The backend scores every candidate item against those preferences and returns a ranked page. Items with no relevance are excluded unless the user is in *explore* mode.
+
+Users select technology preferences (e.g. React, Java, PostgreSQL) and a discovery mode. The backend scores every candidate item against those preferences and returns a ranked page. Items with no relevance are excluded unless the user is in _explore_ mode.
 
 ### Content Sources
+
 The ingestion pipeline fetches from six source types on a scheduled basis:
 
-| Source | Type |
-|--------|------|
-| RSS / Atom feeds | Blogs, vendor news |
-| DEV.to | Community articles |
-| Hacker News | Top stories |
-| GitHub Search | Trending repositories |
-| GitHub Releases | Version announcements |
-| OSV | Security advisories |
+| Source           | Type                  |
+| ---------------- | --------------------- |
+| RSS / Atom feeds | Blogs, vendor news    |
+| DEV.to           | Community articles    |
+| Hacker News      | Top stories           |
+| GitHub Search    | Trending repositories |
+| GitHub Releases  | Version announcements |
+| OSV              | Security advisories   |
 
 ### Saved Items & Read History
+
 Users can bookmark any item. The backend tracks read history independently, so the saved list stays clean.
 
 ### Weekly Digest
+
 Every Monday UTC the backend generates a snapshot of up to 30 relevant items from the previous seven days. Subsequent requests for the same week return the same snapshot — no drift.
 
 ### AI — Ask the Code Flow (`/ask`)
+
 An AI assistant grounded in `docs/CODE_FLOW.md` and `docs/INTEGRATION.md`. The `LOVABLE_API_KEY` stays on the server; the browser never sees it.
 
 ### AI Chat (`/chat`)
+
 A streaming chat interface backed by a locally hosted Ollama LLM. The edge worker forwards the JWT cookie to Spring Boot; Spring Boot streams tokens back as SSE.
 
 ---
@@ -135,12 +141,12 @@ stateDiagram-v2
 
 ## Success Metrics
 
-| Metric | Target |
-|--------|--------|
-| Feed load time (p95) | < 500 ms |
-| Ingestion success rate | > 95% of sources per run |
-| Digest generation | Completes within 60 s for all users |
-| AI response first token | < 2 s |
+| Metric                  | Target                              |
+| ----------------------- | ----------------------------------- |
+| Feed load time (p95)    | < 500 ms                            |
+| Ingestion success rate  | > 95% of sources per run            |
+| Digest generation       | Completes within 60 s for all users |
+| AI response first token | < 2 s                               |
 
 ---
 

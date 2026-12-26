@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,9 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Application architecture
+
 - Keep TanStack Start routing and an isolated browser-safe API contract for the separately hosted Spring Boot service; the supported host cannot execute Java.
 - Keep the independent Maven backend under backend/ and out of the hosted app server graph; deploy Java separately and configure the browser API origin explicitly.
 - Use live Spring API data when configured; keep sample mode explicitly labeled when no API origin is configured and never fall back to samples on live request failures.
@@ -40,6 +43,7 @@ use the editor.
 - Explain request routing: AI ask page grounded in docs/CODE_FLOW.md lives at /ask; keep prompts and LOVABLE_API_KEY server-side in src/lib/ai/*.server.ts.
 
 <!-- posthog:setup:start -->
+
 ## PostHog
 
 This folder sends data to PostHog project 419371 on https://eu.posthog.com, set in `posthog.json`. Start PostHog tasks with these commands:
@@ -53,4 +57,5 @@ This folder sends data to PostHog project 419371 on https://eu.posthog.com, set 
 - Checking metrics or answering product questions: pass the HogQL on stdin, as in `hog query run - < query.sql` (see `hog skills search query data` for how to write HogQL)
 - Sending PostHog's browser requests through the app's own domain (reverse proxy): `hog skills read instrument-reverse-proxy`
 - Anything else: `hog skills search <keywords>`
+
 <!-- posthog:setup:end -->

@@ -705,32 +705,32 @@ mindmap
 
 ## SDLC Roadmap
 
-| Status | Milestone |
-|--------|-----------|
-| ✅ | Add 3,697 line-by-line explanations across 43 DevPulse frontend and Java application files; source equivalence verified, 20 tests passed, and preview selection/save/detail flow verified without runtime errors. |
-| ✅ | Add detailed inline explanations and a reading guide for the frontend and Spring Boot flow; 10 frontend and 10 Java tests passed, code-equivalence checks and preview save/detail flow verified. |
-| ✅ | Phase 1 frontend increment: Interactive dark dashboard, technology selection, search, saved items and mobile navigation; seven tests passed and preview flow verified. |
-| ✅ | Create a separately deployable Java 21 / Spring Boot / PostgreSQL backend, Flyway schema, security and preferences. |
-| ✅ | Implement and execute real GitHub, DEV.to, Hacker News, RSS/Atom and OSV ingestion; all ten configured sources returned SUCCESS. |
-| ✅ | Implement server-side personalization, search, bookmarks, releases, security and deterministic weekly reading-list digests. |
-| ✅ | Connect frontend authentication and live views without redesigning the interface; live-origin mode verified locally. |
-| ✅ | Execute 15 Java tests and an authenticated end-to-end flow; provide Windows setup, Docker configuration and served OpenAPI documentation. |
-| ✅ | AI "Ask the Code Flow" page grounded in the documented flow. |
-| ⏳ | Production hosting — requires a separate Java-capable deployment, not supplied by Lovable hosting. |
-| ⏳ | SMTP delivery verification — requires externally configured mail credentials and explicit activation. |
-| ⏳ | Docker execution verification — Docker is unavailable in this sandbox; configuration and Java packaging were checked separately. |
+| Status | Milestone                                                                                                                                                                                                         |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ✅     | Add 3,697 line-by-line explanations across 43 DevPulse frontend and Java application files; source equivalence verified, 20 tests passed, and preview selection/save/detail flow verified without runtime errors. |
+| ✅     | Add detailed inline explanations and a reading guide for the frontend and Spring Boot flow; 10 frontend and 10 Java tests passed, code-equivalence checks and preview save/detail flow verified.                  |
+| ✅     | Phase 1 frontend increment: Interactive dark dashboard, technology selection, search, saved items and mobile navigation; seven tests passed and preview flow verified.                                            |
+| ✅     | Create a separately deployable Java 21 / Spring Boot / PostgreSQL backend, Flyway schema, security and preferences.                                                                                               |
+| ✅     | Implement and execute real GitHub, DEV.to, Hacker News, RSS/Atom and OSV ingestion; all ten configured sources returned SUCCESS.                                                                                  |
+| ✅     | Implement server-side personalization, search, bookmarks, releases, security and deterministic weekly reading-list digests.                                                                                       |
+| ✅     | Connect frontend authentication and live views without redesigning the interface; live-origin mode verified locally.                                                                                              |
+| ✅     | Execute 15 Java tests and an authenticated end-to-end flow; provide Windows setup, Docker configuration and served OpenAPI documentation.                                                                         |
+| ✅     | AI "Ask the Code Flow" page grounded in the documented flow.                                                                                                                                                      |
+| ⏳     | Production hosting — requires a separate Java-capable deployment, not supplied by Lovable hosting.                                                                                                                |
+| ⏳     | SMTP delivery verification — requires externally configured mail credentials and explicit activation.                                                                                                             |
+| ⏳     | Docker execution verification — Docker is unavailable in this sandbox; configuration and Java packaging were checked separately.                                                                                  |
 
 ## Documentation
 
-| Document | Description |
-|----------|-------------|
-| [Product](docs/product.md) | Vision, features, user journeys, delivery roadmap |
-| [Design](docs/design.md) | Architecture decisions, component breakdown, API contract, data model |
-| [Security](docs/security.md) | Threat model, authentication design, security controls, SDLC security process |
-| [SDLC Diagrams](docs/SDLC_DIAGRAMS.md) | Full set of architecture and flow diagrams (C4, ER, sequence, flowcharts) |
-| [Code Flow guide](docs/CODE_FLOW.md) | File-by-file reading guide with inline explanations |
-| [API Integration guide](docs/INTEGRATION.md) | Running the frontend and Spring Boot backend together |
-| [Backend setup](backend/README.md) | Java build, database setup, environment variables |
+| Document                                     | Description                                                                   |
+| -------------------------------------------- | ----------------------------------------------------------------------------- |
+| [Product](docs/product.md)                   | Vision, features, user journeys, delivery roadmap                             |
+| [Design](docs/design.md)                     | Architecture decisions, component breakdown, API contract, data model         |
+| [Security](docs/security.md)                 | Threat model, authentication design, security controls, SDLC security process |
+| [SDLC Diagrams](docs/SDLC_DIAGRAMS.md)       | Full set of architecture and flow diagrams (C4, ER, sequence, flowcharts)     |
+| [Code Flow guide](docs/CODE_FLOW.md)         | File-by-file reading guide with inline explanations                           |
+| [API Integration guide](docs/INTEGRATION.md) | Running the frontend and Spring Boot backend together                         |
+| [Backend setup](backend/README.md)           | Java build, database setup, environment variables                             |
 
 ## Understand the code
 

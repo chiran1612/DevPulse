@@ -570,11 +570,7 @@
         ]
       },
       "execution": {
-        "lanes": [
-          "primary",
-          "sample-branch",
-          "error-branch"
-        ],
+        "lanes": ["primary", "sample-branch", "error-branch"],
         "steps": [
           {
             "id": "s-ui",
@@ -1066,9 +1062,7 @@
               "ref": "src/components/devpulse-dashboard.tsx:1510-1525",
               "snippet": "1510 | {modal === \"notifications\" && (\n1511 |   // Update modal so React refreshes the affected view.\n1512 |   <Modal title=\"Notifications\" onClose={() => setModal(null)}>\n1513 |     {/* Render div for this part of the workspace. */}\n1514 |     <div className=\"empty-state border-0\">\n1515 |       {/* Render Bell for this part of the workspace. */}\n1516 |       <Bell className=\"mx-auto text-muted-foreground\" />\n1517 |       {/* Render h2 for this part of the workspace. */}\n1518 |       <h2>A little quiet is a good thing.</h2>\n1519 |       {/* Render p for this part of the workspace. */}\n1520 |       <p className=\"page-subtitle\">There are no live notifications in this preview.</p>\n1521 |       {/* Close the div element. */}\n1522 |     </div>\n1523 |     {/* Close the Modal element. */}\n1524 |   </Modal>\n1525 |   // Close the preceding block or object."
             },
-            "details": [
-              "Sets local modal state to \"notifications\"; makes zero HTTP requests."
-            ]
+            "details": ["Sets local modal state to \"notifications\"; makes zero HTTP requests."]
           },
           {
             "id": "tb-backend-gap",
@@ -1098,9 +1092,7 @@
             "verification": "static-verified",
             "isReturn": true,
             "returnToCallout": "topbar-header",
-            "details": [
-              "Modal displays static empty state regardless of live or preview mode."
-            ]
+            "details": ["Modal displays static empty state regardless of live or preview mode."]
           }
         ]
       }
@@ -1298,9 +1290,7 @@
               "ref": "src/components/devpulse-dashboard.tsx:539-573",
               "snippet": " 539 |   {/* Display this label or explanatory text in the current view. */}\n 540 |   Following\n 541 |   {/* Update modal so React refreshes the affected view. */}\n 542 |   <IconButton icon={Plus} label=\"Add technologies\" onClick={() => setModal(\"topics\")} />\n 543 |   {/* Close the div element. */}\n 544 | </div>\n 545 | {/* Define the callback used by the surrounding render or operation. */}\n 546 | {state.topics.slice(0, 5).map((topic) => (\n 547 |   // Render Button for this part of the workspace.\n 548 |   <Button\n 549 |     // Select the existing button appearance.\n 550 |     variant=\"ghost\"\n 551 |     // Give React a stable identity when rendering this list.\n 552 |     key={topic}\n 553 |     // Apply the shared visual styles without changing the data.\n 554 |     className=\"justify-start text-muted-foreground h-9 px-3 text-xs\"\n 555 |     // Update search so React refreshes the affected view.\n 556 |     onClick={() => state.setSearch(state.search === topic ? \"\" : topic)}\n 557 |     // Close the preceding argument list.\n 558 |   >\n 559 |     {/* Render span for this part of the workspace. */}\n 560 |     <span className=\"topic-dot\" />\n 561 |     {/* Insert the value or conditional result of topic into this view. */}\n 562 |     {topic}\n 563 |     {/* Close the Button element. */}\n 564 |   </Button>\n 565 |   // Close the preceding block or object.\n 566 | ))}\n 567 | {/* Render Link for this part of the workspace. */}\n 568 | <Link to=\"/technologies\" className=\"nav-item text-xs\">\n ... | (truncated at 30 lines; see src/components/devpulse-dashboard.tsx:539-573)"
             },
-            "details": [
-              "Clicking an active topic clears search back to empty string."
-            ]
+            "details": ["Clicking an active topic clears search back to empty string."]
           },
           {
             "id": "sf-handler",
@@ -1414,9 +1404,7 @@
               "ref": "src/components/devpulse-dashboard.tsx:741-750",
               "snippet": " 741 |     {/* Render span for this part of the workspace. */}\n 742 |     <span className=\"hidden sm:inline\">Customize feed</span>\n 743 |     {/* Close the Button element. */}\n 744 |   </Button>\n 745 |   {/* Close the div element. */}\n 746 | </div>\n 747 | {/* Render div for this part of the workspace. */}\n 748 | <div className=\"preview-note\">\n 749 |   {/* Render CircleHelp for this part of the workspace. */}\n 750 |   <CircleHelp size={13} className=\"preview-dot\" />"
             },
-            "details": [
-              "Calls setModal(\"topics\") to open dialog; does not hit network on open."
-            ]
+            "details": ["Calls setModal(\"topics\") to open dialog; does not hit network on open."]
           },
           {
             "id": "cf-modal",
@@ -1544,9 +1532,7 @@
               "ref": "src/components/devpulse-dashboard.tsx:789-868",
               "snippet": " 789 | // Render div for this part of the workspace.\n 790 | <div className=\"digest-cover\">\n 791 |   {/* Render img for this part of the workspace. */}\n 792 |   <img\n 793 |     // Load the bundled cover image used by this view.\n 794 |     src={digestArt}\n 795 |     // Pass the width option to this element.\n 796 |     width={1152}\n 797 |     // Pass the height option to this element.\n 798 |     height={576}\n 799 |     // Describe the cover image for readers who cannot see it.\n 800 |     alt=\"Layered glass computing architecture\"\n 801 |     // Render img for this part of the workspace.\n 802 |   />\n 803 |   {/* Render div for this part of the workspace. */}\n 804 |   <div className=\"digest-copy\">\n 805 |     {/* Render span for this part of the workspace. */}\n 806 |     <span className=\"eyebrow flex items-center gap-2\">\n 807 |       {/* Render Sparkles for this part of the workspace. */}\n 808 |       <Sparkles size={12} />\n 809 |       {/* Display this label or explanatory text in the current view. */}\n 810 |       The weekly perspective\n 811 |       {/* Close the span element. */}\n 812 |     </span>\n 813 |     {/* Render h2 for this part of the workspace. */}\n 814 |     <h2>Your stack. In focus.</h2>\n 815 |     {/* Render p for this part of the workspace. */}\n 816 |     <p>\n ... | (truncated at 28 lines; see src/components/devpulse-dashboard.tsx:789-868)"
             },
-            "details": [
-              "Visible only when view === \"For You\" || view === \"Weekly Digest\"."
-            ]
+            "details": ["Visible only when view === \"For You\" || view === \"Weekly Digest\"."]
           },
           {
             "id": "dc-route",

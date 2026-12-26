@@ -60,14 +60,11 @@ Initialize the PostHog client with your project token:
 Node.js
 
 ```javascript
-import { PostHog } from 'posthog-node'
+import { PostHog } from "posthog-node";
 
-const client = new PostHog(
-    '<ph_project_token>',
-    {
-        host: 'https://us.i.posthog.com'
-    }
-)
+const client = new PostHog("<ph_project_token>", {
+  host: "https://us.i.posthog.com",
+});
 ```
 
 ## Send an event
@@ -80,18 +77,18 @@ Node.js
 
 ```javascript
 client.capture({
-    distinctId: 'distinct_id_of_the_user',
-    event: 'event_name',
-    properties: {
-        property1: 'value',
-        property2: 'value',
-    },
-})
+  distinctId: "distinct_id_of_the_user",
+  event: "event_name",
+  properties: {
+    property1: "value",
+    property2: "value",
+  },
+});
 
 // The client sends events in batches. Call shutdown() before the process
 // exits so that queued events are sent. In a long-running server, call it
 // once when the server stops.
-await client.shutdown()
+await client.shutdown();
 ```
 
 ## Evaluate boolean feature flags
@@ -101,11 +98,11 @@ Required
 Check if a feature flag is enabled:
 
 ```javascript
-const flags = await client.evaluateFlags('distinct_id_of_your_user', { flagKeys: ['flag-key'] })
-if (flags.isEnabled('flag-key')) {
-    // Your code if the flag is enabled
-    // Optional: fetch the payload
-    const matchedFlagPayload = flags.getFlagPayload('flag-key')
+const flags = await client.evaluateFlags("distinct_id_of_your_user", { flagKeys: ["flag-key"] });
+if (flags.isEnabled("flag-key")) {
+  // Your code if the flag is enabled
+  // Optional: fetch the payload
+  const matchedFlagPayload = flags.getFlagPayload("flag-key");
 }
 ```
 
@@ -116,12 +113,13 @@ Optional
 For multivariate flags, check which variant the user has been assigned:
 
 ```javascript
-const flags = await client.evaluateFlags('distinct_id_of_your_user', { flagKeys: ['flag-key'] })
-const enabledVariant = flags.getFlag('flag-key')
-if (enabledVariant === 'variant-key') {  // replace 'variant-key' with the key of your variant
-    // Do something differently for this user
-    // Optional: fetch the payload
-    const matchedFlagPayload = flags.getFlagPayload('flag-key')
+const flags = await client.evaluateFlags("distinct_id_of_your_user", { flagKeys: ["flag-key"] });
+const enabledVariant = flags.getFlag("flag-key");
+if (enabledVariant === "variant-key") {
+  // replace 'variant-key' with the key of your variant
+  // Do something differently for this user
+  // Optional: fetch the payload
+  const matchedFlagPayload = flags.getFlagPayload("flag-key");
 }
 ```
 
@@ -141,10 +139,10 @@ Node.js
 
 ```javascript
 client.capture({
-    distinctId: 'distinct_id_of_your_user',
-    event: 'event_name',
-    sendFeatureFlags: true,
-})
+  distinctId: "distinct_id_of_your_user",
+  event: "event_name",
+  sendFeatureFlags: true,
+});
 ```
 
 ## Include $feature property
@@ -155,12 +153,12 @@ Node.js
 
 ```javascript
 client.capture({
-    distinctId: 'distinct_id_of_your_user',
-    event: 'event_name',
-    properties: {
-        '$feature/feature-flag-key': 'variant-key' // replace feature-flag-key with your flag key. Replace 'variant-key' with the key of your variant
-    },
-})
+  distinctId: "distinct_id_of_your_user",
+  event: "event_name",
+  properties: {
+    "$feature/feature-flag-key": "variant-key", // replace feature-flag-key with your flag key. Replace 'variant-key' with the key of your variant
+  },
+});
 ```
 
 ## Override server properties
@@ -170,28 +168,25 @@ Optional
 Sometimes, you may want to evaluate feature flags using properties that haven't been ingested yet, or were set incorrectly earlier. You can provide properties to evaluate the flag with:
 
 ```javascript
-const flags = await client.evaluateFlags(
-    'distinct_id_of_the_user',
-    {
-        personProperties: {
-            'property_name': 'value'
-        },
-        groups: {
-            "your_group_type": "your_group_id",
-            "another_group_type": "your_group_id",
-        },
-        groupProperties: {
-            'your_group_type': {
-                'group_property_name': 'value'
-            },
-            'another_group_type': {
-                'group_property_name': 'value'
-            },
-        },
-        flagKeys: ['flag-key'],
-    }
-)
-const flagValue = flags.getFlag('flag-key')
+const flags = await client.evaluateFlags("distinct_id_of_the_user", {
+  personProperties: {
+    property_name: "value",
+  },
+  groups: {
+    your_group_type: "your_group_id",
+    another_group_type: "your_group_id",
+  },
+  groupProperties: {
+    your_group_type: {
+      group_property_name: "value",
+    },
+    another_group_type: {
+      group_property_name: "value",
+    },
+  },
+  flagKeys: ["flag-key"],
+});
+const flagValue = flags.getFlag("flag-key");
 ```
 
 ## Running experiments
@@ -206,10 +201,10 @@ Recommended
 
 Now that you're evaluating flags, continue with the resources below to learn what else Feature Flags enables within the PostHog platform.
 
-| Resource | Description |
-| --- | --- |
-| [Creating a feature flag](https://posthog.com/docs/feature-flags/creating-feature-flags.md) | How to create a feature flag in PostHog |
-| [Adding feature flag code](https://posthog.com/docs/feature-flags/adding-feature-flag-code.md) | How to check flags in your code for all platforms |
+| Resource                                                                                          | Description                                                           |
+| ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| [Creating a feature flag](https://posthog.com/docs/feature-flags/creating-feature-flags.md)       | How to create a feature flag in PostHog                               |
+| [Adding feature flag code](https://posthog.com/docs/feature-flags/adding-feature-flag-code.md)    | How to check flags in your code for all platforms                     |
 | [Framework-specific guides](https://posthog.com/docs/feature-flags/tutorials.md#framework-guides) | Setup guides for React Native, Next.js, Flutter, and other frameworks |
-| [How to do a phased rollout](https://posthog.com/tutorials/phased-rollout.md) | Gradually roll out features to minimize risk |
-| [More tutorials](https://posthog.com/docs/feature-flags/tutorials.md) | Other real-world examples and use cases |
+| [How to do a phased rollout](https://posthog.com/tutorials/phased-rollout.md)                     | Gradually roll out features to minimize risk                          |
+| [More tutorials](https://posthog.com/docs/feature-flags/tutorials.md)                             | Other real-world examples and use cases                               |

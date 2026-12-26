@@ -102,8 +102,7 @@
 
   function renderHeader() {
     document.title = `Visual Codebase Explorer — ${mapData.title}`;
-    els.headerMeta.textContent =
-      `Screen: ${mapData.title} · Route: ${mapData.route} · Rev: ${mapData.repoRevision} (${mapData.repoBranch}) · Entry: ${mapData.entryFile}`;
+    els.headerMeta.textContent = `Screen: ${mapData.title} · Route: ${mapData.route} · Rev: ${mapData.repoRevision} (${mapData.repoBranch}) · Entry: ${mapData.entryFile}`;
 
     els.colorLegend.innerHTML = "";
     for (const item of mapData.colorLegend) {
@@ -214,7 +213,10 @@
       const isRel = !isSelected && related.has(c.id);
       const shouldDim = Boolean(dimUnrelated && selectedCalloutId && !isSelected && !isRel);
 
-      for (const node of [document.getElementById(`rect-${c.id}`), document.getElementById(`box-${c.id}`)]) {
+      for (const node of [
+        document.getElementById(`rect-${c.id}`),
+        document.getElementById(`box-${c.id}`),
+      ]) {
         if (!node) continue;
         node.setAttribute("aria-pressed", String(isSelected));
         node.classList.toggle("is-related", isRel);
@@ -224,7 +226,9 @@
   }
 
   function pointsToPath(pts) {
-    return pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+    return pts
+      .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+      .join(" ");
   }
 
   function drawConnectors() {
@@ -357,7 +361,16 @@
           "marker-end": `url(#arrow-${c.role})`,
         }),
       );
-      grp.appendChild(svgEl("circle", { cx: ax, cy: ay, r: 3.5, fill: color, stroke: "#fff", "stroke-width": 1.25 }));
+      grp.appendChild(
+        svgEl("circle", {
+          cx: ax,
+          cy: ay,
+          r: 3.5,
+          fill: color,
+          stroke: "#fff",
+          "stroke-width": 1.25,
+        }),
+      );
       anchorGroup.appendChild(grp);
     }
     svg.appendChild(anchorGroup);
@@ -431,7 +444,12 @@
         }),
       );
       edgeGroup.appendChild(grp);
-      pillQueue.push({ text: edge.label, x: labelPos.x, y: labelPos.y, dimmed: dimUnrelated && !activeEdge });
+      pillQueue.push({
+        text: edge.label,
+        x: labelPos.x,
+        y: labelPos.y,
+        dimmed: dimUnrelated && !activeEdge,
+      });
     }
     svg.appendChild(edgeGroup);
 
@@ -489,19 +507,32 @@
     c.innerHTML = "";
 
     const makeCard = (item, isCurrent = false) =>
-      el("div", { className: `struct-card${isCurrent ? " is-current" : ""}`, "data-role": item.role || "component" }, [
-        el("div", { className: "struct-card-title", textContent: item.name }),
-        item.ref ? el("div", { className: "struct-card-ref", textContent: item.ref }) : null,
-        item.note ? el("div", { className: "struct-card-note", textContent: item.note }) : null,
-        item.edge ? el("div", { className: "struct-card-note", textContent: `edge: ${item.edge}` }) : null,
-      ]);
+      el(
+        "div",
+        {
+          className: `struct-card${isCurrent ? " is-current" : ""}`,
+          "data-role": item.role || "component",
+        },
+        [
+          el("div", { className: "struct-card-title", textContent: item.name }),
+          item.ref ? el("div", { className: "struct-card-ref", textContent: item.ref }) : null,
+          item.note ? el("div", { className: "struct-card-note", textContent: item.note }) : null,
+          item.edge
+            ? el("div", { className: "struct-card-note", textContent: `edge: ${item.edge}` })
+            : null,
+        ],
+      );
 
     const grid = el("div", { className: "struct-grid" }, [
       el("div", { className: "struct-col" }, [makeCard(structure.parent)]),
       el("div", { className: "struct-arrow", textContent: "renders" }),
       el("div", { className: "struct-col" }, [makeCard(structure.current, true)]),
       el("div", { className: "struct-arrow", textContent: "contains" }),
-      el("div", { className: "struct-col" }, structure.children.map((ch) => makeCard(ch))),
+      el(
+        "div",
+        { className: "struct-col" },
+        structure.children.map((ch) => makeCard(ch)),
+      ),
     ]);
     c.appendChild(grid);
 
@@ -530,14 +561,16 @@
       body.appendChild(
         el("p", {
           className: "empty-note",
-          textContent: "Select any node in the execution flow to inspect its source evidence, snippet, and payload table.",
+          textContent:
+            "Select any node in the execution flow to inspect its source evidence, snippet, and payload table.",
         }),
       );
       return;
     }
 
     body.appendChild(el("h4", { textContent: node.title }));
-    if (node.subtitle) body.appendChild(el("p", { className: "ev-subtitle", textContent: node.subtitle }));
+    if (node.subtitle)
+      body.appendChild(el("p", { className: "ev-subtitle", textContent: node.subtitle }));
 
     const actions = el("div", { className: "ev-actions" }, [statusBadge(node.verification)]);
     if (node.evidence) {
@@ -579,7 +612,9 @@
     }
 
     if (node.evidence?.snippet) {
-      const codeText = hideComments ? stripInlineComments(node.evidence.snippet) : node.evidence.snippet;
+      const codeText = hideComments
+        ? stripInlineComments(node.evidence.snippet)
+        : node.evidence.snippet;
       body.appendChild(
         el("div", { className: "snippet-wrap" }, [
           el("div", { className: "snippet-head" }, [
@@ -681,7 +716,9 @@
           });
           jump.addEventListener("click", () => {
             selectCallout(target.id, false);
-            document.getElementById(`rect-${target.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+            document
+              .getElementById(`rect-${target.id}`)
+              ?.scrollIntoView({ behavior: "smooth", block: "center" });
           });
           primaryWrap.appendChild(jump);
         }
@@ -702,7 +739,9 @@
       if (idx < steps.length - 1) {
         fc.appendChild(
           el("div", { className: "flow-connector", "aria-hidden": "true" }, [
-            step.edgeLabel ? el("span", { className: "flow-edge-label", textContent: step.edgeLabel }) : null,
+            step.edgeLabel
+              ? el("span", { className: "flow-edge-label", textContent: step.edgeLabel })
+              : null,
           ]),
         );
       }
@@ -772,14 +811,18 @@
     const renderNode = (node) => {
       const li = el("li", {}, [
         el("span", { textContent: node.name }),
-        node.symbol ? el("span", { className: "tree-symbol", textContent: ` — ${node.symbol}` }) : null,
+        node.symbol
+          ? el("span", { className: "tree-symbol", textContent: ` — ${node.symbol}` })
+          : null,
       ]);
       if (node.children?.length) {
         li.appendChild(el("ul", { className: "tree-list" }, node.children.map(renderNode)));
       }
       return li;
     };
-    els.treeContent.appendChild(el("ul", { className: "tree-list" }, [renderNode(mapData.appComponentTree.root)]));
+    els.treeContent.appendChild(
+      el("ul", { className: "tree-list" }, [renderNode(mapData.appComponentTree.root)]),
+    );
   }
 
   function bindControls() {

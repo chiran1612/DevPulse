@@ -30,8 +30,8 @@ Install the required packages:
 npm install @posthog/react@1 posthog-node@6
 ```
 
--   `@posthog/react` - React package for our [JS Web SDK](https://posthog.com/docs/libraries/js.md) for client-side usage
--   `posthog-node` - PostHog [Node.js SDK](https://posthog.com/docs/libraries/node.md) for server-side event capture
+- `@posthog/react` - React package for our [JS Web SDK](https://posthog.com/docs/libraries/js.md) for client-side usage
+- `posthog-node` - PostHog [Node.js SDK](https://posthog.com/docs/libraries/node.md) for server-side event capture
 
 > **If your site sets a Content-Security-Policy**, it needs to allow PostHog. This applies to the snippet and to package installs alike: the SDK lazy-loads extra bundles (session replay, surveys) from PostHog's CDN, and sends events to the ingestion host. PostHog serves from subdomains of `posthog.com` that change over time, so allow the wildcard:
 >
@@ -56,11 +56,11 @@ npm install @posthog/react@1 posthog-node@6
 If your app calls your own backend, `tracing_headers` adds `X-POSTHOG-DISTINCT-ID` and `X-POSTHOG-SESSION-ID` to matching `fetch` and `XMLHttpRequest` requests. This lets server-side SDKs link backend events, errors, and LLM traces back to frontend sessions and replays. Use hostnames only, without protocols or paths.
 
 ```javascript
-posthog.init('<ph_project_token>', {
-  api_host: 'https://us.i.posthog.com',
+posthog.init("<ph_project_token>", {
+  api_host: "https://us.i.posthog.com",
   // Optional: send PostHog session/user context to your backend
-  tracing_headers: ['api.example.com'],
-})
+  tracing_headers: ["api.example.com"],
+});
 ```
 
 This works in local development too, but match on the hostname alone: use `'localhost'`, not `'localhost:3000'`. Ports are never part of a hostname, so a value with one in it never matches anything. `localhost` and `127.0.0.1` are also different hostnames — use whichever your app actually calls.
@@ -169,22 +169,19 @@ src/utils/posthog-server.ts
 
 ```typescript
 // src/utils/posthog-server.ts
-import { PostHog } from 'posthog-node'
+import { PostHog } from "posthog-node";
 
-let posthogClient: PostHog | null = null
+let posthogClient: PostHog | null = null;
 
 export function getPostHogClient() {
   if (!posthogClient) {
-    posthogClient = new PostHog(
-      '<ph_project_token>',
-      {
-        host: 'https://us.i.posthog.com',
-        flushAt: 1,
-        flushInterval: 0,
-      },
-    )
+    posthogClient = new PostHog("<ph_project_token>", {
+      host: "https://us.i.posthog.com",
+      flushAt: 1,
+      flushInterval: 0,
+    });
   }
-  return posthogClient
+  return posthogClient;
 }
 ```
 
@@ -196,32 +193,32 @@ src/routes/api/checkout.ts
 
 ```typescript
 // src/routes/api/checkout.ts
-import { createFileRoute } from '@tanstack/react-router'
-import { getPostHogClient } from '../../utils/posthog-server'
+import { createFileRoute } from "@tanstack/react-router";
+import { getPostHogClient } from "../../utils/posthog-server";
 
-export const Route = createFileRoute('/api/checkout')({
+export const Route = createFileRoute("/api/checkout")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const body = await request.json()
+        const body = await request.json();
 
-        const posthog = getPostHogClient()
+        const posthog = getPostHogClient();
 
         posthog.capture({
           distinctId: body.userId,
-          event: 'item_purchased',
+          event: "item_purchased",
           properties: {
             item_id: body.itemId,
             price: body.price,
-            source: 'api',
+            source: "api",
           },
-        })
+        });
 
-        return Response.json({ success: true })
+        return Response.json({ success: true });
       },
     },
   },
-})
+});
 ```
 
 The server-side `capture` call requires a `distinctId` (the user identifier), an `event` name, and optional `properties`.
@@ -231,10 +228,10 @@ The server-side `capture` call requires a `distinctId` (the user identifier), an
 For a Node.js deployment with OpenTelemetry, reuse `getPostHogClient()` for both request context and the span processor. Add this processor to your existing tracing provider before the server accepts requests:
 
 ```typescript
-import { PostHogContextSpanProcessor } from 'posthog-node/otel'
-import { getPostHogClient } from './src/utils/posthog-server'
+import { PostHogContextSpanProcessor } from "posthog-node/otel";
+import { getPostHogClient } from "./src/utils/posthog-server";
 
-const posthogSpanProcessor = new PostHogContextSpanProcessor(getPostHogClient())
+const posthogSpanProcessor = new PostHogContextSpanProcessor(getPostHogClient());
 ```
 
 Include `posthogSpanProcessor` in that provider's `spanProcessors` configuration. Keep your existing exporter, sampler, and instrumentation. See the [Node.js tracing setup](https://posthog.com/docs/distributed-tracing/installation/nodejs.md#with-opentelemetry) for provider setup. Keep this setup on the server. Shut down the provider and the PostHog client through your application's shutdown hook, after requests finish.
@@ -244,43 +241,43 @@ Add global request middleware in `src/start.ts`. If that file already exists, ad
 src/start.ts
 
 ```typescript
-import {
-  createCsrfMiddleware,
-  createMiddleware,
-  createStart,
-} from '@tanstack/react-start'
-import { enrichCurrentSpan } from 'posthog-node/otel'
-import { getPostHogClient } from './utils/posthog-server'
+import { createCsrfMiddleware, createMiddleware, createStart } from "@tanstack/react-start";
+import { enrichCurrentSpan } from "posthog-node/otel";
+import { getPostHogClient } from "./utils/posthog-server";
 
 function tracingHeader(request: Request, name: string): string | undefined {
-  const value = request.headers.get(name)
-  return value?.replace(/[\x00-\x1f\x7f-\x9f]/g, '').trim().slice(0, 1000) || undefined
+  const value = request.headers.get(name);
+  return (
+    value
+      ?.replace(/[\x00-\x1f\x7f-\x9f]/g, "")
+      .trim()
+      .slice(0, 1000) || undefined
+  );
 }
 
 const posthogContext = createMiddleware().server(async ({ request, next }) => {
-  const posthog = getPostHogClient()
-  const existing = posthog.getContext()
+  const posthog = getPostHogClient();
+  const existing = posthog.getContext();
 
   return posthog.withContext(
     {
-      distinctId:
-        existing?.distinctId ??
-        tracingHeader(request, 'X-POSTHOG-DISTINCT-ID'),
-      sessionId:
-        existing?.sessionId ??
-        tracingHeader(request, 'X-POSTHOG-SESSION-ID'),
+      distinctId: existing?.distinctId ?? tracingHeader(request, "X-POSTHOG-DISTINCT-ID"),
+      sessionId: existing?.sessionId ?? tracingHeader(request, "X-POSTHOG-SESSION-ID"),
     },
     async () => {
-      enrichCurrentSpan(posthog)
-      return await next()
+      enrichCurrentSpan(posthog);
+      return await next();
     },
-    { fresh: true }
-  )
-})
+    { fresh: true },
+  );
+});
 
 export const startInstance = createStart(() => ({
-  requestMiddleware: [createCsrfMiddleware({ filter: ({ handlerType }) => handlerType === 'serverFn' }), posthogContext],
-}))
+  requestMiddleware: [
+    createCsrfMiddleware({ filter: ({ handlerType }) => handlerType === "serverFn" }),
+    posthogContext,
+  ],
+}));
 ```
 
 This setup was checked with TanStack Start 1.169.3 on Node.js. It runs for SSR, server routes, and server functions. It reads the two browser tracing headers without copying other headers or request data. The header helper removes control characters, trims whitespace, and limits each ID to 1,000 characters. An identity already set by application code takes precedence. Treat browser IDs as analytics data, not authentication. Set authenticated identity before this middleware when you need it to take precedence.
@@ -293,10 +290,10 @@ TanStack handles some route and server-function errors before middleware can see
 
 ```typescript
 try {
-  await savePurchase()
+  await savePurchase();
 } catch (error) {
-  getPostHogClient().captureException(error)
-  throw error
+  getPostHogClient().captureException(error);
+  throw error;
 }
 ```
 

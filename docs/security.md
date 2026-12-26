@@ -8,26 +8,26 @@
 
 ### Assets
 
-| Asset | Sensitivity | Location |
-|-------|-------------|----------|
-| User credentials (password hash) | High | PostgreSQL `users` table |
-| JWT signing key | Critical | Server environment variable `JWT_SECRET` |
-| `LOVABLE_API_KEY` | High | Server environment variable — never browser |
-| GitHub API token | Medium | Server environment variable `GITHUB_TOKEN` |
-| SMTP credentials | Medium | Server environment variable |
-| Session records | High | PostgreSQL `auth_sessions` table |
-| User content preferences | Low | PostgreSQL `user_technology_preferences` |
-| Feed content | Public | PostgreSQL `content_items` |
+| Asset                            | Sensitivity | Location                                    |
+| -------------------------------- | ----------- | ------------------------------------------- |
+| User credentials (password hash) | High        | PostgreSQL `users` table                    |
+| JWT signing key                  | Critical    | Server environment variable `JWT_SECRET`    |
+| `LOVABLE_API_KEY`                | High        | Server environment variable — never browser |
+| GitHub API token                 | Medium      | Server environment variable `GITHUB_TOKEN`  |
+| SMTP credentials                 | Medium      | Server environment variable                 |
+| Session records                  | High        | PostgreSQL `auth_sessions` table            |
+| User content preferences         | Low         | PostgreSQL `user_technology_preferences`    |
+| Feed content                     | Public      | PostgreSQL `content_items`                  |
 
 ### Threat Actors
 
-| Actor | Capability | Primary Risk |
-|-------|------------|--------------|
-| Unauthenticated attacker | Public network access | Credential brute-force, injection |
-| Authenticated user | Valid session cookie | Horizontal privilege escalation (access another user's data) |
-| XSS payload | Runs in victim's browser | Session hijack via cookie read |
-| Supply-chain / SSRF | Crafted source URL | Private IP access from backend |
-| Admin impersonator | Knows or guesses admin path | Unauthorized source management |
+| Actor                    | Capability                  | Primary Risk                                                 |
+| ------------------------ | --------------------------- | ------------------------------------------------------------ |
+| Unauthenticated attacker | Public network access       | Credential brute-force, injection                            |
+| Authenticated user       | Valid session cookie        | Horizontal privilege escalation (access another user's data) |
+| XSS payload              | Runs in victim's browser    | Session hijack via cookie read                               |
+| Supply-chain / SSRF      | Crafted source URL          | Private IP access from backend                               |
+| Admin impersonator       | Knows or guesses admin path | Unauthorized source management                               |
 
 ---
 
@@ -162,23 +162,23 @@ flowchart TD
 
 ### Authorization Boundaries
 
-| Endpoint group | Required condition |
-|----------------|--------------------|
-| `/auth/**` | None |
-| `/api/v1/**` (non-admin) | Valid JWT cookie + live session record |
-| `/api/v1/admin/**` | Valid JWT + live session + `ADMIN` role |
+| Endpoint group           | Required condition                      |
+| ------------------------ | --------------------------------------- |
+| `/auth/**`               | None                                    |
+| `/api/v1/**` (non-admin) | Valid JWT cookie + live session record  |
+| `/api/v1/admin/**`       | Valid JWT + live session + `ADMIN` role |
 
 User data queries are parameterized on `userId` extracted from the validated JWT principal. A user cannot query another user's saved items, history, preferences, or digest by guessing their UUID — the backend enforces ownership at the SQL level.
 
 ### Secret Management
 
-| Secret | Storage rule |
-|--------|-------------|
-| `JWT_SECRET` | Server environment variable only |
+| Secret            | Storage rule                                         |
+| ----------------- | ---------------------------------------------------- |
+| `JWT_SECRET`      | Server environment variable only                     |
 | `LOVABLE_API_KEY` | Server environment variable, never in browser bundle |
-| `GITHUB_TOKEN` | Server environment variable |
-| DB credentials | Server environment variable |
-| SMTP credentials | Server environment variable |
+| `GITHUB_TOKEN`    | Server environment variable                          |
+| DB credentials    | Server environment variable                          |
+| SMTP credentials  | Server environment variable                          |
 
 No secret value is committed to the repository. The `.env.example` file documents variable names with placeholder values.
 
@@ -250,13 +250,13 @@ mindmap
 
 ## Known Limitations and Open Items
 
-| Item | Status | Notes |
-|------|--------|-------|
-| Token rotation on sensitive operations | Not implemented | Consider re-issuing JWT on password change |
-| Account lockout after N failed logins | Partial | Rate limiter by IP; no per-account lockout yet |
-| Security header hardening (CSP, HSTS) | Not configured | Add at reverse-proxy layer in production |
-| Audit log | Not implemented | `source_sync_history` covers ingestion; auth events are not persisted |
-| Dependency vulnerability scanning | Manual | Add OSV or Dependabot to CI pipeline |
+| Item                                   | Status          | Notes                                                                 |
+| -------------------------------------- | --------------- | --------------------------------------------------------------------- |
+| Token rotation on sensitive operations | Not implemented | Consider re-issuing JWT on password change                            |
+| Account lockout after N failed logins  | Partial         | Rate limiter by IP; no per-account lockout yet                        |
+| Security header hardening (CSP, HSTS)  | Not configured  | Add at reverse-proxy layer in production                              |
+| Audit log                              | Not implemented | `source_sync_history` covers ingestion; auth events are not persisted |
+| Dependency vulnerability scanning      | Manual          | Add OSV or Dependabot to CI pipeline                                  |
 
 ---
 

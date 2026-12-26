@@ -105,16 +105,16 @@ Use the `usePostHog` hook to access the PostHog instance in any component wrappe
 MyComponent.tsx
 
 ```jsx
-import { usePostHog } from '@posthog/react'
+import { usePostHog } from "@posthog/react";
 
 function MyComponent() {
-    const posthog = usePostHog()
+  const posthog = usePostHog();
 
-    function handleClick() {
-        posthog.capture('button_clicked', { button_name: 'signup' })
-    }
+  function handleClick() {
+    posthog.capture("button_clicked", { button_name: "signup" });
+  }
 
-    return <button onClick={handleClick}>Sign up</button>
+  return <button onClick={handleClick}>Sign up</button>;
 }
 ```
 
@@ -141,7 +141,7 @@ If you'd like, you can also manually capture custom events:
 JavaScript
 
 ```javascript
-posthog.capture('my_custom_event', { property: 'value' })
+posthog.capture("my_custom_event", { property: "value" });
 ```
 
 ## Use feature flags
@@ -153,26 +153,26 @@ Required
 PostHog provides several hooks to make it easy to use feature flags in your React app. Use `useFeatureFlagEnabled` for boolean flags:
 
 ```jsx
-import { useFeatureFlagEnabled } from '@posthog/react'
+import { useFeatureFlagEnabled } from "@posthog/react";
 
 function App() {
-    const showWelcomeMessage = useFeatureFlagEnabled('flag-key')
-    const payload = useFeatureFlagPayload('flag-key')
-    return (
-        <div className="App">
-            {showWelcomeMessage ? (
-                <div>
-                    <h1>Welcome!</h1>
-                    <p>Thanks for trying out our feature flags.</p>
-                </div>
-            ) : (
-                <div>
-                    <h2>No welcome message</h2>
-                    <p>Because the feature flag evaluated to false.</p>
-                </div>
-            )}
+  const showWelcomeMessage = useFeatureFlagEnabled("flag-key");
+  const payload = useFeatureFlagPayload("flag-key");
+  return (
+    <div className="App">
+      {showWelcomeMessage ? (
+        <div>
+          <h1>Welcome!</h1>
+          <p>Thanks for trying out our feature flags.</p>
         </div>
-    )
+      ) : (
+        <div>
+          <h2>No welcome message</h2>
+          <p>Because the feature flag evaluated to false.</p>
+        </div>
+      )}
+    </div>
+  );
 }
 ```
 
@@ -181,59 +181,59 @@ function App() {
 For multivariate flags, use `useFeatureFlagVariantKey`:
 
 ```jsx
-import { useFeatureFlagVariantKey } from '@posthog/react'
+import { useFeatureFlagVariantKey } from "@posthog/react";
 
 function App() {
-    const variantKey = useFeatureFlagVariantKey('show-welcome-message')
-    let welcomeMessage = ''
-    if (variantKey === 'variant-a') {
-        welcomeMessage = 'Welcome to the Alpha!'
-    } else if (variantKey === 'variant-b') {
-        welcomeMessage = 'Welcome to the Beta!'
-    }
-    return (
-        <div className="App">
-            {welcomeMessage ? (
-                <div>
-                    <h1>{welcomeMessage}</h1>
-                    <p>Thanks for trying out our feature flags.</p>
-                </div>
-            ) : (
-                <div>
-                    <h2>No welcome message</h2>
-                    <p>Because the feature flag evaluated to false.</p>
-                </div>
-            )}
+  const variantKey = useFeatureFlagVariantKey("show-welcome-message");
+  let welcomeMessage = "";
+  if (variantKey === "variant-a") {
+    welcomeMessage = "Welcome to the Alpha!";
+  } else if (variantKey === "variant-b") {
+    welcomeMessage = "Welcome to the Beta!";
+  }
+  return (
+    <div className="App">
+      {welcomeMessage ? (
+        <div>
+          <h1>{welcomeMessage}</h1>
+          <p>Thanks for trying out our feature flags.</p>
         </div>
-    )
+      ) : (
+        <div>
+          <h2>No welcome message</h2>
+          <p>Because the feature flag evaluated to false.</p>
+        </div>
+      )}
+    </div>
+  );
 }
 ```
 
 ### Flag payloads
 
-The `useFeatureFlagPayload` hook does *not* send a `$feature_flag_called` event, which is required for experiments. Always use it with `useFeatureFlagEnabled` or `useFeatureFlagVariantKey`:
+The `useFeatureFlagPayload` hook does _not_ send a `$feature_flag_called` event, which is required for experiments. Always use it with `useFeatureFlagEnabled` or `useFeatureFlagVariantKey`:
 
 ```jsx
-import { useFeatureFlagPayload, useFeatureFlagEnabled } from '@posthog/react'
+import { useFeatureFlagPayload, useFeatureFlagEnabled } from "@posthog/react";
 
 function App() {
-    const variant = useFeatureFlagEnabled('show-welcome-message')
-    const payload = useFeatureFlagPayload('show-welcome-message')
-    return (
-        <>
-            {variant ? (
-                <div className="welcome-message">
-                    <h2>{payload?.welcomeTitle}</h2>
-                    <p>{payload?.welcomeMessage}</p>
-                </div>
-            ) : (
-                <div>
-                    <h2>No custom welcome message</h2>
-                    <p>Because the feature flag evaluated to false.</p>
-                </div>
-            )}
-        </>
-    )
+  const variant = useFeatureFlagEnabled("show-welcome-message");
+  const payload = useFeatureFlagPayload("show-welcome-message");
+  return (
+    <>
+      {variant ? (
+        <div className="welcome-message">
+          <h2>{payload?.welcomeTitle}</h2>
+          <p>{payload?.welcomeMessage}</p>
+        </div>
+      ) : (
+        <div>
+          <h2>No custom welcome message</h2>
+          <p>Because the feature flag evaluated to false.</p>
+        </div>
+      )}
+    </>
+  );
 }
 ```
 
@@ -244,17 +244,17 @@ The `PostHogFeature` component simplifies code by handling feature flag related 
 App.tsx
 
 ```jsx
-import { PostHogFeature } from '@posthog/react'
+import { PostHogFeature } from "@posthog/react";
 
 function App() {
-    return (
-        <PostHogFeature flag='show-welcome-message' match={true}>
-            <div>
-                <h1>Hello</h1>
-                <p>Thanks for trying out our feature flags.</p>
-            </div>
-        </PostHogFeature>
-    )
+  return (
+    <PostHogFeature flag="show-welcome-message" match={true}>
+      <div>
+        <h1>Hello</h1>
+        <p>Thanks for trying out our feature flags.</p>
+      </div>
+    </PostHogFeature>
+  );
 }
 ```
 
@@ -265,15 +265,15 @@ If your flag has a payload, you can pass a function to children whose first argu
 App.tsx
 
 ```jsx
-<PostHogFeature flag='show-welcome-message' match={true}>
-    {(payload) => {
-        return (
-            <div>
-                <h1>{payload.welcomeMessage}</h1>
-                <p>Thanks for trying out our feature flags.</p>
-            </div>
-        )
-    }}
+<PostHogFeature flag="show-welcome-message" match={true}>
+  {(payload) => {
+    return (
+      <div>
+        <h1>{payload.welcomeMessage}</h1>
+        <p>Thanks for trying out our feature flags.</p>
+      </div>
+    );
+  }}
 </PostHogFeature>
 ```
 
@@ -289,10 +289,10 @@ Recommended
 
 Now that you're evaluating flags, continue with the resources below to learn what else Feature Flags enables within the PostHog platform.
 
-| Resource | Description |
-| --- | --- |
-| [Creating a feature flag](https://posthog.com/docs/feature-flags/creating-feature-flags.md) | How to create a feature flag in PostHog |
-| [Adding feature flag code](https://posthog.com/docs/feature-flags/adding-feature-flag-code.md) | How to check flags in your code for all platforms |
+| Resource                                                                                          | Description                                                           |
+| ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| [Creating a feature flag](https://posthog.com/docs/feature-flags/creating-feature-flags.md)       | How to create a feature flag in PostHog                               |
+| [Adding feature flag code](https://posthog.com/docs/feature-flags/adding-feature-flag-code.md)    | How to check flags in your code for all platforms                     |
 | [Framework-specific guides](https://posthog.com/docs/feature-flags/tutorials.md#framework-guides) | Setup guides for React Native, Next.js, Flutter, and other frameworks |
-| [How to do a phased rollout](https://posthog.com/tutorials/phased-rollout.md) | Gradually roll out features to minimize risk |
-| [More tutorials](https://posthog.com/docs/feature-flags/tutorials.md) | Other real-world examples and use cases |
+| [How to do a phased rollout](https://posthog.com/tutorials/phased-rollout.md)                     | Gradually roll out features to minimize risk                          |
+| [More tutorials](https://posthog.com/docs/feature-flags/tutorials.md)                             | Other real-world examples and use cases                               |

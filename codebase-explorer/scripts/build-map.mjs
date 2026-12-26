@@ -28,7 +28,10 @@ let gitRevision = "unknown";
 let gitBranch = "unknown";
 try {
   gitRevision = execSync("git rev-parse --short HEAD", { cwd: REPO_ROOT, encoding: "utf8" }).trim();
-  gitBranch = execSync("git rev-parse --abbrev-ref HEAD", { cwd: REPO_ROOT, encoding: "utf8" }).trim();
+  gitBranch = execSync("git rev-parse --abbrev-ref HEAD", {
+    cwd: REPO_ROOT,
+    encoding: "utf8",
+  }).trim();
 } catch {
   // leave unknown
 }
@@ -63,9 +66,7 @@ function evidence(relPath, startLine, endLine, anchor, options = {}) {
   const slice = lines.slice(startLine - 1, endLine);
   const text = slice.join("\n");
   if (anchor && !text.includes(anchor)) {
-    throw new Error(
-      `Anchor "${anchor}" not found in ${relPath}:${startLine}-${endLine}`,
-    );
+    throw new Error(`Anchor "${anchor}" not found in ${relPath}:${startLine}-${endLine}`);
   }
   const maxLines = options.maxLines ?? 28;
   let snippetLines = slice.map((content, idx) => ({ line: startLine + idx, text: content }));
@@ -77,11 +78,15 @@ function evidence(relPath, startLine, endLine, anchor, options = {}) {
   // Compute common leading indentation to display cleanly without altering line numbers
   const nonEmpty = snippetLines.filter((l) => l.text.trim().length > 0);
   const minIndent = nonEmpty.length
-    ? Math.min(...nonEmpty.map((l) => (l.text.match(/^\s*/)?.[0].length ?? 0)))
+    ? Math.min(...nonEmpty.map((l) => l.text.match(/^\s*/)?.[0].length ?? 0))
     : 0;
-  const snippet = snippetLines
-    .map((l) => `${String(l.line).padStart(4, " ")} | ${l.text.slice(minIndent)}`)
-    .join("\n") + (truncated ? `\n ... | (truncated at ${maxLines} lines; see ${relPath}:${startLine}-${endLine})` : "");
+  const snippet =
+    snippetLines
+      .map((l) => `${String(l.line).padStart(4, " ")} | ${l.text.slice(minIndent)}`)
+      .join("\n") +
+    (truncated
+      ? `\n ... | (truncated at ${maxLines} lines; see ${relPath}:${startLine}-${endLine})`
+      : "");
 
   return {
     path: relPath.replace(/\\/g, "/"),
@@ -139,7 +144,12 @@ const callouts = [
     id: "digest-cover",
     lane: "top",
     laneOrder: 1,
-    anchor: { side: "top", x: 920, y: 246.59, routeGutterNote: "Vertical drop through empty header/page whitespace" },
+    anchor: {
+      side: "top",
+      x: 920,
+      y: 246.59,
+      routeGutterNote: "Vertical drop through empty header/page whitespace",
+    },
     rect: rectFor("digest-cover"),
     label: "Weekly Digest Cover",
     uiElement: "Your stack. In focus. banner (.digest-cover) · Route /",
@@ -148,8 +158,10 @@ const callouts = [
     lines: "789-868",
     role: "component", // blue
     verification: "runtime-verified",
-    verificationNote: "Captured on / in Preview mode; /digest navigation target confirmed in src/routes/digest.tsx.",
-    summary: "Featured cover banner bundling digest-art.jpg and routing to /digest (Weekly Digest view) via TanStack Router <Link>.",
+    verificationNote:
+      "Captured on / in Preview mode; /digest navigation target confirmed in src/routes/digest.tsx.",
+    summary:
+      "Featured cover banner bundling digest-art.jpg and routing to /digest (Weekly Digest view) via TanStack Router <Link>.",
   },
   {
     id: "topbar-header",
@@ -158,7 +170,7 @@ const callouts = [
     anchor: { side: "top", x: 1145, y: 0 },
     rect: rectFor("topbar-header"),
     label: "Topbar Header",
-    uiElement: "<header class=\"topbar\"> (status · bell · settings) · Route /",
+    uiElement: '<header class="topbar"> (status · bell · settings) · Route /',
     component: "Dashboard → <header.topbar>",
     sourcePath: "src/components/devpulse-dashboard.tsx",
     lines: "614-690",
@@ -166,7 +178,8 @@ const callouts = [
     verification: "runtime-verified",
     verificationNote:
       "Captured on /. Note discrepancy vs docs/CODE_FLOW.md: Topbar has no account menu—only mobile toggle, Search box, status label, Notifications bell, and Settings icon link.",
-    summary: "Persistent top header containing mobile drawer toggle, Search Input, workspace mode indicator, Notifications modal trigger, and Settings link.",
+    summary:
+      "Persistent top header containing mobile drawer toggle, Search Input, workspace mode indicator, Notifications modal trigger, and Settings link.",
   },
   {
     id: "sidebar-nav",
@@ -175,14 +188,15 @@ const callouts = [
     anchor: { side: "left", x: 16, y: 340 },
     rect: rectFor("sidebar-nav", { l: 4, t: 4, r: 4, b: 4 }),
     label: "Main Navigation",
-    uiElement: "<nav aria-label=\"Main navigation\"> (10 route links) · Route /",
+    uiElement: '<nav aria-label="Main navigation"> (10 route links) · Route /',
     component: "Dashboard → routes.map(<Link>)",
     sourcePath: "src/components/devpulse-dashboard.tsx",
     lines: "121-143, 496-537",
     role: "component", // blue
     verification: "runtime-verified",
     verificationNote: "Verified 10 rendered <Link> elements matching routes[] constant.",
-    summary: "Renders 10 TanStack Router <Link> destinations (For You through AI Chat); shows live saved count badge from DevPulseProvider.saved.",
+    summary:
+      "Renders 10 TanStack Router <Link> destinations (For You through AI Chat); shows live saved count badge from DevPulseProvider.saved.",
   },
   {
     id: "sidebar-following",
@@ -198,7 +212,8 @@ const callouts = [
     role: "dependency", // purple
     verification: "runtime-verified",
     verificationNote: "Shows 5 starter topics from DevPulseProvider initial state in sample mode.",
-    summary: "Quick-filter buttons toggle state.setSearch(topic); + icon opens Topics Modal; Manage link navigates to /technologies.",
+    summary:
+      "Quick-filter buttons toggle state.setSearch(topic); + icon opens Topics Modal; Manage link navigates to /technologies.",
   },
   {
     id: "customize-btn",
@@ -208,13 +223,15 @@ const callouts = [
     rect: rectFor("customize-btn", { l: 6, t: 5, r: 6, b: 5 }),
     label: "Customize Feed Action",
     uiElement: "Customize feed <Button> · Route /",
-    component: "Dashboard → setModal(\"topics\")",
+    component: 'Dashboard → setModal("topics")',
     sourcePath: "src/components/devpulse-dashboard.tsx",
     lines: "742-749, 1388-1406",
     role: "trigger", // orange
     verification: "runtime-verified",
-    verificationNote: "No 'Send' action exists on /; Customize feed is the primary workspace action button.",
-    summary: "Opens the Topics Modal hosting TechnologyPanel (compact), which mutates DevPulseProvider preferences (in-memory or PUT /api/v1/preferences).",
+    verificationNote:
+      "No 'Send' action exists on /; Customize feed is the primary workspace action button.",
+    summary:
+      "Opens the Topics Modal hosting TechnologyPanel (compact), which mutates DevPulseProvider preferences (in-memory or PUT /api/v1/preferences).",
   },
   {
     id: "right-rail",
@@ -223,7 +240,7 @@ const callouts = [
     anchor: { side: "right", x: 1408, y: 610 },
     rect: rectFor("right-rail", { l: 2, t: 2, r: 2, b: 4 }),
     label: "Right Rail Panel",
-    uiElement: "<aside class=\"right-rail\"> (Attention · Watchlist · History) · Route /",
+    uiElement: '<aside class="right-rail"> (Attention · Watchlist · History) · Route /',
     component: "Dashboard → <aside.right-rail>",
     sourcePath: "src/components/devpulse-dashboard.tsx",
     lines: "1140-1384",
@@ -231,7 +248,8 @@ const callouts = [
     verification: "runtime-verified",
     verificationNote:
       "Region extends below 980px viewport (full height 1368px); bottom edge is clamped to visible screenshot frame. In live mode, Attention & History read only current page liveItems.",
-    summary: "Displays important matching items, up to 5 watchlist topics with quick-filter arrows, and last 3 viewed items linking into open(item) or /history.",
+    summary:
+      "Displays important matching items, up to 5 watchlist topics with quick-filter arrows, and last 3 viewed items linking into open(item) or /history.",
   },
   {
     id: "feed-toolbar",
@@ -246,8 +264,10 @@ const callouts = [
     lines: "924-995",
     role: "dependency", // purple
     verification: "runtime-verified",
-    verificationNote: "Sort <select> only exposes Relevant and Important on /; Latest is selected only by the /latest route.",
-    summary: "Controls local category, sort, and Filter modal state (source, importance, strict, since); feeds both sample filterContent() and live query builder.",
+    verificationNote:
+      "Sort <select> only exposes Relevant and Important on /; Latest is selected only by the /latest route.",
+    summary:
+      "Controls local category, sort, and Filter modal state (source, importance, strict, since); feeds both sample filterContent() and live query builder.",
   },
   {
     id: "article-card",
@@ -256,14 +276,16 @@ const callouts = [
     anchor: { side: "right", x: 1096, y: 670, gutterX: 1109 },
     rect: rectFor("article-card", { l: 2, t: 2, r: 2, b: 2 }),
     label: "Article Feed Card",
-    uiElement: "First <article class=\"article\"> in feed list (5 rendered) · Route /",
+    uiElement: 'First <article class="article"> in feed list (5 rendered) · Route /',
     component: "ArticleCard (local component)",
     sourcePath: "src/components/devpulse-dashboard.tsx",
     lines: "1625-1806",
     role: "response", // green
     verification: "runtime-verified",
-    verificationNote: "Equivalent of the screen's primary data list/table region. Renders ContentItem DTOs; 5 sample cards match initial topics.",
-    summary: "Renders one ContentItem DTO with source metadata, category badge, title trigger, tags, Why this matters button, Bookmark toggle, and external source link.",
+    verificationNote:
+      "Equivalent of the screen's primary data list/table region. Renders ContentItem DTOs; 5 sample cards match initial topics.",
+    summary:
+      "Renders one ContentItem DTO with source metadata, category badge, title trigger, tags, Why this matters button, Bookmark toggle, and external source link.",
   },
 ];
 
@@ -336,46 +358,196 @@ const EV = {
   dashState: evidence("src/components/devpulse-dashboard.tsx", 209, 242, "useDevPulse"),
   dashSampleFilter: evidence("src/components/devpulse-dashboard.tsx", 258, 281, "filterContent"),
   dashPageReset: evidence("src/components/devpulse-dashboard.tsx", 285, 290, "setPage(0)"),
-  dashLiveEffect: evidence("src/components/devpulse-dashboard.tsx", 293, 336, "URLSearchParams", { maxLines: 32 }),
+  dashLiveEffect: evidence("src/components/devpulse-dashboard.tsx", 293, 336, "URLSearchParams", {
+    maxLines: 32,
+  }),
   dashLiveFetch: evidence("src/components/devpulse-dashboard.tsx", 347, 382, "api<FeedPage>"),
   dashOpen: evidence("src/components/devpulse-dashboard.tsx", 414, 444, "springApi"),
-  dashSidebarNav: evidence("src/components/devpulse-dashboard.tsx", 495, 537, 'aria-label="Main navigation"', { maxLines: 30 }),
-  dashFollowing: evidence("src/components/devpulse-dashboard.tsx", 539, 573, "state.topics.slice(0, 5)", { maxLines: 30 }),
-  dashTopbar: evidence("src/components/devpulse-dashboard.tsx", 614, 690, 'header className="topbar"', { maxLines: 30 }),
-  dashSearch: evidence("src/components/devpulse-dashboard.tsx", 634, 662, 'aria-label="Search updates"'),
+  dashSidebarNav: evidence(
+    "src/components/devpulse-dashboard.tsx",
+    495,
+    537,
+    'aria-label="Main navigation"',
+    { maxLines: 30 },
+  ),
+  dashFollowing: evidence(
+    "src/components/devpulse-dashboard.tsx",
+    539,
+    573,
+    "state.topics.slice(0, 5)",
+    { maxLines: 30 },
+  ),
+  dashTopbar: evidence(
+    "src/components/devpulse-dashboard.tsx",
+    614,
+    690,
+    'header className="topbar"',
+    { maxLines: 30 },
+  ),
+  dashSearch: evidence(
+    "src/components/devpulse-dashboard.tsx",
+    634,
+    662,
+    'aria-label="Search updates"',
+  ),
   dashCustomize: evidence("src/components/devpulse-dashboard.tsx", 741, 750, "Customize feed"),
-  dashDigest: evidence("src/components/devpulse-dashboard.tsx", 789, 868, "digest-cover", { maxLines: 28 }),
-  dashToolbar: evidence("src/components/devpulse-dashboard.tsx", 924, 995, "feed-toolbar", { maxLines: 32 }),
+  dashDigest: evidence("src/components/devpulse-dashboard.tsx", 789, 868, "digest-cover", {
+    maxLines: 28,
+  }),
+  dashToolbar: evidence("src/components/devpulse-dashboard.tsx", 924, 995, "feed-toolbar", {
+    maxLines: 32,
+  }),
   dashFeedList: evidence("src/components/devpulse-dashboard.tsx", 996, 1007, "items.map((item) =>"),
-  dashRightRail: evidence("src/components/devpulse-dashboard.tsx", 1140, 1196, "Worth your attention", { maxLines: 26 }),
-  dashWatchlist: evidence("src/components/devpulse-dashboard.tsx", 1213, 1264, "Your technology watchlist", { maxLines: 24 }),
-  dashHistory: evidence("src/components/devpulse-dashboard.tsx", 1286, 1340, "Recently viewed", { maxLines: 24 }),
-  dashTopicsModal: evidence("src/components/devpulse-dashboard.tsx", 1388, 1406, 'modal === "topics"'),
-  dashFiltersModal: evidence("src/components/devpulse-dashboard.tsx", 1408, 1435, 'modal === "filters"'),
-  dashNotifModal: evidence("src/components/devpulse-dashboard.tsx", 1510, 1525, 'modal === "notifications"'),
-  dashArticleCard: evidence("src/components/devpulse-dashboard.tsx", 1625, 1690, "function ArticleCard", { maxLines: 24 }),
-  dashArticleCardActions: evidence("src/components/devpulse-dashboard.tsx", 1742, 1800, "Why this matters", { maxLines: 26 }),
-  dashModal: evidence("src/components/devpulse-dashboard.tsx", 1810, 1860, "function Modal", { maxLines: 26 }),
-  dashTechPanel: evidence("src/components/devpulse-dashboard.tsx", 1865, 1900, "function TechnologyPanel", { maxLines: 24 }),
-  filterContentFn: evidence("src/lib/devpulse.ts", 269, 313, "function filterContent", { maxLines: 32 }),
+  dashRightRail: evidence(
+    "src/components/devpulse-dashboard.tsx",
+    1140,
+    1196,
+    "Worth your attention",
+    { maxLines: 26 },
+  ),
+  dashWatchlist: evidence(
+    "src/components/devpulse-dashboard.tsx",
+    1213,
+    1264,
+    "Your technology watchlist",
+    { maxLines: 24 },
+  ),
+  dashHistory: evidence("src/components/devpulse-dashboard.tsx", 1286, 1340, "Recently viewed", {
+    maxLines: 24,
+  }),
+  dashTopicsModal: evidence(
+    "src/components/devpulse-dashboard.tsx",
+    1388,
+    1406,
+    'modal === "topics"',
+  ),
+  dashFiltersModal: evidence(
+    "src/components/devpulse-dashboard.tsx",
+    1408,
+    1435,
+    'modal === "filters"',
+  ),
+  dashNotifModal: evidence(
+    "src/components/devpulse-dashboard.tsx",
+    1510,
+    1525,
+    'modal === "notifications"',
+  ),
+  dashArticleCard: evidence(
+    "src/components/devpulse-dashboard.tsx",
+    1625,
+    1690,
+    "function ArticleCard",
+    { maxLines: 24 },
+  ),
+  dashArticleCardActions: evidence(
+    "src/components/devpulse-dashboard.tsx",
+    1742,
+    1800,
+    "Why this matters",
+    { maxLines: 26 },
+  ),
+  dashModal: evidence("src/components/devpulse-dashboard.tsx", 1810, 1860, "function Modal", {
+    maxLines: 26,
+  }),
+  dashTechPanel: evidence(
+    "src/components/devpulse-dashboard.tsx",
+    1865,
+    1900,
+    "function TechnologyPanel",
+    { maxLines: 24 },
+  ),
+  filterContentFn: evidence("src/lib/devpulse.ts", 269, 313, "function filterContent", {
+    maxLines: 32,
+  }),
   toggleSavedFn: evidence("src/lib/devpulse.ts", 317, 320, "function toggleSaved"),
   sampleContent: evidence("src/lib/devpulse.ts", 48, 76, "spring-release"),
   springApiOrigin: evidence("src/lib/spring-api.ts", 6, 10, "VITE_API_BASE_URL"),
-  springApiFn: evidence("src/lib/spring-api.ts", 32, 95, "fetch(`${apiOrigin}/api/v1${path}`", { maxLines: 34 }),
+  springApiFn: evidence("src/lib/spring-api.ts", 32, 95, "fetch(`${apiOrigin}/api/v1${path}`", {
+    maxLines: 34,
+  }),
   springApiPage: evidence("src/lib/spring-api.ts", 108, 118, "interface FeedPage"),
   springApiHelpers: evidence("src/lib/spring-api.ts", 133, 159, "export const springApi"),
-  secConfig: evidence("backend/src/main/java/com/devpulse/SecurityConfig.java", 125, 162, "addFilterBefore(new JwtFilter", { maxLines: 28 }),
-  jwtFilter: evidence("backend/src/main/java/com/devpulse/JwtFilter.java", 40, 88, "devpulse_session", { maxLines: 30 }),
-  jwtValidate: evidence("backend/src/main/java/com/devpulse/JwtService.java", 92, 122, "auth_sessions"),
-  contentCtrlFeed: evidence("backend/src/main/java/com/devpulse/ContentController.java", 36, 119, "return service.feed(", { maxLines: 34 }),
-  contentCtrlNotif: evidence("backend/src/main/java/com/devpulse/ContentController.java", 177, 184, "List.of()"),
-  contentSvcFeedSql: evidence("backend/src/main/java/com/devpulse/ContentService.java", 128, 220, "if (search != null)", { maxLines: 36 }),
-  contentSvcFeedPost: evidence("backend/src/main/java/com/devpulse/ContentService.java", 215, 267, "scored.subList(", { maxLines: 34 }),
-  contentSvcMap: evidence("backend/src/main/java/com/devpulse/ContentService.java", 271, 353, "github_repositories", { maxLines: 30 }),
-  prefSvcGet: evidence("backend/src/main/java/com/devpulse/PreferenceService.java", 52, 90, "user_technology_preferences", { maxLines: 26 }),
-  prefSvcRelated: evidence("backend/src/main/java/com/devpulse/PreferenceService.java", 161, 182, "related_technologies"),
-  relSvcScore: evidence("backend/src/main/java/com/devpulse/RelevanceService.java", 22, 77, "matched * 50", { maxLines: 32 }),
-  sqlSchema: evidence("backend/src/main/resources/db/migration/V1__foundation.sql", 10, 24, "CREATE TABLE content_items"),
+  secConfig: evidence(
+    "backend/src/main/java/com/devpulse/SecurityConfig.java",
+    125,
+    162,
+    "addFilterBefore(new JwtFilter",
+    { maxLines: 28 },
+  ),
+  jwtFilter: evidence(
+    "backend/src/main/java/com/devpulse/JwtFilter.java",
+    40,
+    88,
+    "devpulse_session",
+    { maxLines: 30 },
+  ),
+  jwtValidate: evidence(
+    "backend/src/main/java/com/devpulse/JwtService.java",
+    92,
+    122,
+    "auth_sessions",
+  ),
+  contentCtrlFeed: evidence(
+    "backend/src/main/java/com/devpulse/ContentController.java",
+    36,
+    119,
+    "return service.feed(",
+    { maxLines: 34 },
+  ),
+  contentCtrlNotif: evidence(
+    "backend/src/main/java/com/devpulse/ContentController.java",
+    177,
+    184,
+    "List.of()",
+  ),
+  contentSvcFeedSql: evidence(
+    "backend/src/main/java/com/devpulse/ContentService.java",
+    128,
+    220,
+    "if (search != null)",
+    { maxLines: 36 },
+  ),
+  contentSvcFeedPost: evidence(
+    "backend/src/main/java/com/devpulse/ContentService.java",
+    215,
+    267,
+    "scored.subList(",
+    { maxLines: 34 },
+  ),
+  contentSvcMap: evidence(
+    "backend/src/main/java/com/devpulse/ContentService.java",
+    271,
+    353,
+    "github_repositories",
+    { maxLines: 30 },
+  ),
+  prefSvcGet: evidence(
+    "backend/src/main/java/com/devpulse/PreferenceService.java",
+    52,
+    90,
+    "user_technology_preferences",
+    { maxLines: 26 },
+  ),
+  prefSvcRelated: evidence(
+    "backend/src/main/java/com/devpulse/PreferenceService.java",
+    161,
+    182,
+    "related_technologies",
+  ),
+  relSvcScore: evidence(
+    "backend/src/main/java/com/devpulse/RelevanceService.java",
+    22,
+    77,
+    "matched * 50",
+    { maxLines: 32 },
+  ),
+  sqlSchema: evidence(
+    "backend/src/main/resources/db/migration/V1__foundation.sql",
+    10,
+    24,
+    "CREATE TABLE content_items",
+  ),
   buttonUi: evidence("src/components/ui/button.tsx", 39, 49, "React.forwardRef"),
   articleAnalysis: evidence("src/components/article-analysis.tsx", 9, 32, "analyseArticle"),
   digestRoute: evidence("src/routes/digest.tsx", 1, 44, "Weekly Digest", { maxLines: 20 }),
@@ -388,26 +560,75 @@ const EV = {
 const flows = {
   "search-box": {
     title: "Search Input — End-to-End Request & Update Flow",
-    subtitle: "Complete trace from keystroke on / through sample filtering (runtime-verified) and live Spring Boot API + PostgreSQL ranking (static-verified).",
+    subtitle:
+      "Complete trace from keystroke on / through sample filtering (runtime-verified) and live Spring Boot API + PostgreSQL ranking (static-verified).",
     structure: {
-      parent: { name: "Topbar (<header.topbar>)", ref: "src/components/devpulse-dashboard.tsx:614-690", role: "component" },
-      current: { name: "Search Input (.search-box)", ref: "src/components/devpulse-dashboard.tsx:634-662", role: "trigger" },
+      parent: {
+        name: "Topbar (<header.topbar>)",
+        ref: "src/components/devpulse-dashboard.tsx:614-690",
+        role: "component",
+      },
+      current: {
+        name: "Search Input (.search-box)",
+        ref: "src/components/devpulse-dashboard.tsx:634-662",
+        role: "trigger",
+      },
       children: [
-        { name: "<Search /> icon", ref: "lucide-react", note: "decorative icon", role: "dependency" },
-        { name: "<input aria-label=\"Search updates\">", ref: "devpulse-dashboard.tsx:638-647", note: "value={state.search}", role: "trigger" },
-        { name: "IconButton (Clear search)", ref: "devpulse-dashboard.tsx:652", note: "shown when state.search truthy", role: "trigger" },
-        { name: "<span>SEARCH</span> keycap", ref: "devpulse-dashboard.tsx:656", note: "shown when input empty", role: "component" },
+        {
+          name: "<Search /> icon",
+          ref: "lucide-react",
+          note: "decorative icon",
+          role: "dependency",
+        },
+        {
+          name: '<input aria-label="Search updates">',
+          ref: "devpulse-dashboard.tsx:638-647",
+          note: "value={state.search}",
+          role: "trigger",
+        },
+        {
+          name: "IconButton (Clear search)",
+          ref: "devpulse-dashboard.tsx:652",
+          note: "shown when state.search truthy",
+          role: "trigger",
+        },
+        {
+          name: "<span>SEARCH</span> keycap",
+          ref: "devpulse-dashboard.tsx:656",
+          note: "shown when input empty",
+          role: "component",
+        },
       ],
       dependencies: [
-        { name: "useDevPulse()", ref: "src/components/devpulse-context.tsx:364-372", edge: "reads search / calls setSearch", role: "dependency" },
-        { name: "DevPulseProvider", ref: "src/components/devpulse-context.tsx:73-91", edge: "owns [search, setSearch] state", role: "dependency" },
-        { name: "filterContent()", ref: "src/lib/devpulse.ts:269-313", edge: "sample mode only", role: "dependency" },
-        { name: "api<FeedPage>()", ref: "src/lib/spring-api.ts:32-95", edge: "live mode HTTP client", role: "api" },
+        {
+          name: "useDevPulse()",
+          ref: "src/components/devpulse-context.tsx:364-372",
+          edge: "reads search / calls setSearch",
+          role: "dependency",
+        },
+        {
+          name: "DevPulseProvider",
+          ref: "src/components/devpulse-context.tsx:73-91",
+          edge: "owns [search, setSearch] state",
+          role: "dependency",
+        },
+        {
+          name: "filterContent()",
+          ref: "src/lib/devpulse.ts:269-313",
+          edge: "sample mode only",
+          role: "dependency",
+        },
+        {
+          name: "api<FeedPage>()",
+          ref: "src/lib/spring-api.ts:32-95",
+          edge: "live mode HTTP client",
+          role: "api",
+        },
       ],
       propsAndState: [
         "value ← state.search (shared across leaf routes)",
         "onChange → state.setSearch(event.target.value)",
-        "Clear click → state.setSearch(\"\")",
+        'Clear click → state.setSearch("")',
         "Sidebar Following & Watchlist also call state.setSearch(topic)",
       ],
     },
@@ -497,14 +718,62 @@ const flows = {
             "Selects endpoint path: /saved, /history, or /feed (Weekly Digest uses /digests/weekly without query string).",
           ],
           payloadTable: [
-            { field: "search", source: "state.search (DevPulseProvider)", transform: "raw string (URLSearchParams encoded)", requestField: "query: ?search=spring+boot", example: "\"spring boot\"" },
-            { field: "sort", source: "view, local sort state", transform: "Latest→latest · Important→important · else relevant", requestField: "query: &sort=relevant", example: "\"relevant\"" },
-            { field: "page", source: "local page state", transform: "String(page) (0-indexed)", requestField: "query: &page=0", example: "\"0\"" },
-            { field: "size", source: "literal constant", transform: "fixed string \"20\"", requestField: "query: &size=20", example: "\"20\"" },
-            { field: "category", source: "viewCategory[view] || category", transform: "included only if !== \"All\"", requestField: "query: &category=Release", example: "omitted on All" },
-            { field: "source", source: "local source state", transform: "included only if !== \"All\"", requestField: "query: &source=Spring+Blog", example: "omitted on All" },
-            { field: "important", source: "local importance boolean", transform: "included only if true → \"true\"", requestField: "query: &important=true", example: "omitted when false" },
-            { field: "since", source: "local since date string", transform: "new Date(since + 'T00:00:00Z').toISOString()", requestField: "query: &since=2026-12-01T00:00:00.000Z", example: "omitted when empty" },
+            {
+              field: "search",
+              source: "state.search (DevPulseProvider)",
+              transform: "raw string (URLSearchParams encoded)",
+              requestField: "query: ?search=spring+boot",
+              example: '"spring boot"',
+            },
+            {
+              field: "sort",
+              source: "view, local sort state",
+              transform: "Latest→latest · Important→important · else relevant",
+              requestField: "query: &sort=relevant",
+              example: '"relevant"',
+            },
+            {
+              field: "page",
+              source: "local page state",
+              transform: "String(page) (0-indexed)",
+              requestField: "query: &page=0",
+              example: '"0"',
+            },
+            {
+              field: "size",
+              source: "literal constant",
+              transform: 'fixed string "20"',
+              requestField: "query: &size=20",
+              example: '"20"',
+            },
+            {
+              field: "category",
+              source: "viewCategory[view] || category",
+              transform: 'included only if !== "All"',
+              requestField: "query: &category=Release",
+              example: "omitted on All",
+            },
+            {
+              field: "source",
+              source: "local source state",
+              transform: 'included only if !== "All"',
+              requestField: "query: &source=Spring+Blog",
+              example: "omitted on All",
+            },
+            {
+              field: "important",
+              source: "local importance boolean",
+              transform: 'included only if true → "true"',
+              requestField: "query: &important=true",
+              example: "omitted when false",
+            },
+            {
+              field: "since",
+              source: "local since date string",
+              transform: "new Date(since + 'T00:00:00Z').toISOString()",
+              requestField: "query: &since=2026-12-01T00:00:00.000Z",
+              example: "omitted when empty",
+            },
           ],
         },
         {
@@ -516,8 +785,8 @@ const flows = {
           edgeLabel: "HTTPS + HttpOnly cookie",
           evidence: EV.springApiFn,
           details: [
-            "GET skips the /api/v1/auth/csrf fetch (only method !== \"GET\" requests a fresh CSRF token).",
-            "Sends credentials: \"include\" so the browser attaches HttpOnly cookie devpulse_session without JS reading it.",
+            'GET skips the /api/v1/auth/csrf fetch (only method !== "GET" requests a fresh CSRF token).',
+            'Sends credentials: "include" so the browser attaches HttpOnly cookie devpulse_session without JS reading it.',
             "Sends Content-Type: application/json (and X-XSRF-TOKEN only if a cached module-level csrf token exists).",
             "No AbortController is passed: Dashboard relies on a boolean `active` cleanup flag to ignore stale responses.",
           ],
@@ -532,7 +801,7 @@ const flows = {
           evidence: EV.jwtFilter,
           details: [
             "SecurityConfig.java:125-159 requires an authenticated session for /api/v1/feed (401 JSON if missing/invalid).",
-            "JwtFilter reads devpulse_session cookie, validates HMAC signature + issuer=\"devpulse\" + auth_sessions row (expires_at > now()) via JwtService.validate().",
+            'JwtFilter reads devpulse_session cookie, validates HMAC signature + issuer="devpulse" + auth_sessions row (expires_at > now()) via JwtService.validate().',
             "Loads fresh roles from user_roles and stores UUID principal in SecurityContextHolder.",
           ],
         },
@@ -614,7 +883,7 @@ const flows = {
               evidence: EV.dashLiveFetch,
               details: [
                 "api() throws ApiFailure with HTTP status and JSON message (403 also clears cached csrf token).",
-                "Dashboard catch block clears liveItems (never substitutes sampleContent) and renders <p role=\"alert\">.",
+                'Dashboard catch block clears liveItems (never substitutes sampleContent) and renders <p role="alert">.',
                 "finally block sets fetching=false if effect is still active.",
               ],
             },
@@ -635,7 +904,7 @@ const flows = {
           edgeLabel: "re-renders UI region",
           evidence: EV.dashFeedList,
           details: [
-            "items[] drives <span className=\"count-label\">{items.length}</span> and items.map(item => <ArticleCard key={item.id} />).",
+            'items[] drives <span className="count-label">{items.length}</span> and items.map(item => <ArticleCard key={item.id} />).',
             "Empty array renders .empty-state with Clear filters button.",
             "In live mode, right-rail Worth your attention & Recently viewed also update because both filter `liveItems`.",
           ],
@@ -646,24 +915,73 @@ const flows = {
 
   "topbar-header": {
     title: "Topbar Header — Structure & Control Flow",
-    subtitle: "Persistent header housing mobile nav toggle, Search Input, workspace mode indicator, Notifications modal trigger, and Settings link.",
+    subtitle:
+      "Persistent header housing mobile nav toggle, Search Input, workspace mode indicator, Notifications modal trigger, and Settings link.",
     structure: {
-      parent: { name: "Dashboard (<div.min-w-0>)", ref: "src/components/devpulse-dashboard.tsx:612", role: "component" },
-      current: { name: "Topbar (<header.topbar>)", ref: "src/components/devpulse-dashboard.tsx:614-690", role: "component" },
+      parent: {
+        name: "Dashboard (<div.min-w-0>)",
+        ref: "src/components/devpulse-dashboard.tsx:612",
+        role: "component",
+      },
+      current: {
+        name: "Topbar (<header.topbar>)",
+        ref: "src/components/devpulse-dashboard.tsx:614-690",
+        role: "component",
+      },
       children: [
-        { name: "Button (mobile menu)", ref: "devpulse-dashboard.tsx:616-632", note: "toggles mobile sidebar <=700px", role: "trigger" },
-        { name: "Search Input (.search-box)", ref: "devpulse-dashboard.tsx:634-662", note: "select in Level 1 for full flow", role: "trigger" },
-        { name: "Status indicator", ref: "devpulse-dashboard.tsx:666-672", note: "Live vs Preview workspace", role: "component" },
-        { name: "IconButton (Notifications)", ref: "devpulse-dashboard.tsx:676-681", note: "opens empty preview modal", role: "trigger" },
-        { name: "Link (/settings)", ref: "devpulse-dashboard.tsx:683-686", note: "navigates to Settings route", role: "component" },
+        {
+          name: "Button (mobile menu)",
+          ref: "devpulse-dashboard.tsx:616-632",
+          note: "toggles mobile sidebar <=700px",
+          role: "trigger",
+        },
+        {
+          name: "Search Input (.search-box)",
+          ref: "devpulse-dashboard.tsx:634-662",
+          note: "select in Level 1 for full flow",
+          role: "trigger",
+        },
+        {
+          name: "Status indicator",
+          ref: "devpulse-dashboard.tsx:666-672",
+          note: "Live vs Preview workspace",
+          role: "component",
+        },
+        {
+          name: "IconButton (Notifications)",
+          ref: "devpulse-dashboard.tsx:676-681",
+          note: "opens empty preview modal",
+          role: "trigger",
+        },
+        {
+          name: "Link (/settings)",
+          ref: "devpulse-dashboard.tsx:683-686",
+          note: "navigates to Settings route",
+          role: "component",
+        },
       ],
       dependencies: [
-        { name: "useDevPulse()", ref: "src/components/devpulse-context.tsx:364-372", edge: "reads state.live, state.search", role: "dependency" },
-        { name: "Button", ref: "src/components/ui/button.tsx:39-49", edge: "shared UI primitive", role: "dependency" },
-        { name: "Modal (Notifications)", ref: "devpulse-dashboard.tsx:1510-1525", edge: "rendered when modal===\"notifications\"", role: "component" },
+        {
+          name: "useDevPulse()",
+          ref: "src/components/devpulse-context.tsx:364-372",
+          edge: "reads state.live, state.search",
+          role: "dependency",
+        },
+        {
+          name: "Button",
+          ref: "src/components/ui/button.tsx:39-49",
+          edge: "shared UI primitive",
+          role: "dependency",
+        },
+        {
+          name: "Modal (Notifications)",
+          ref: "devpulse-dashboard.tsx:1510-1525",
+          edge: 'rendered when modal==="notifications"',
+          role: "component",
+        },
       ],
       propsAndState: [
-        "Local state: mobile boolean, modal state (\"notifications\")",
+        'Local state: mobile boolean, modal state ("notifications")',
         "Shared state: state.live, state.search, state.setSearch",
         "Doc discrepancy: docs/CODE_FLOW.md mentions an 'account menu' in Topbar, which does not exist in code.",
       ],
@@ -673,22 +991,24 @@ const flows = {
         {
           id: "tb-render",
           title: "UI Element: Topbar",
-          subtitle: "<header className=\"topbar\">",
+          subtitle: '<header className="topbar">',
           role: "component",
           verification: "runtime-verified",
           edgeLabel: "user clicks Bell",
           evidence: EV.dashTopbar,
-          details: ["Renders mobile menu button, search box, mode indicator dot, bell button, and settings link."],
+          details: [
+            "Renders mobile menu button, search box, mode indicator dot, bell button, and settings link.",
+          ],
         },
         {
           id: "tb-notif-click",
           title: "Event Handler: Bell IconButton",
-          subtitle: "onClick={() => setModal(\"notifications\")}",
+          subtitle: 'onClick={() => setModal("notifications")}',
           role: "trigger",
           verification: "static-verified",
           edgeLabel: "updates local modal",
           evidence: EV.dashNotifModal,
-          details: ["Sets local modal state to \"notifications\"; makes zero HTTP requests."],
+          details: ['Sets local modal state to "notifications"; makes zero HTTP requests.'],
         },
         {
           id: "tb-backend-gap",
@@ -706,7 +1026,7 @@ const flows = {
         {
           id: "tb-return",
           title: "UI Destination: Notifications Modal",
-          subtitle: "Static text: \"There are no live notifications in this preview.\"",
+          subtitle: 'Static text: "There are no live notifications in this preview."',
           role: "response",
           verification: "static-verified",
           isReturn: true,
@@ -719,19 +1039,58 @@ const flows = {
 
   "sidebar-nav": {
     title: "Main Navigation — Route Switching & Context Retention",
-    subtitle: "TanStack Router <Link> navigation that swaps only <Outlet /> while keeping DevPulseProvider mounted.",
+    subtitle:
+      "TanStack Router <Link> navigation that swaps only <Outlet /> while keeping DevPulseProvider mounted.",
     structure: {
-      parent: { name: "Sidebar (<aside.sidebar>)", ref: "src/components/devpulse-dashboard.tsx:484-610", role: "component" },
-      current: { name: "Main Navigation (<nav>)", ref: "src/components/devpulse-dashboard.tsx:496-537", role: "component" },
+      parent: {
+        name: "Sidebar (<aside.sidebar>)",
+        ref: "src/components/devpulse-dashboard.tsx:484-610",
+        role: "component",
+      },
+      current: {
+        name: "Main Navigation (<nav>)",
+        ref: "src/components/devpulse-dashboard.tsx:496-537",
+        role: "component",
+      },
       children: [
-        { name: "10 <Link> route items", ref: "devpulse-dashboard.tsx:121-143", note: "/, /latest, /releases, /security, /github, /tutorials, /digest, /saved, /ask, /chat", role: "component" },
-        { name: "Saved count badge", ref: "devpulse-dashboard.tsx:516-520", note: "state.saved.length > 0", role: "response" },
-        { name: "For You active dot", ref: "devpulse-dashboard.tsx:522-529", note: "indicator span", role: "component" },
+        {
+          name: "10 <Link> route items",
+          ref: "devpulse-dashboard.tsx:121-143",
+          note: "/, /latest, /releases, /security, /github, /tutorials, /digest, /saved, /ask, /chat",
+          role: "component",
+        },
+        {
+          name: "Saved count badge",
+          ref: "devpulse-dashboard.tsx:516-520",
+          note: "state.saved.length > 0",
+          role: "response",
+        },
+        {
+          name: "For You active dot",
+          ref: "devpulse-dashboard.tsx:522-529",
+          note: "indicator span",
+          role: "component",
+        },
       ],
       dependencies: [
-        { name: "routes[] constant", ref: "devpulse-dashboard.tsx:121-143", edge: "static route config", role: "dependency" },
-        { name: "DevPulseProvider", ref: "src/routes/__root.tsx:256-261", edge: "survives route swaps", role: "dependency" },
-        { name: "Link (@tanstack/react-router)", ref: "devpulse-dashboard.tsx:5", edge: "client navigation", role: "dependency" },
+        {
+          name: "routes[] constant",
+          ref: "devpulse-dashboard.tsx:121-143",
+          edge: "static route config",
+          role: "dependency",
+        },
+        {
+          name: "DevPulseProvider",
+          ref: "src/routes/__root.tsx:256-261",
+          edge: "survives route swaps",
+          role: "dependency",
+        },
+        {
+          name: "Link (@tanstack/react-router)",
+          ref: "devpulse-dashboard.tsx:5",
+          edge: "client navigation",
+          role: "dependency",
+        },
       ],
       propsAndState: [
         "Active class determined by `view === title`",
@@ -749,7 +1108,9 @@ const flows = {
           verification: "runtime-verified",
           edgeLabel: "user clicks route",
           evidence: EV.dashSidebarNav,
-          details: ["10 links rendered in captured screenshot; /ask and /chat lead to separate AI pages outside Dashboard."],
+          details: [
+            "10 links rendered in captured screenshot; /ask and /chat lead to separate AI pages outside Dashboard.",
+          ],
         },
         {
           id: "sn-router",
@@ -759,18 +1120,22 @@ const flows = {
           verification: "static-verified",
           edgeLabel: "preserves provider",
           evidence: EV.rootShell,
-          details: ["RootComponent stays mounted so DevPulseProvider keeps account, preferences, saved IDs, history IDs, and search."],
+          details: [
+            "RootComponent stays mounted so DevPulseProvider keeps account, preferences, saved IDs, history IDs, and search.",
+          ],
         },
         {
           id: "sn-leaf",
           title: "Leaf Route Re-mounts Dashboard",
-          subtitle: "e.g., index.tsx passes default view=\"For You\"",
+          subtitle: 'e.g., index.tsx passes default view="For You"',
           role: "response",
           verification: "static-verified",
           isReturn: true,
           returnToCallout: "sidebar-nav",
           evidence: EV.indexRoute,
-          details: ["Specialized routes pass view prop (e.g., Releases, Security, Saved); Dashboard resets page=0 and re-runs feed effect in live mode."],
+          details: [
+            "Specialized routes pass view prop (e.g., Releases, Security, Saved); Dashboard resets page=0 and re-runs feed effect in live mode.",
+          ],
         },
       ],
     },
@@ -778,22 +1143,56 @@ const flows = {
 
   "sidebar-following": {
     title: "Following Filters — Quick Topic Search",
-    subtitle: "Toggles followed technologies as the shared search filter and opens topic management.",
+    subtitle:
+      "Toggles followed technologies as the shared search filter and opens topic management.",
     structure: {
-      parent: { name: "Sidebar (<aside.sidebar>)", ref: "src/components/devpulse-dashboard.tsx:484-610", role: "component" },
-      current: { name: "Following section", ref: "src/components/devpulse-dashboard.tsx:539-573", role: "dependency" },
+      parent: {
+        name: "Sidebar (<aside.sidebar>)",
+        ref: "src/components/devpulse-dashboard.tsx:484-610",
+        role: "component",
+      },
+      current: {
+        name: "Following section",
+        ref: "src/components/devpulse-dashboard.tsx:539-573",
+        role: "dependency",
+      },
       children: [
-        { name: "IconButton (+ Add technologies)", ref: "devpulse-dashboard.tsx:542", note: "setModal(\"topics\")", role: "trigger" },
-        { name: "Top 5 Topic <Button>s", ref: "devpulse-dashboard.tsx:546-564", note: "state.topics.slice(0, 5)", role: "trigger" },
-        { name: "Link (/technologies)", ref: "devpulse-dashboard.tsx:566-572", note: "Manage technologies page", role: "component" },
+        {
+          name: "IconButton (+ Add technologies)",
+          ref: "devpulse-dashboard.tsx:542",
+          note: 'setModal("topics")',
+          role: "trigger",
+        },
+        {
+          name: "Top 5 Topic <Button>s",
+          ref: "devpulse-dashboard.tsx:546-564",
+          note: "state.topics.slice(0, 5)",
+          role: "trigger",
+        },
+        {
+          name: "Link (/technologies)",
+          ref: "devpulse-dashboard.tsx:566-572",
+          note: "Manage technologies page",
+          role: "component",
+        },
       ],
       dependencies: [
-        { name: "useDevPulse()", ref: "src/components/devpulse-context.tsx:364-372", edge: "topics, search, setSearch", role: "dependency" },
-        { name: "Button", ref: "src/components/ui/button.tsx:39-49", edge: "ghost variant", role: "dependency" },
+        {
+          name: "useDevPulse()",
+          ref: "src/components/devpulse-context.tsx:364-372",
+          edge: "topics, search, setSearch",
+          role: "dependency",
+        },
+        {
+          name: "Button",
+          ref: "src/components/ui/button.tsx:39-49",
+          edge: "ghost variant",
+          role: "dependency",
+        },
       ],
       propsAndState: [
         "Displays first 5 entries of state.topics (starter: Java, Spring Boot, PostgreSQL, Docker, Generative AI)",
-        "Toggle rule: state.search === topic ? \"\" : topic",
+        'Toggle rule: state.search === topic ? "" : topic',
       ],
     },
     execution: {
@@ -811,12 +1210,14 @@ const flows = {
         {
           id: "sf-handler",
           title: "Event Handler: setSearch toggle",
-          subtitle: "state.setSearch(state.search === topic ? \"\" : topic)",
+          subtitle: 'state.setSearch(state.search === topic ? "" : topic)',
           role: "trigger",
           verification: "static-verified",
           edgeLabel: "triggers Search flow",
           evidence: EV.ctxProvider,
-          details: ["Shares the exact same DevPulseProvider.search state as the Topbar Search Input."],
+          details: [
+            "Shares the exact same DevPulseProvider.search state as the Topbar Search Input.",
+          ],
         },
         {
           id: "sf-return",
@@ -827,7 +1228,9 @@ const flows = {
           isReturn: true,
           returnToCallout: "search-box",
           evidence: EV.dashFeedList,
-          details: ["Both the Search Input value and ArticleCard feed update together (select Search Input for the full backend query trace)."],
+          details: [
+            "Both the Search Input value and ArticleCard feed update together (select Search Input for the full backend query trace).",
+          ],
         },
       ],
     },
@@ -835,18 +1238,52 @@ const flows = {
 
   "customize-btn": {
     title: "Customize Feed Action — Topics Modal & Preference Sync",
-    subtitle: "Primary action button on /: opens TechnologyPanel inside Modal and updates shared/persisted preferences.",
+    subtitle:
+      "Primary action button on /: opens TechnologyPanel inside Modal and updates shared/persisted preferences.",
     structure: {
-      parent: { name: "Dashboard page header", ref: "src/components/devpulse-dashboard.tsx:695-750", role: "component" },
-      current: { name: "Customize feed <Button>", ref: "src/components/devpulse-dashboard.tsx:742-749", role: "trigger" },
+      parent: {
+        name: "Dashboard page header",
+        ref: "src/components/devpulse-dashboard.tsx:695-750",
+        role: "component",
+      },
+      current: {
+        name: "Customize feed <Button>",
+        ref: "src/components/devpulse-dashboard.tsx:742-749",
+        role: "trigger",
+      },
       children: [
-        { name: "Modal (\"Make it your pulse\")", ref: "devpulse-dashboard.tsx:1388-1406", note: "renders when modal===\"topics\"", role: "component" },
-        { name: "TechnologyPanel (compact)", ref: "devpulse-dashboard.tsx:1865-2060", note: "topics, priority, discovery, experience, keywords", role: "component" },
+        {
+          name: 'Modal ("Make it your pulse")',
+          ref: "devpulse-dashboard.tsx:1388-1406",
+          note: 'renders when modal==="topics"',
+          role: "component",
+        },
+        {
+          name: "TechnologyPanel (compact)",
+          ref: "devpulse-dashboard.tsx:1865-2060",
+          note: "topics, priority, discovery, experience, keywords",
+          role: "component",
+        },
       ],
       dependencies: [
-        { name: "updatePreferences()", ref: "src/components/devpulse-context.tsx:175-209", edge: "optimistic + queued PUT", role: "api" },
-        { name: "springApi.putPreferences", ref: "src/lib/spring-api.ts:137-139", edge: "PUT /api/v1/preferences", role: "api" },
-        { name: "Button", ref: "src/components/ui/button.tsx:39-49", edge: "outline sm variant", role: "dependency" },
+        {
+          name: "updatePreferences()",
+          ref: "src/components/devpulse-context.tsx:175-209",
+          edge: "optimistic + queued PUT",
+          role: "api",
+        },
+        {
+          name: "springApi.putPreferences",
+          ref: "src/lib/spring-api.ts:137-139",
+          edge: "PUT /api/v1/preferences",
+          role: "api",
+        },
+        {
+          name: "Button",
+          ref: "src/components/ui/button.tsx:39-49",
+          edge: "outline sm variant",
+          role: "dependency",
+        },
       ],
       propsAndState: [
         "Note: no 'Send' action exists on /; Customize feed is the main header action.",
@@ -863,17 +1300,19 @@ const flows = {
           verification: "runtime-verified",
           edgeLabel: "onClick",
           evidence: EV.dashCustomize,
-          details: ["Calls setModal(\"topics\") to open dialog; does not hit network on open."],
+          details: ['Calls setModal("topics") to open dialog; does not hit network on open.'],
         },
         {
           id: "cf-modal",
           title: "Dialog: Modal + TechnologyPanel",
-          subtitle: "role=\"dialog\" aria-modal=\"true\"",
+          subtitle: 'role="dialog" aria-modal="true"',
           role: "component",
           verification: "static-verified",
           edgeLabel: "checkbox / select change",
           evidence: EV.dashTopicsModal,
-          details: ["Allows searching technologyCategories, toggling followed/priority topics, discovery mode, experience, and custom keywords."],
+          details: [
+            "Allows searching technologyCategories, toggling followed/priority topics, discovery mode, experience, and custom keywords.",
+          ],
         },
         {
           id: "cf-update",
@@ -897,7 +1336,9 @@ const flows = {
           isReturn: true,
           returnToCallout: "right-rail",
           evidence: EV.dashWatchlist,
-          details: ["Following sidebar, Right Rail watchlist, and Dashboard live feed effect (depends on state.revision) all update."],
+          details: [
+            "Following sidebar, Right Rail watchlist, and Dashboard live feed effect (depends on state.revision) all update.",
+          ],
         },
       ],
     },
@@ -907,15 +1348,43 @@ const flows = {
     title: "Weekly Digest Cover — Banner & /digest Navigation",
     subtitle: "Editorial cover card shown on For You and Weekly Digest views.",
     structure: {
-      parent: { name: "Dashboard (<section.min-w-0>)", ref: "src/components/devpulse-dashboard.tsx:785-870", role: "component" },
-      current: { name: "Digest Cover (<div.digest-cover>)", ref: "src/components/devpulse-dashboard.tsx:789-868", role: "component" },
+      parent: {
+        name: "Dashboard (<section.min-w-0>)",
+        ref: "src/components/devpulse-dashboard.tsx:785-870",
+        role: "component",
+      },
+      current: {
+        name: "Digest Cover (<div.digest-cover>)",
+        ref: "src/components/devpulse-dashboard.tsx:789-868",
+        role: "component",
+      },
       children: [
-        { name: "<img src={digestArt}>", ref: "devpulse-dashboard.tsx:793-801", note: "src/assets/digest-art.jpg (1152x576)", role: "dependency" },
-        { name: "Explore sample digest <Link>", ref: "devpulse-dashboard.tsx:825-835", note: "routes to /digest on For You", role: "trigger" },
+        {
+          name: "<img src={digestArt}>",
+          ref: "devpulse-dashboard.tsx:793-801",
+          note: "src/assets/digest-art.jpg (1152x576)",
+          role: "dependency",
+        },
+        {
+          name: "Explore sample digest <Link>",
+          ref: "devpulse-dashboard.tsx:825-835",
+          note: "routes to /digest on For You",
+          role: "trigger",
+        },
       ],
       dependencies: [
-        { name: "digest-art.jpg", ref: "src/assets/digest-art.jpg", edge: "bundled static asset", role: "dependency" },
-        { name: "src/routes/digest.tsx", ref: "src/routes/digest.tsx:1-44", edge: "renders Dashboard view=\"Weekly Digest\"", role: "component" },
+        {
+          name: "digest-art.jpg",
+          ref: "src/assets/digest-art.jpg",
+          edge: "bundled static asset",
+          role: "dependency",
+        },
+        {
+          name: "src/routes/digest.tsx",
+          ref: "src/routes/digest.tsx:1-44",
+          edge: 'renders Dashboard view="Weekly Digest"',
+          role: "component",
+        },
       ],
       propsAndState: [
         "On For You: button links to /digest (no API call).",
@@ -927,22 +1396,24 @@ const flows = {
         {
           id: "dc-ui",
           title: "UI Element: Digest Cover Banner",
-          subtitle: "\"Your stack. In focus.\" + CTA button",
+          subtitle: '"Your stack. In focus." + CTA button',
           role: "component",
           verification: "runtime-verified",
           edgeLabel: "user clicks CTA",
           evidence: EV.dashDigest,
-          details: ["Visible only when view === \"For You\" || view === \"Weekly Digest\"."],
+          details: ['Visible only when view === "For You" || view === "Weekly Digest".'],
         },
         {
           id: "dc-route",
           title: "Route Transition: /digest",
-          subtitle: "src/routes/digest.tsx → <Dashboard view=\"Weekly Digest\" />",
+          subtitle: 'src/routes/digest.tsx → <Dashboard view="Weekly Digest" />',
           role: "trigger",
           verification: "static-verified",
           edgeLabel: "renders digest mode",
           evidence: EV.digestRoute,
-          details: ["In live mode, Dashboard switches fetch target from /feed to GET /api/v1/digests/weekly."],
+          details: [
+            "In live mode, Dashboard switches fetch target from /feed to GET /api/v1/digests/weekly.",
+          ],
         },
         {
           id: "dc-return",
@@ -952,7 +1423,9 @@ const flows = {
           verification: "static-verified",
           isReturn: true,
           returnToCallout: "digest-cover",
-          details: ["Snapshot persists up to 30 weekly items keyed by UTC Monday in weekly_digests/digest_items."],
+          details: [
+            "Snapshot persists up to 30 weekly items keyed by UTC Monday in weekly_digests/digest_items.",
+          ],
         },
       ],
     },
@@ -960,18 +1433,52 @@ const flows = {
 
   "feed-toolbar": {
     title: "Filter Tabs, Sort & Advanced Filters Modal",
-    subtitle: "Local filter controls that reshape either sampleContent filtering or /api/v1/feed query params.",
+    subtitle:
+      "Local filter controls that reshape either sampleContent filtering or /api/v1/feed query params.",
     structure: {
-      parent: { name: "Dashboard (<section.min-w-0>)", ref: "src/components/devpulse-dashboard.tsx:924-995", role: "component" },
-      current: { name: "Feed Toolbar (<div.feed-toolbar>)", ref: "src/components/devpulse-dashboard.tsx:924-995", role: "dependency" },
+      parent: {
+        name: "Dashboard (<section.min-w-0>)",
+        ref: "src/components/devpulse-dashboard.tsx:924-995",
+        role: "component",
+      },
+      current: {
+        name: "Feed Toolbar (<div.feed-toolbar>)",
+        ref: "src/components/devpulse-dashboard.tsx:924-995",
+        role: "dependency",
+      },
       children: [
-        { name: "5 Category Filter <Button>s", ref: "devpulse-dashboard.tsx:928-958", note: "All, Release, Security, Tutorial, GitHub Project", role: "trigger" },
-        { name: "Sort <select>", ref: "devpulse-dashboard.tsx:966-982", note: "Relevant | Important", role: "trigger" },
-        { name: "Filter updates <IconButton>", ref: "devpulse-dashboard.tsx:984-992", note: "opens Filters Modal", role: "trigger" },
+        {
+          name: "5 Category Filter <Button>s",
+          ref: "devpulse-dashboard.tsx:928-958",
+          note: "All, Release, Security, Tutorial, GitHub Project",
+          role: "trigger",
+        },
+        {
+          name: "Sort <select>",
+          ref: "devpulse-dashboard.tsx:966-982",
+          note: "Relevant | Important",
+          role: "trigger",
+        },
+        {
+          name: "Filter updates <IconButton>",
+          ref: "devpulse-dashboard.tsx:984-992",
+          note: "opens Filters Modal",
+          role: "trigger",
+        },
       ],
       dependencies: [
-        { name: "Modal (Filters)", ref: "devpulse-dashboard.tsx:1408-1508", edge: "source, important, strict, since", role: "component" },
-        { name: "filterContent()", ref: "src/lib/devpulse.ts:269-313", edge: "sample mode filtering", role: "dependency" },
+        {
+          name: "Modal (Filters)",
+          ref: "devpulse-dashboard.tsx:1408-1508",
+          edge: "source, important, strict, since",
+          role: "component",
+        },
+        {
+          name: "filterContent()",
+          ref: "src/lib/devpulse.ts:269-313",
+          edge: "sample mode filtering",
+          role: "dependency",
+        },
       ],
       propsAndState: [
         "Local state: category, sort, source, importance, since",
@@ -999,7 +1506,9 @@ const flows = {
           verification: "static-verified",
           edgeLabel: "updates local/shared state",
           evidence: EV.dashFiltersModal,
-          details: ["Only 'Only technologies I follow' writes to DevPulseProvider (state.setStrict); others stay local to Dashboard."],
+          details: [
+            "Only 'Only technologies I follow' writes to DevPulseProvider (state.setStrict); others stay local to Dashboard.",
+          ],
         },
         {
           id: "ft-apply",
@@ -1009,7 +1518,9 @@ const flows = {
           verification: "static-verified",
           edgeLabel: "recomputes items[]",
           evidence: EV.dashSampleFilter,
-          details: ["In live mode, sends category, source, important=true, since ISO timestamp, and sort params to ContentController.feed()."],
+          details: [
+            "In live mode, sends category, source, important=true, since ISO timestamp, and sort params to ContentController.feed().",
+          ],
         },
         {
           id: "ft-return",
@@ -1020,7 +1531,9 @@ const flows = {
           isReturn: true,
           returnToCallout: "article-card",
           evidence: EV.dashFeedList,
-          details: ["Updates displayed cards and count badge immediately (sample) or after API response (live)."],
+          details: [
+            "Updates displayed cards and count badge immediately (sample) or after API response (live).",
+          ],
         },
       ],
     },
@@ -1028,19 +1541,58 @@ const flows = {
 
   "article-card": {
     title: "ArticleCard — DTO Display, Detail Modal & Bookmarking",
-    subtitle: "Primary feed item component (equivalent to a table row). Triggers detail modal, AI analysis, and bookmark save.",
+    subtitle:
+      "Primary feed item component (equivalent to a table row). Triggers detail modal, AI analysis, and bookmark save.",
     structure: {
-      parent: { name: "Dashboard items.map()", ref: "src/components/devpulse-dashboard.tsx:999-1003", role: "component" },
-      current: { name: "ArticleCard", ref: "src/components/devpulse-dashboard.tsx:1625-1806", role: "response" },
+      parent: {
+        name: "Dashboard items.map()",
+        ref: "src/components/devpulse-dashboard.tsx:999-1003",
+        role: "component",
+      },
+      current: {
+        name: "ArticleCard",
+        ref: "src/components/devpulse-dashboard.tsx:1625-1806",
+        role: "response",
+      },
       children: [
-        { name: "Title / Why this matters <Button>", ref: "devpulse-dashboard.tsx:1671-1683, 1756-1770", note: "calls onOpen() prop", role: "trigger" },
-        { name: "Bookmark <IconButton>", ref: "devpulse-dashboard.tsx:1772-1782", note: "calls save(item.id)", role: "trigger" },
-        { name: "External source <a target=_blank>", ref: "devpulse-dashboard.tsx:1784-1800", note: "rel=\"noopener noreferrer\"", role: "component" },
+        {
+          name: "Title / Why this matters <Button>",
+          ref: "devpulse-dashboard.tsx:1671-1683, 1756-1770",
+          note: "calls onOpen() prop",
+          role: "trigger",
+        },
+        {
+          name: "Bookmark <IconButton>",
+          ref: "devpulse-dashboard.tsx:1772-1782",
+          note: "calls save(item.id)",
+          role: "trigger",
+        },
+        {
+          name: "External source <a target=_blank>",
+          ref: "devpulse-dashboard.tsx:1784-1800",
+          note: 'rel="noopener noreferrer"',
+          role: "component",
+        },
       ],
       dependencies: [
-        { name: "useDevPulse()", ref: "src/components/devpulse-context.tsx:364-372", edge: "saved, save", role: "dependency" },
-        { name: "Modal + ArticleAnalysis", ref: "src/components/article-analysis.tsx:9-32", edge: "opened when article !== null", role: "component" },
-        { name: "springApi.detail / save / viewed", ref: "src/lib/spring-api.ts:147-153", edge: "live mode endpoints", role: "api" },
+        {
+          name: "useDevPulse()",
+          ref: "src/components/devpulse-context.tsx:364-372",
+          edge: "saved, save",
+          role: "dependency",
+        },
+        {
+          name: "Modal + ArticleAnalysis",
+          ref: "src/components/article-analysis.tsx:9-32",
+          edge: "opened when article !== null",
+          role: "component",
+        },
+        {
+          name: "springApi.detail / save / viewed",
+          ref: "src/lib/spring-api.ts:147-153",
+          edge: "live mode endpoints",
+          role: "api",
+        },
       ],
       propsAndState: [
         "Props: item: ContentItem, onOpen: () => void",
@@ -1058,7 +1610,9 @@ const flows = {
           verification: "runtime-verified",
           edgeLabel: "click title / bookmark",
           evidence: EV.dashArticleCard,
-          details: ["Renders source, category badge, title, 3-line clamped description, tags, optional repo/release metadata, and action icons."],
+          details: [
+            "Renders source, category badge, title, 3-line clamped description, tags, optional repo/release metadata, and action icons.",
+          ],
         },
         {
           id: "ac-open",
@@ -1081,7 +1635,9 @@ const flows = {
           verification: "static-verified",
           edgeLabel: "updates saved[] + revision",
           evidence: EV.ctxSave,
-          details: ["Live mode never assumes a write succeeded: it reads authoritative /saved/ids back from Spring Boot before incrementing revision."],
+          details: [
+            "Live mode never assumes a write succeeded: it reads authoritative /saved/ids back from Spring Boot before incrementing revision.",
+          ],
         },
         {
           id: "ac-return",
@@ -1092,7 +1648,9 @@ const flows = {
           isReturn: true,
           returnToCallout: "article-card",
           evidence: EV.dashArticleCardActions,
-          details: ["Article Modal displays description, on-demand ArticleAnalysis, 'Why am I seeing this?', source link, and Save/Unsave button."],
+          details: [
+            "Article Modal displays description, on-demand ArticleAnalysis, 'Why am I seeing this?', source link, and Save/Unsave button.",
+          ],
         },
       ],
     },
@@ -1100,18 +1658,51 @@ const flows = {
 
   "right-rail": {
     title: "Right Rail — Attention, Watchlist & Recently Viewed",
-    subtitle: "Contextual rail reusing open(item), state.setSearch(topic), and setModal(\"topics\").",
+    subtitle: 'Contextual rail reusing open(item), state.setSearch(topic), and setModal("topics").',
     structure: {
-      parent: { name: "Dashboard (<div.content-grid>)", ref: "src/components/devpulse-dashboard.tsx:1140-1384", role: "component" },
-      current: { name: "Right Rail (<aside.right-rail>)", ref: "src/components/devpulse-dashboard.tsx:1140-1384", role: "component" },
+      parent: {
+        name: "Dashboard (<div.content-grid>)",
+        ref: "src/components/devpulse-dashboard.tsx:1140-1384",
+        role: "component",
+      },
+      current: {
+        name: "Right Rail (<aside.right-rail>)",
+        ref: "src/components/devpulse-dashboard.tsx:1140-1384",
+        role: "component",
+      },
       children: [
-        { name: "Worth your attention", ref: "devpulse-dashboard.tsx:1142-1209", note: "important && matching tags", role: "component" },
-        { name: "Your technology watchlist", ref: "devpulse-dashboard.tsx:1211-1282", note: "topics.slice(0,5) + Manage link", role: "component" },
-        { name: "Recently viewed", ref: "devpulse-dashboard.tsx:1284-1357", note: "history.slice(0,3) + /history link", role: "component" },
+        {
+          name: "Worth your attention",
+          ref: "devpulse-dashboard.tsx:1142-1209",
+          note: "important && matching tags",
+          role: "component",
+        },
+        {
+          name: "Your technology watchlist",
+          ref: "devpulse-dashboard.tsx:1211-1282",
+          note: "topics.slice(0,5) + Manage link",
+          role: "component",
+        },
+        {
+          name: "Recently viewed",
+          ref: "devpulse-dashboard.tsx:1284-1357",
+          note: "history.slice(0,3) + /history link",
+          role: "component",
+        },
       ],
       dependencies: [
-        { name: "useDevPulse()", ref: "src/components/devpulse-context.tsx:364-372", edge: "topics, history, live, setSearch", role: "dependency" },
-        { name: "sampleContent / liveItems", ref: "devpulse-dashboard.tsx:1158,1311", edge: "data source for cards/history", role: "dependency" },
+        {
+          name: "useDevPulse()",
+          ref: "src/components/devpulse-context.tsx:364-372",
+          edge: "topics, history, live, setSearch",
+          role: "dependency",
+        },
+        {
+          name: "sampleContent / liveItems",
+          ref: "devpulse-dashboard.tsx:1158,1311",
+          edge: "data source for cards/history",
+          role: "dependency",
+        },
       ],
       propsAndState: [
         "Hidden below 1150px viewport width via src/styles.css @media(max-width:1150px).",
@@ -1128,7 +1719,9 @@ const flows = {
           verification: "runtime-verified",
           edgeLabel: "user clicks item / chevron",
           evidence: EV.dashRightRail,
-          details: ["Screenshot shows Watchlist with 5 starter topics; bottom edge extends to 1368px below the 980px viewport."],
+          details: [
+            "Screenshot shows Watchlist with 5 starter topics; bottom edge extends to 1368px below the 980px viewport.",
+          ],
         },
         {
           id: "rr-actions",
@@ -1138,7 +1731,9 @@ const flows = {
           verification: "static-verified",
           edgeLabel: "delegates to Dashboard/Context",
           evidence: EV.dashWatchlist,
-          details: ["Does not introduce its own API calls; reuses Dashboard's open(), setModal(\"topics\"), and context's setSearch()."],
+          details: [
+            "Does not introduce its own API calls; reuses Dashboard's open(), setModal(\"topics\"), and context's setSearch().",
+          ],
         },
         {
           id: "rr-return",
@@ -1149,7 +1744,9 @@ const flows = {
           isReturn: true,
           returnToCallout: "article-card",
           evidence: EV.dashHistory,
-          details: ["Recently viewed hides items not present in the active 20-item `liveItems` page when live mode is active."],
+          details: [
+            "Recently viewed hides items not present in the active 20-item `liveItems` page when live mode is active.",
+          ],
         },
       ],
     },
@@ -1176,7 +1773,7 @@ const appComponentTree = {
                 symbol: "src/routes/index.tsx:49",
                 children: [
                   {
-                    name: "Dashboard (view=\"For You\")",
+                    name: 'Dashboard (view="For You")',
                     symbol: "src/components/devpulse-dashboard.tsx:209",
                     children: [
                       { name: "Sidebar", symbol: "lines 484-610" },
@@ -1185,7 +1782,10 @@ const appComponentTree = {
                       { name: "Feed Toolbar", symbol: "lines 924-995" },
                       { name: "ArticleCard[]", symbol: "lines 1625-1806" },
                       { name: "Right Rail", symbol: "lines 1140-1384" },
-                      { name: "Modal (Topics / Filters / Notifications / Article)", symbol: "lines 1810-1860" },
+                      {
+                        name: "Modal (Topics / Filters / Notifications / Article)",
+                        symbol: "lines 1810-1860",
+                      },
                       { name: "ArticleAnalysis", symbol: "src/components/article-analysis.tsx:9" },
                       { name: "TechnologyPanel", symbol: "lines 1865-2060" },
                     ],
@@ -1232,10 +1832,26 @@ const mapData = {
     { role: "response", label: "Responses & UI updates", color: "#15803d" },
   ],
   verificationLegend: [
-    { status: "runtime-verified", label: "Runtime verified", desc: "Confirmed in local headless Chromium capture with sanitized sample data" },
-    { status: "static-verified", label: "Static verified", desc: "Confirmed directly against actual source lines and verbatim snippets" },
-    { status: "inferred", label: "Inferred", desc: "Plausible from structure but not yet confirmed" },
-    { status: "unresolved", label: "Unresolved", desc: "Evidence missing, disconnected, or ambiguous" },
+    {
+      status: "runtime-verified",
+      label: "Runtime verified",
+      desc: "Confirmed in local headless Chromium capture with sanitized sample data",
+    },
+    {
+      status: "static-verified",
+      label: "Static verified",
+      desc: "Confirmed directly against actual source lines and verbatim snippets",
+    },
+    {
+      status: "inferred",
+      label: "Inferred",
+      desc: "Plausible from structure but not yet confirmed",
+    },
+    {
+      status: "unresolved",
+      label: "Unresolved",
+      desc: "Evidence missing, disconnected, or ambiguous",
+    },
   ],
   findings: [
     {
@@ -1287,12 +1903,15 @@ for (const f of Object.values(flows)) {
   for (const s of f.execution.steps) {
     statusCounts[s.verification] = (statusCounts[s.verification] || 0) + 1;
     if (s.branch?.node) {
-      statusCounts[s.branch.node.verification] = (statusCounts[s.branch.node.verification] || 0) + 1;
+      statusCounts[s.branch.node.verification] =
+        (statusCounts[s.branch.node.verification] || 0) + 1;
     }
   }
 }
 console.log(`Generated ${OUT_JSON}`);
 console.log(`Generated ${OUT_JS}`);
 console.log(`Revision: ${gitRevision} (${gitBranch})`);
-console.log(`Callouts: ${callouts.length} | Level 1 edges: ${level1Edges.length} | Level 2 steps: ${totalSteps}`);
+console.log(
+  `Callouts: ${callouts.length} | Level 1 edges: ${level1Edges.length} | Level 2 steps: ${totalSteps}`,
+);
 console.log(`Verification counts:`, statusCounts);

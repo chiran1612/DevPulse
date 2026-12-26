@@ -12,16 +12,16 @@ DevPulse is a two-tier application. The browser talks to a React / TanStack Star
 
 ## Architecture Decision Records
 
-| # | Decision | Rationale |
-|---|----------|-----------|
-| 1 | **Separate frontend and backend hosts** | Lovable cannot execute Java. The backend deploys on any Java-capable host (bare metal, Docker, Railway). |
-| 2 | **HttpOnly JWT cookie** | Browser JavaScript never reads the token, eliminating XSS-based token theft. |
-| 3 | **CSRF double-submit** | Pairs with HttpOnly cookies. The browser fetches a token from `/auth/csrf` and echoes it in `X-XSRF-TOKEN`. |
-| 4 | **Parameterized JDBC for feed queries** | The candidate window (up to 1 000 rows) with dynamic filters is simpler and safer in raw SQL than through JPA JPQL. JPA handles entities (users, preferences). |
-| 5 | **Server-side relevance scoring** | Scoring in Java keeps the algorithm out of the browser, allows access to full preference graphs, and avoids shipping raw candidate rows over the wire. |
-| 6 | **TanStack Start SSR for AI pages** | `LOVABLE_API_KEY` and Ollama proxy logic run as server functions — they are never bundled into the browser build. |
-| 7 | **Flyway for schema management** | Deterministic, ordered migrations with rollback tracking. Schema history is in `flyway_schema_history`. |
-| 8 | **AtomicBoolean ingestion guard** | Prevents overlapping ingestion runs without requiring a distributed lock (acceptable for a single-instance backend). |
+| #   | Decision                                | Rationale                                                                                                                                                      |
+| --- | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Separate frontend and backend hosts** | Lovable cannot execute Java. The backend deploys on any Java-capable host (bare metal, Docker, Railway).                                                       |
+| 2   | **HttpOnly JWT cookie**                 | Browser JavaScript never reads the token, eliminating XSS-based token theft.                                                                                   |
+| 3   | **CSRF double-submit**                  | Pairs with HttpOnly cookies. The browser fetches a token from `/auth/csrf` and echoes it in `X-XSRF-TOKEN`.                                                    |
+| 4   | **Parameterized JDBC for feed queries** | The candidate window (up to 1 000 rows) with dynamic filters is simpler and safer in raw SQL than through JPA JPQL. JPA handles entities (users, preferences). |
+| 5   | **Server-side relevance scoring**       | Scoring in Java keeps the algorithm out of the browser, allows access to full preference graphs, and avoids shipping raw candidate rows over the wire.         |
+| 6   | **TanStack Start SSR for AI pages**     | `LOVABLE_API_KEY` and Ollama proxy logic run as server functions — they are never bundled into the browser build.                                              |
+| 7   | **Flyway for schema management**        | Deterministic, ordered migrations with rollback tracking. Schema history is in `flyway_schema_history`.                                                        |
+| 8   | **AtomicBoolean ingestion guard**       | Prevents overlapping ingestion runs without requiring a distributed lock (acceptable for a single-instance backend).                                           |
 
 ---
 
@@ -325,23 +325,23 @@ flowchart TD
 
 All API routes are under `/api/v1`. The base URL is configured via `VITE_API_BASE_URL`.
 
-| Method | Path | Auth | Description |
-|--------|------|------|-------------|
-| `GET` | `/auth/csrf` | None | Fetch CSRF token |
-| `POST` | `/auth/register` | None | Create account |
-| `POST` | `/auth/login` | None + CSRF | Authenticate, set HttpOnly cookie |
-| `POST` | `/auth/logout` | Cookie + CSRF | Revoke session |
-| `GET` | `/users/me` | Cookie | Current user account |
-| `GET` | `/feed` | Cookie | Personalized ranked feed |
-| `GET` | `/search` | Cookie | Full-text search |
-| `GET` | `/saved` | Cookie | Bookmarked items |
-| `GET` | `/history` | Cookie | Read history |
-| `GET` | `/releases` | Cookie | Technology release items |
-| `GET` | `/security` | Cookie | Security advisory items |
-| `GET/PUT` | `/preferences` | Cookie | Technology preferences |
-| `GET` | `/digests/weekly` | Cookie | Weekly digest |
-| `GET/POST` | `/admin/sources` | Cookie + ADMIN role | Manage sources |
-| `POST` | `/admin/sync` | Cookie + ADMIN role | Trigger ingestion |
+| Method     | Path              | Auth                | Description                       |
+| ---------- | ----------------- | ------------------- | --------------------------------- |
+| `GET`      | `/auth/csrf`      | None                | Fetch CSRF token                  |
+| `POST`     | `/auth/register`  | None                | Create account                    |
+| `POST`     | `/auth/login`     | None + CSRF         | Authenticate, set HttpOnly cookie |
+| `POST`     | `/auth/logout`    | Cookie + CSRF       | Revoke session                    |
+| `GET`      | `/users/me`       | Cookie              | Current user account              |
+| `GET`      | `/feed`           | Cookie              | Personalized ranked feed          |
+| `GET`      | `/search`         | Cookie              | Full-text search                  |
+| `GET`      | `/saved`          | Cookie              | Bookmarked items                  |
+| `GET`      | `/history`        | Cookie              | Read history                      |
+| `GET`      | `/releases`       | Cookie              | Technology release items          |
+| `GET`      | `/security`       | Cookie              | Security advisory items           |
+| `GET/PUT`  | `/preferences`    | Cookie              | Technology preferences            |
+| `GET`      | `/digests/weekly` | Cookie              | Weekly digest                     |
+| `GET/POST` | `/admin/sources`  | Cookie + ADMIN role | Manage sources                    |
+| `POST`     | `/admin/sync`     | Cookie + ADMIN role | Trigger ingestion                 |
 
 ---
 

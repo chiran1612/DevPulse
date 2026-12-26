@@ -107,16 +107,16 @@ Use the `usePostHog` hook to access the PostHog instance in any component wrappe
 MyComponent.tsx
 
 ```jsx
-import { usePostHog } from '@posthog/react'
+import { usePostHog } from "@posthog/react";
 
 function MyComponent() {
-    const posthog = usePostHog()
+  const posthog = usePostHog();
 
-    function handleClick() {
-        posthog.capture('button_clicked', { button_name: 'signup' })
-    }
+  function handleClick() {
+    posthog.capture("button_clicked", { button_name: "signup" });
+  }
 
-    return <button onClick={handleClick}>Sign up</button>
+  return <button onClick={handleClick}>Sign up</button>;
 }
 ```
 
@@ -143,7 +143,7 @@ If you'd like, you can also manually capture custom events:
 JavaScript
 
 ```javascript
-posthog.capture('my_custom_event', { property: 'value' })
+posthog.capture("my_custom_event", { property: "value" });
 ```
 
 ## Set up exception autocapture
@@ -163,7 +163,7 @@ You can use the `PostHogErrorBoundary` component to capture rendering errors thr
 JavaScript
 
 ```javascript
-import { PostHogProvider, PostHogErrorBoundary } from '@posthog/react'
+import { PostHogProvider, PostHogErrorBoundary } from "@posthog/react";
 const Layout = () => {
   return (
     <PostHogProvider apiKey="<ph_project_token>">
@@ -173,11 +173,11 @@ const Layout = () => {
         <YourApp />
       </PostHogErrorBoundary>
     </PostHogProvider>
-  )
-}
+  );
+};
 const YourFallbackComponent = ({ error, componentStack, exceptionEvent }) => {
-  return <div>Something went wrong. Please try again later.</div>
-}
+  return <div>Something went wrong. Please try again later.</div>;
+};
 ```
 
 ## Manually capture exceptions
@@ -189,14 +189,14 @@ It is also possible to manually capture exceptions using the `captureException` 
 JavaScript
 
 ```javascript
-posthog.captureException(error, additionalProperties)
+posthog.captureException(error, additionalProperties);
 ```
 
 ## Verify error tracking
 
 Recommended
 
-*Confirm events are being sent to PostHog*
+_Confirm events are being sent to PostHog_
 
 Before proceeding, let's make sure exception events are being captured and sent to PostHog. You should see events appear in the activity feed.
 

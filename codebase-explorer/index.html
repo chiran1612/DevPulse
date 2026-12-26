@@ -12,18 +12,11 @@
     <header class="explorer-header">
       <div class="header-main">
         <h1 class="explorer-title">Visual Codebase Explorer</h1>
-        <p class="header-meta" id="header-meta">
-          Loading verified screen map…
-        </p>
+        <p class="header-meta" id="header-meta">Loading verified screen map…</p>
       </div>
       <div class="header-legend" aria-label="Diagram legends">
         <ul class="color-legend" id="color-legend"></ul>
-        <button
-          type="button"
-          class="btn-subtle"
-          id="toggle-unrelated-btn"
-          aria-pressed="true"
-        >
+        <button type="button" class="btn-subtle" id="toggle-unrelated-btn" aria-pressed="true">
           Dim unrelated
         </button>
       </div>
@@ -38,23 +31,24 @@
           <div>
             <h2 id="level1-heading">Level 1 — Screen with component callouts</h2>
             <p class="section-hint">
-              Click any highlight on the screen or its callout box to load Level 2. Read-only — no application actions execute.
+              Click any highlight on the screen or its callout box to load Level 2. Read-only — no
+              application actions execute.
             </p>
           </div>
           <div class="line-key" aria-label="Arrow types">
             <span class="key-item"><span class="line-swatch anchor-swatch"></span>Region link</span>
-            <span class="key-item"><span class="line-swatch struct-swatch"></span>Structural / renders</span>
-            <span class="key-item"><span class="line-swatch data-swatch"></span>Data / triggers</span>
+            <span class="key-item"
+              ><span class="line-swatch struct-swatch"></span>Structural / renders</span
+            >
+            <span class="key-item"
+              ><span class="line-swatch data-swatch"></span>Data / triggers</span
+            >
           </div>
         </div>
 
         <div class="stage-scroller">
           <div class="stage" id="level1-stage">
-            <svg
-              class="connector-layer"
-              id="connector-layer"
-              aria-hidden="true"
-            ></svg>
+            <svg class="connector-layer" id="connector-layer" aria-hidden="true"></svg>
 
             <div class="lane lane-top" id="lane-top" aria-label="Top component callouts"></div>
             <div class="lane lane-left" id="lane-left" aria-label="Left component callouts"></div>
@@ -66,17 +60,34 @@
                 height="980"
                 alt="Captured DevPulse application screen"
               />
-              <div class="highlight-layer" id="highlight-layer" aria-label="Highlighted UI regions"></div>
+              <div
+                class="highlight-layer"
+                id="highlight-layer"
+                aria-label="Highlighted UI regions"
+              ></div>
             </div>
 
-            <div class="lane lane-right" id="lane-right" aria-label="Right component callouts"></div>
-            <div class="lane lane-bottom" id="lane-bottom" aria-label="Bottom component callouts"></div>
+            <div
+              class="lane lane-right"
+              id="lane-right"
+              aria-label="Right component callouts"
+            ></div>
+            <div
+              class="lane lane-bottom"
+              id="lane-bottom"
+              aria-label="Bottom component callouts"
+            ></div>
           </div>
         </div>
       </section>
 
       <!-- Level 2: Dynamically replaced flow diagram for selected component -->
-      <section class="level-section level2-section" id="level2-section" aria-labelledby="level2-heading" tabindex="-1">
+      <section
+        class="level-section level2-section"
+        id="level2-section"
+        aria-labelledby="level2-heading"
+        tabindex="-1"
+      >
         <div class="section-bar level2-bar">
           <div class="level2-title-group">
             <h2 id="level2-heading">Level 2 — Component flow</h2>
@@ -91,7 +102,9 @@
         <section class="sub-panel" aria-labelledby="structure-heading">
           <div class="sub-bar">
             <h3 id="structure-heading">Component structure</h3>
-            <span class="sub-hint">Parent, children, imports, props &amp; shared state (structural edges)</span>
+            <span class="sub-hint"
+              >Parent, children, imports, props &amp; shared state (structural edges)</span
+            >
           </div>
           <div class="structure-canvas" id="structure-canvas"></div>
         </section>
@@ -101,20 +114,34 @@
           <section class="sub-panel flow-panel" aria-labelledby="execution-heading">
             <div class="sub-bar">
               <h3 id="execution-heading">Execution flow</h3>
-              <span class="sub-hint">Click any node to inspect source evidence, snippet &amp; payload mapping</span>
+              <span class="sub-hint"
+                >Click any node to inspect source evidence, snippet &amp; payload mapping</span
+              >
             </div>
             <div class="flow-canvas" id="flow-canvas"></div>
           </section>
 
-          <aside class="sub-panel evidence-panel" id="evidence-panel" aria-labelledby="evidence-heading">
+          <aside
+            class="sub-panel evidence-panel"
+            id="evidence-panel"
+            aria-labelledby="evidence-heading"
+          >
             <div class="sub-bar">
               <h3 id="evidence-heading">Node evidence</h3>
-              <button type="button" class="btn-subtle btn-xs" id="toggle-comments-btn" aria-pressed="false">
+              <button
+                type="button"
+                class="btn-subtle btn-xs"
+                id="toggle-comments-btn"
+                aria-pressed="false"
+              >
                 Hide inline comments
               </button>
             </div>
             <div class="evidence-body" id="evidence-body">
-              <p class="empty-note">Select a node in the execution flow to inspect its source reference, snippet, and payload fields.</p>
+              <p class="empty-note">
+                Select a node in the execution flow to inspect its source reference, snippet, and
+                payload fields.
+              </p>
             </div>
           </aside>
         </div>

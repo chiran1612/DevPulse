@@ -617,6 +617,6 @@ sequenceDiagram
 
 ---
 
-*All route files live in `src/routes/`. All components live in `src/components/`. Backend controllers, services, and filters live in `backend/src/main/java/com/devpulse/`.*
+_All route files live in `src/routes/`. All components live in `src/components/`. Backend controllers, services, and filters live in `backend/src/main/java/com/devpulse/`._
 
-*See [design.md](design.md) for architecture decisions, [security.md](security.md) for the full security model, and [INTEGRATION.md](INTEGRATION.md) for running both tiers together.*
+_See [design.md](design.md) for architecture decisions, [security.md](security.md) for the full security model, and [INTEGRATION.md](INTEGRATION.md) for running both tiers together._
