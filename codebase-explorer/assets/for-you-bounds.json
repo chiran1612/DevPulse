@@ -1,0 +1,102 @@
+{
+  "url": "http://127.0.0.1:4179/",
+  "mode": "sample-preview (sanitized built-in sampleContent)",
+  "viewport": {
+    "width": 1440,
+    "height": 980
+  },
+  "deviceScaleFactor": 2,
+  "image": "assets/for-you-screen.png",
+  "imageWidth": 2880,
+  "imageHeight": 1960,
+  "scrollDimensions": {
+    "width": 1440,
+    "height": 1644
+  },
+  "counts": {
+    "articleCards": 5,
+    "navLinks": 10
+  },
+  "consoleErrors": [],
+  "blockedRequests": [],
+  "regions": {
+    "sidebar-nav": {
+      "x": 16,
+      "y": 119.5,
+      "width": 191,
+      "height": 448
+    },
+    "sidebar-following": {
+      "x": 16,
+      "y": 567.5,
+      "width": 191,
+      "height": 281
+    },
+    "topbar-header": {
+      "x": 224,
+      "y": 0,
+      "width": 1216,
+      "height": 76
+    },
+    "search-box": {
+      "x": 256,
+      "y": 27,
+      "width": 480,
+      "height": 21
+    },
+    "topbar-controls": {
+      "x": 1182.48,
+      "y": 19.5,
+      "width": 225.52,
+      "height": 36
+    },
+    "customize-btn": {
+      "x": 1269.59,
+      "y": 118,
+      "width": 138.41,
+      "height": 32
+    },
+    "digest-cover": {
+      "x": 256,
+      "y": 246.59,
+      "width": 840,
+      "height": 197.28
+    },
+    "feed-toolbar": {
+      "x": 256,
+      "y": 508.38,
+      "width": 840,
+      "height": 53
+    },
+    "article-card": {
+      "x": 256,
+      "y": 579.38,
+      "width": 840,
+      "height": 182.09
+    },
+    "article-feed": {
+      "x": 256,
+      "y": 579.38,
+      "width": 840,
+      "height": 570.28
+    },
+    "right-rail": {
+      "x": 1122,
+      "y": 246.59,
+      "width": 286,
+      "height": 1367.75
+    },
+    "page-header": {
+      "x": 256,
+      "y": 106,
+      "width": 1152,
+      "height": 92.09
+    },
+    "preview-banner": {
+      "x": 256,
+      "y": 198.09,
+      "width": 1152,
+      "height": 48.5
+    }
+  }
+}
