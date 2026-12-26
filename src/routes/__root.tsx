@@ -251,7 +251,11 @@ function RootShell({ children }: { children: ReactNode }) {
               ui_host: posthogUiHost,
               defaults: "2026-08-30",
               capture_exceptions: true,
-              debug: import.meta.env.DEV,
+              // Silent by default: events are viewed in the PostHog dashboard, not the
+              // console. Append ?__posthog_debug=true to the URL to re-enable SDK logs.
+              debug:
+                typeof window !== "undefined" &&
+                new URLSearchParams(window.location.search).get("__posthog_debug") === "true",
               tracing_headers: typeof window !== "undefined" ? [window.location.hostname] : [],
             }}
           >
