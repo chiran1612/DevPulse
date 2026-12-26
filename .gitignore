@@ -32,3 +32,8 @@ dist-ssr
 *.sw?
 backend/target/
 backend/.env
+
+# PostHog Wizard run artifacts (reference skill pack + tracking plan); never commit
+.posthog-wizard-cache/
+.posthog-events.json
+.env.local

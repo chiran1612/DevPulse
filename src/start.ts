@@ -10,6 +10,10 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
       throw error;
     }
     console.error(error);
+    // Report to PostHog too; dynamic import keeps posthog-node out of the client bundle.
+    // captureServerException no-ops without a token and never throws.
+    const { captureServerException } = await import("./lib/posthog.server");
+    await captureServerException(error);
     return new Response(renderErrorPage(), {
       status: 500,
       headers: { "content-type": "text/html; charset=utf-8" },

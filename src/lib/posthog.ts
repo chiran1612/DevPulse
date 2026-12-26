@@ -11,10 +11,11 @@ function readEnvValue(name: string): string | undefined {
 export const posthogProjectToken =
   readEnvValue("VITE_PUBLIC_POSTHOG_PROJECT_TOKEN") ?? readEnvValue("VITE_POSTHOG_KEY");
 
+// Default matches this project's EU PostHog project (see posthog.json); env overrides it.
 export const posthogHost =
   readEnvValue("VITE_PUBLIC_POSTHOG_HOST") ??
   readEnvValue("VITE_POSTHOG_HOST") ??
-  "https://us.i.posthog.com";
+  "https://eu.i.posthog.com";
 
 export const posthogUiHost = posthogHost.includes("eu.")
   ? "https://eu.posthog.com"

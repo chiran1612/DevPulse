@@ -24,7 +24,7 @@ export function getPostHogClient(): PostHog | null {
   if (!token) {
     const isProduction =
       import.meta.env.PROD ||
-      (typeof process !== "undefined" && process.env.NODE_ENV === "production");
+      (typeof process !== "undefined" && process.env["NODE_ENV"] === "production");
     if (!isProduction && !hasWarnedMissingToken) {
       hasWarnedMissingToken = true;
       console.warn(
@@ -36,7 +36,9 @@ export function getPostHogClient(): PostHog | null {
 
   if (!posthogClient) {
     posthogClient = new PostHog(token, {
-      host: readServerEnv("VITE_PUBLIC_POSTHOG_HOST", "VITE_POSTHOG_HOST") ?? "https://us.i.posthog.com",
+      host:
+        readServerEnv("VITE_PUBLIC_POSTHOG_HOST", "VITE_POSTHOG_HOST") ??
+        "https://eu.i.posthog.com",
       flushAt: 1,
       flushInterval: 0,
       requestTimeout: 2000,
