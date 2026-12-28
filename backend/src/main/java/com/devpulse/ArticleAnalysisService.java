@@ -251,9 +251,9 @@ public class ArticleAnalysisService {
 
     // Skip non-message entries and messages explicitly attributed to another role.
     for (JsonNode entry : output) {
-      if (!"message".equals(entry.path("type").asText()))
+      if (!"message".equals(entry.path("type").asString()))
         continue;
-      String role = entry.path("role").asText();
+      String role = entry.path("role").asString();
       if (!role.isEmpty() && !"assistant".equals(role))
         continue;
 
@@ -262,8 +262,8 @@ public class ArticleAnalysisService {
         continue;
       // Only an output_text part holds the JSON answer we can turn into ArticleAnalysis.
       for (JsonNode part : content) {
-        if ("output_text".equals(part.path("type").asText()) && part.path("text").isTextual()) {
-          return part.path("text").asText();
+        if ("output_text".equals(part.path("type").asString()) && part.path("text").isTextual()) {
+          return part.path("text").asString();
         }
       }
     }
