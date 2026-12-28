@@ -10,17 +10,21 @@ export function ArticleAnalysis({ article }: { article: ContentItem }) {
   const { live, account } = useDevPulse();
   const [requested, setRequested] = useState(false);
 
-  // Generate only on demand. Keep the result for this open article and cancel on close.
+  // Opening the article leaves the query idle. The first click sets requested to true.
   const {
     data: answer,
     isFetching,
     error,
     refetch,
   } = useQuery({
+    // Readers can get different answers for the same article, so both IDs belong in the cache key.
     queryKey: ["article-analysis", account?.id, article.id],
+    // Closing the panel lets TanStack Query abort the browser's CSRF or analysis request.
     queryFn: ({ signal }) => springApi.analyseArticle(article.id, signal),
     enabled: requested && live && !!account,
+    // Each generation can cost credits. Only the reader can start a retry.
     retry: false,
+    // Keep the answer fresh while the panel is open and discard it when the panel closes.
     staleTime: Infinity,
     gcTime: 0,
     refetchOnWindowFocus: false,
@@ -33,6 +37,7 @@ export function ArticleAnalysis({ article }: { article: ContentItem }) {
   return (
     <section className="mt-5" aria-label="AI Analysis">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        {/* The first click enables the query. After a failure, Try again runs it explicitly. */}
         {answer ? (
           <h3 className="flex items-center gap-2 font-semibold">
             <Sparkles className="size-4 text-primary" aria-hidden="true" />
@@ -55,6 +60,7 @@ export function ArticleAnalysis({ article }: { article: ContentItem }) {
       <div role="status" className="sr-only">
         {isFetching ? "Analysing article" : answer ? "AI analysis ready" : ""}
       </div>
+      {/* Hide the previous failure while the reader waits for a retry. */}
       {error && !isFetching && (
         <p role="alert" className="mt-2 text-sm text-destructive">
           {error instanceof ApiFailure
@@ -62,6 +68,7 @@ export function ArticleAnalysis({ article }: { article: ContentItem }) {
             : "Could not analyse this article. Please try again."}
         </p>
       )}
+      {/* Spring returns one validated answer, so all four sections appear together. */}
       {answer && (
         <div className="mt-3 space-y-4 rounded-md border border-primary/25 bg-primary/5 p-4 text-sm leading-relaxed [overflow-wrap:anywhere]">
           <div>

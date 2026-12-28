@@ -132,11 +132,13 @@ public class ContentController {
   // Close the preceding block or object.
   }
 
-  // Generate personalised AI analysis for one article preview; Spring supplies the reader UUID.
+  // POST /api/v1/content/{id}/analysis: the URL identifies the article, and Spring Security
+  // supplies the reader's UUID from the authenticated session.
  @PostMapping("/content/{id}/analysis")
 ArticleAnalysis analyse(
     Authentication auth,
     @PathVariable UUID id,
+    // The gateway can assign a tracking ID if the caller has none.
     @RequestHeader(value = ArticleAnalysisService.RUN_ID_HEADER,
                    required = false) String runId,
     HttpServletResponse response
@@ -147,6 +149,7 @@ ArticleAnalysis analyse(
         userId,
         id,
         runId,
+        // The service calls this function with the tracking ID even if generation fails.
         resultId -> response.setHeader(ArticleAnalysisService.RUN_ID_HEADER, resultId)
     );
 }

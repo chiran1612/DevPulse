@@ -1548,6 +1548,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
             {/* Close the div element. */}
           </div>
           {/* Render p for this part of the workspace. */}
+          {/* A different article ID resets the button, so opening a new preview waits for a fresh click. */}
           <ArticleAnalysis key={article.id} article={article} />
 
           {article.category === "Release" ? (

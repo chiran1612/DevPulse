@@ -28,7 +28,7 @@ export class ApiFailure extends Error {
 let csrf: string | undefined;
 // Shared transport: obtain CSRF for writes -> send JSON with cookies -> translate errors -> parse optional JSON.
 // credentials: include lets the browser send/store the HttpOnly cookie without JavaScript reading it.
-// Continue the surrounding expression with `export async function api<T>(path: string, method = "GET", body?: unknown, signal?: AbortSignal): Promise<T> {`.
+// A caller can cancel either step of the request by passing the same signal to both fetch calls.
 export async function api<T>(
   path: string,
   method = "GET",
@@ -72,6 +72,7 @@ export async function api<T>(
     });
     // Continue the surrounding expression with `} catch (e) {`.
   } catch (e) {
+    // Preserve cancellation so closing an article doesn't look like a backend outage.
     if (signal?.aborted || (e instanceof Error && e.name === "AbortError")) throw e;
     // Stop this operation with the specified validation or service error.
     throw new ApiFailure(503, "Cannot reach the DevPulse service. Please try again.");
@@ -138,6 +139,7 @@ export interface WeeklyDigest {
   items: ContentItem[];
   // Close the preceding block or object.
 }
+// Match the four JSON fields Spring serializes from its ArticleAnalysis record.
 export interface ArticleAnalysisResult {
   summary: string;
   keyConcepts: string[];
@@ -167,6 +169,7 @@ export const springApi = {
   logout: () => api<void>("/auth/logout", "POST"),
   // Define the detail field, callback, or option in this contract.
   detail: (id: string) => api<ContentItem>(`/content/${id}`),
+  // POST /api/v1/content/{id}/analysis has no body. Spring loads the preview and identifies the reader.
   analyseArticle: (id: string, signal?: AbortSignal) =>
     api<ArticleAnalysisResult>(`/content/${id}/analysis`, "POST", undefined, signal),
   // Define the save field, callback, or option in this contract.
