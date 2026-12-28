@@ -1,19 +1,28 @@
-// Place this class in the DevPulse package so Spring can discover it.
 package com.devpulse;
 
-// Import java.util.* for use in this class.
-import java.util.*;
-// Import org.springframework.data.jpa.repository.JpaRepository for use in this class.
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Spring Data supplies the implementation and standard UUID-keyed CRUD. The derived
- * findByEmail method supports normalized-email registration/login and password recovery.
- * Optional forces callers to handle an account that does not exist.
+ * Spring Data JPA repository for accounts. Standard CRUD and derived findByEmail are
+ * generated at runtime; password hash updates and ID projections use JPQL.
  */
-// Define the UserRepository contract without adding runtime behavior.
 public interface UserRepository extends JpaRepository<UserEntity, UUID> {
-  // Continue the surrounding expression with `Optional<UserEntity> findByEmail(String email);`.
+
   Optional<UserEntity> findByEmail(String email);
-// Close the preceding block or object.
+
+  @Query("SELECT u.id FROM UserEntity u")
+  List<UUID> findAllIds();
+
+  @Transactional
+  @Modifying(flushAutomatically = true, clearAutomatically = true)
+  @Query("UPDATE UserEntity u SET u.passwordHash = :passwordHash WHERE u.id = :userId")
+  int updatePasswordHash(
+      @Param("userId") UUID userId, @Param("passwordHash") String passwordHash);
 }

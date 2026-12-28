@@ -15,10 +15,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Single-use password recovery. Email receives a random raw token; PostgreSQL stores
- * only its SHA-256 hash and expiry via AccountRepository. Reset consumes the token,
- * changes the BCrypt password hash, and revokes existing sessions atomically.
- * SMTP must be configured and enabled.
+ * Single-use password recovery backed by Spring Data JPA via AccountRepository and
+ * UserRepository. Email receives a random raw token; PostgreSQL stores only its SHA-256
+ * hash and expiry. Reset consumes the token, changes the BCrypt password hash, and revokes
+ * existing sessions atomically. SMTP must be configured and enabled.
  */
 @Service
 public class PasswordResetService {

@@ -1,70 +1,105 @@
 package com.devpulse;
 
+import java.time.Instant;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Repository;
 
 /**
- * Parameterized JDBC repository for configured ingestion sources and synchronization run history.
+ * Domain repository facade for configured ingestion sources and synchronization run history,
+ * backed entirely by Spring Data JPA repositories.
  */
 @Repository
 public class SourceSyncRepository {
 
-  private final DatabaseConnection db;
+  private final ContentSourceRepository contentSources;
+  private final SourceSyncHistoryRepository syncHistory;
 
-  public SourceSyncRepository(DatabaseConnection db) {
-    this.db = db;
+  public SourceSyncRepository(
+      ContentSourceRepository contentSources, SourceSyncHistoryRepository syncHistory) {
+    this.contentSources = contentSources;
+    this.syncHistory = syncHistory;
   }
 
   public List<Map<String, Object>> findAllSources() {
-    return db.queryForList("SELECT * FROM content_sources ORDER BY id");
+    return contentSources.findAllByOrderByIdAsc().stream()
+        .map(SourceSyncRepository::toSourceMap)
+        .toList();
   }
 
   public List<Map<String, Object>> findEnabledSources() {
-    return db.queryForList("SELECT * FROM content_sources WHERE enabled ORDER BY id");
+    return contentSources.findByEnabledTrueOrderByIdAsc().stream()
+        .map(SourceSyncRepository::toSourceMap)
+        .toList();
   }
 
   public Optional<Map<String, Object>> findEnabledSourceById(Long id) {
-    var rows = db.queryForList("SELECT * FROM content_sources WHERE enabled AND id=?", id);
-    return rows.isEmpty() ? Optional.empty() : Optional.of(rows.getFirst());
+    return contentSources.findByIdAndEnabledTrue(id)
+        .map(SourceSyncRepository::toSourceMap);
   }
 
   public int setSourceEnabled(Long id, boolean enabled) {
-    return db.update("UPDATE content_sources SET enabled=? WHERE id=?", enabled, id);
+    return contentSources.updateEnabled(id, enabled);
   }
 
   public void markSourceSynced(Long id) {
-    db.update("UPDATE content_sources SET last_synced_at=now() WHERE id=?", id);
+    contentSources.markSynced(id);
   }
 
   public Long createSyncRun(Long sourceId) {
-    return db.queryForObject(
-        "INSERT INTO source_sync_history(source_id,status) VALUES (?,'RUNNING') RETURNING id",
-        Long.class,
-        sourceId);
+    return syncHistory.saveAndFlush(new SourceSyncHistoryEntity(sourceId, "RUNNING")).id;
   }
 
   public void completeSyncRun(Long runId, int fetched, int inserted) {
-    db.update(
-        "UPDATE source_sync_history SET finished_at=now(),status='SUCCESS',fetched=?,inserted=? WHERE id=?",
-        fetched,
-        inserted,
-        runId);
+    var run = syncHistory.findById(runId).orElseThrow();
+    run.finishedAt = Instant.now();
+    run.status = "SUCCESS";
+    run.fetched = fetched;
+    run.inserted = inserted;
+    syncHistory.save(run);
   }
 
   public void failSyncRun(Long runId, int fetched, int inserted, String errorCode) {
-    db.update(
-        "UPDATE source_sync_history SET finished_at=now(),status='FAILED',fetched=?,inserted=?,error_code=? WHERE id=?",
-        fetched,
-        inserted,
-        errorCode,
-        runId);
+    var run = syncHistory.findById(runId).orElseThrow();
+    run.finishedAt = Instant.now();
+    run.status = "FAILED";
+    run.fetched = fetched;
+    run.inserted = inserted;
+    run.errorCode = errorCode;
+    syncHistory.save(run);
   }
 
   public List<Map<String, Object>> findRecentSyncHistory(int limit) {
-    return db.queryForList(
-        "SELECT * FROM source_sync_history ORDER BY id DESC LIMIT ?",
-        limit);
+    return syncHistory.findAllByOrderByIdDesc(PageRequest.of(0, limit)).stream()
+        .map(SourceSyncRepository::toHistoryMap)
+        .toList();
+  }
+
+  private static Map<String, Object> toSourceMap(ContentSourceEntity s) {
+    var m = new LinkedHashMap<String, Object>();
+    m.put("id", s.id);
+    m.put("name", s.name);
+    m.put("type", s.type);
+    m.put("url", s.url);
+    m.put("technology", s.technology);
+    m.put("enabled", s.enabled);
+    m.put("last_synced_at", s.lastSyncedAt);
+    return m;
+  }
+
+  private static Map<String, Object> toHistoryMap(SourceSyncHistoryEntity h) {
+    var m = new LinkedHashMap<String, Object>();
+    m.put("id", h.id);
+    m.put("source_id", h.sourceId);
+    m.put("started_at", h.startedAt);
+    m.put("finished_at", h.finishedAt);
+    m.put("status", h.status);
+    m.put("fetched", h.fetched);
+    m.put("inserted", h.inserted);
+    m.put("error_code", h.errorCode);
+    return m;
   }
 }

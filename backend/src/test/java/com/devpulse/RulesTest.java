@@ -27,7 +27,8 @@ public class RulesTest {
   void strictExcludesReact() {
     assertEquals(
         -1,
-        relevance.score(List.of("React"), "React", Instant.now(), false, p("strict"), Set.of(), Instant.now()));
+        relevance.score(
+            List.of("React"), "React", Instant.now(), false, p("strict"), Set.of(), Instant.now()));
   }
 
   @Test
@@ -42,11 +43,19 @@ public class RulesTest {
   void relatedIncludesOnlyRelated() {
     var now = Instant.now();
     assertTrue(
-        relevance.score(List.of("Spring Security"), "Security", now, false, p("related"), Set.of("Spring Security"), now)
+        relevance.score(
+                List.of("Spring Security"),
+                "Security",
+                now,
+                false,
+                p("related"),
+                Set.of("Spring Security"),
+                now)
             >= 0);
     assertEquals(
         -1,
-        relevance.score(List.of("React"), "React", now, false, p("related"), Set.of("Spring Security"), now));
+        relevance.score(
+            List.of("React"), "React", now, false, p("related"), Set.of("Spring Security"), now));
   }
 
   @Test
@@ -73,7 +82,8 @@ public class RulesTest {
   void taggingDoesNotMatchJavaInsideJavascript() {
     assertEquals(
         List.of("JavaScript"),
-        new ContentNormalizer().tags("JavaScript performance", List.of("Java", "JavaScript"), null));
+        new ContentNormalizer()
+            .tags("JavaScript performance", List.of("Java", "JavaScript"), null));
   }
 
   @Test
@@ -88,6 +98,7 @@ public class RulesTest {
         mock(ContentJdbcRepository.class), mock(PreferenceService.class), new RelevanceService());
     assertThrows(
         IllegalArgumentException.class,
-        () -> service.feed(UUID.randomUUID(), "", null, null, false, "relevant", 0, 101, false, false, null));
+        () -> service.feed(
+            UUID.randomUUID(), "", null, null, false, "relevant", 0, 101, false, false, null));
   }
 }

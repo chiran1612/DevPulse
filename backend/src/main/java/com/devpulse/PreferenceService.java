@@ -14,9 +14,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Maps user settings, selected technologies, priorities, and keywords to a preference DTO.
- * Persistence is delegated to PreferenceRepository; replacement writes are transactional
- * so invalid topics cannot leave partial settings. Related technologies are metadata links
- * used by RelevanceService for discovery scoring.
+ * Persistence is delegated to PreferenceRepository (backed by Spring Data JPA).
+ * Replacement writes are transactional so invalid topics cannot leave partial settings.
  */
 @Service
 public class PreferenceService {
@@ -37,16 +36,16 @@ public class PreferenceService {
   }
 
   public Preferences get(UUID user) {
-    var row = preferences.findSettings(user);
+    var settings = preferences.findSettings(user);
     return new Preferences(
         preferences.findSelectedTechnologies(user),
         preferences.findPriorityTechnologies(user),
-        (String) row.get("experience"),
-        (String) row.get("discovery"),
+        settings.experience,
+        settings.discovery,
         preferences.findKeywords(user));
   }
 
-  // Priorities must be selected; replace associations using bound values and deduplicate inputs.
+  // Priorities must be selected; replace associations and deduplicate inputs atomically.
   @Transactional
   public void put(UUID user, Preferences p) {
     if (!p.technologies().containsAll(p.priorityTechnologies())) {

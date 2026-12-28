@@ -16,7 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 /**
  * Creates a deterministic weekly reading list, not AI-generated text. Monday in UTC
  * identifies the week; selected content IDs and positions are persisted and reused
- * through DigestRepository. This service creates digests but does not send digest emails.
+ * through DigestRepository and AccountRepository (backed by Spring Data JPA).
  */
 @Service
 public class DigestService {
@@ -62,7 +62,7 @@ public class DigestService {
         digests.insertDigestItemIgnoreConflict(id, item.id(), pos++);
       }
     } else {
-      id = (UUID) existing.get().get("id");
+      id = existing.get().id;
     }
     var items = digests.findContentIdsByDigestId(id)
         .stream()
@@ -73,6 +73,7 @@ public class DigestService {
   }
 
   // The owner predicate prevents a user from marking somebody else's digest.
+  @Transactional
   public void read(UUID user, UUID id) {
     if (digests.markRead(user, id) == 0) {
       throw new ApiError.Failure(HttpStatus.NOT_FOUND, "Digest not found.");

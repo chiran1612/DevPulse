@@ -9,9 +9,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Account rules and orchestration. Controllers receive safe account data, never password hashes.
- * Registration creates the user, USER role, and default settings as one transaction;
- * there is deliberately no client-controlled administrator role assignment.
+ * Account rules and orchestration backed by Spring Data JPA via UserRepository and
+ * AccountRepository. Registration creates the user, USER role, and default settings as
+ * one transaction; there is deliberately no client-controlled administrator role assignment.
  */
 @Service
 public class AuthService {

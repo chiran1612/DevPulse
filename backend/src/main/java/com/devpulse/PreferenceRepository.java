@@ -9,65 +9,59 @@ import java.util.UUID;
 import org.springframework.stereotype.Repository;
 
 /**
- * Parameterized JDBC repository for user preferences, settings, keywords, technology
- * catalogue entries, and one-hop related technology links.
+ * Domain repository facade for user preferences, settings, keywords, technology
+ * catalogue entries, and one-hop related technology links, backed entirely by
+ * Spring Data JPA repositories.
  */
 @Repository
 public class PreferenceRepository {
 
-  private final DatabaseConnection db;
+  private final UserSettingsRepository userSettings;
+  private final UserTechnologyPreferenceRepository userTechnologies;
+  private final UserKeywordRepository userKeywords;
+  private final TechnologyRepository technologies;
 
-  public PreferenceRepository(DatabaseConnection db) {
-    this.db = db;
+  public PreferenceRepository(
+      UserSettingsRepository userSettings,
+      UserTechnologyPreferenceRepository userTechnologies,
+      UserKeywordRepository userKeywords,
+      TechnologyRepository technologies) {
+    this.userSettings = userSettings;
+    this.userTechnologies = userTechnologies;
+    this.userKeywords = userKeywords;
+    this.technologies = technologies;
   }
 
-  public Map<String, Object> findSettings(UUID userId) {
-    return db.queryForMap(
-        "SELECT discovery,experience FROM user_settings WHERE user_id=?",
-        userId);
+  public UserSettingsEntity findSettings(UUID userId) {
+    return userSettings.findById(userId).orElseThrow();
   }
 
   public List<String> findSelectedTechnologies(UUID userId) {
-    return db.queryForList(
-        "SELECT t.name FROM technologies t JOIN user_technology_preferences p ON p.technology_id=t.id WHERE p.user_id=? AND NOT p.paused",
-        String.class,
-        userId);
+    return userTechnologies.findSelectedNames(userId);
   }
 
   public List<String> findPriorityTechnologies(UUID userId) {
-    return db.queryForList(
-        "SELECT t.name FROM technologies t JOIN user_technology_preferences p ON p.technology_id=t.id WHERE p.user_id=? AND p.priority AND NOT p.paused",
-        String.class,
-        userId);
+    return userTechnologies.findPriorityNames(userId);
   }
 
   public List<String> findKeywords(UUID userId) {
-    return db.queryForList("SELECT keyword FROM user_keywords WHERE user_id=?", String.class, userId);
+    return userKeywords.findKeywordsByUserId(userId);
   }
 
   public void updateSettings(UUID userId, String discovery, String experience) {
-    db.update(
-        "UPDATE user_settings SET discovery=?,experience=?,updated_at=now() WHERE user_id=?",
-        discovery,
-        experience,
-        userId);
+    userSettings.updateSettings(userId, discovery, experience);
   }
 
   public void deleteUserTechnologies(UUID userId) {
-    db.update("DELETE FROM user_technology_preferences WHERE user_id=?", userId);
+    userTechnologies.deleteByUserId(userId);
   }
 
   public Optional<Long> findTechnologyIdByName(String name) {
-    var ids = db.queryForList("SELECT id FROM technologies WHERE name=?", Long.class, name);
-    return ids.isEmpty() ? Optional.empty() : Optional.of(ids.getFirst());
+    return technologies.findByName(name).map(t -> t.id);
   }
 
   public void insertUserTechnology(UUID userId, Long technologyId, boolean priority) {
-    db.update(
-        "INSERT INTO user_technology_preferences(user_id,technology_id,priority) VALUES (?,?,?)",
-        userId,
-        technologyId,
-        priority);
+    userTechnologies.save(new UserTechnologyPreferenceEntity(userId, technologyId, priority, false));
   }
 
   public void seedDefaultPreferences(
@@ -75,41 +69,37 @@ public class PreferenceRepository {
       List<String> technologyNames,
       String priorityTechnology) {
     for (String name : technologyNames) {
-      db.update(
-          "INSERT INTO user_technology_preferences(user_id,technology_id,priority) "
-              + "SELECT ?,id,? FROM technologies WHERE name=?",
-          userId,
-          name.equals(priorityTechnology),
-          name);
+      technologies.findByName(name).ifPresent(tech ->
+          userTechnologies.save(new UserTechnologyPreferenceEntity(
+              userId, tech.id, name.equals(priorityTechnology), false)));
     }
   }
 
   public void deleteUserKeywords(UUID userId) {
-    db.update("DELETE FROM user_keywords WHERE user_id=?", userId);
+    userKeywords.deleteByUserId(userId);
   }
 
   public void insertUserKeyword(UUID userId, String keyword) {
-    db.update("INSERT INTO user_keywords VALUES (?,?)", userId, keyword);
+    userKeywords.save(new UserKeywordEntity(userId, keyword));
   }
 
   public List<Map<String, Object>> findAllTechnologies() {
-    return db.queryForList(
-        "SELECT t.id,t.name,c.name AS category FROM technologies t JOIN technology_categories c ON c.id=t.category_id ORDER BY c.id,t.name");
+    return technologies.findAllWithCategory().stream()
+        .<Map<String, Object>>map(v -> Map.of(
+            "id", v.getId(),
+            "name", v.getName(),
+            "category", v.getCategory()))
+        .toList();
   }
 
   public List<String> findAllTechnologyNames() {
-    return db.queryForList("SELECT name FROM technologies", String.class);
+    return technologies.findAllNames();
   }
 
   public Set<String> findRelatedTechnologies(List<String> topics) {
-    var result = new HashSet<String>();
-    for (String name : topics) {
-      result.addAll(
-          db.queryForList(
-              "SELECT b.name FROM related_technologies r JOIN technologies a ON a.id=r.technology_id JOIN technologies b ON b.id=r.related_id WHERE a.name=?",
-              String.class,
-              name));
+    if (topics.isEmpty()) {
+      return Set.of();
     }
-    return result;
+    return new HashSet<>(technologies.findRelatedNames(topics));
   }
 }

@@ -13,9 +13,9 @@ import org.springframework.stereotype.Service;
 
 /**
  * Signs and verifies JWTs while retaining revocable server-side session records via
- * AccountRepository. A valid signature alone is insufficient: the referenced database
- * session must exist and remain unexpired. Roles are read fresh from user_roles rather
- * than trusted token data.
+ * AccountRepository (Spring Data JPA). A valid signature alone is insufficient: the
+ * referenced database session must exist and remain unexpired. Roles are read fresh
+ * from user_roles rather than trusted token data.
  */
 @Service
 public class JwtService {

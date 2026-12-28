@@ -1,6 +1,5 @@
 package com.devpulse;
 
-import java.sql.Timestamp;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -14,8 +13,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Builds API DTOs and personalized lists from stored real content. Persistence is delegated
- * to ContentJdbcRepository; Java handles scoring, sorting, and pagination. Bookmark/history
- * associations are always scoped by the authenticated user UUID.
+ * to ContentJdbcRepository (backed by Spring Data JPA and Specifications); Java handles
+ * scoring, sorting, and pagination. Bookmark/history associations are scoped by user UUID.
  */
 @Service
 public class ContentService {
@@ -54,7 +53,7 @@ public class ContentService {
     this.relevance = relevance;
   }
 
-  // Load recent candidates -> score -> sort -> slice into the requested page.
+  // Filter via JPA Specification -> load up to 1000 candidates -> score -> sort -> slice.
   public Page feed(
       UUID user,
       String search,
@@ -77,10 +76,11 @@ public class ContentService {
     var related = preferences.related(p.technologies());
     var candidates = contentRepo.findFeedCandidates(
         user, search, category, source, importantOnly, saved, history, since);
+    var sourceNames = contentRepo.findSourceNames();
     var scored = new ArrayList<Item>();
     // Saved/history views bypass relevance exclusion so preference changes do not hide chosen items.
     for (var row : candidates) {
-      var item = map(row, p, related);
+      var item = map(row, sourceNames.get(row.sourceId), p, related);
       if (saved || history || item.relevance() >= 0) {
         scored.add(item);
       }
@@ -104,16 +104,18 @@ public class ContentService {
         scored.size());
   }
 
-  // Enrich one stored row with tags, relevance, a deterministic reason, and optional source metadata.
-  private Item map(Map<String, Object> row, PreferenceService.Preferences p, Set<String> related) {
-    var id = (UUID) row.get("id");
-    var tags = contentRepo.findTagsByContentId(id);
-    Instant date = ((Timestamp) row.get("published_at")).toInstant();
+  // Enrich one stored entity with tags, relevance, a deterministic reason, and optional metadata.
+  private Item map(
+      ContentEntity c,
+      String sourceName,
+      PreferenceService.Preferences p,
+      Set<String> related) {
+    var tags = contentRepo.findTagsByContentId(c.id);
     double score = relevance.score(
         tags,
-        row.get("title") + " " + row.get("description"),
-        date,
-        (boolean) row.get("important"),
+        c.title + " " + c.description,
+        c.publishedAt,
+        c.important,
         p,
         related,
         Instant.now());
@@ -122,36 +124,43 @@ public class ContentService {
         ? "Related discovery or your keywords matched this item."
         : "You follow " + String.join(", ", matched) + ".";
     return new Item(
-        id,
-        (String) row.get("title"),
-        (String) row.get("description"),
-        (String) row.get("source_name"),
-        (String) row.get("canonical_url"),
-        date,
+        c.id,
+        c.title,
+        c.description,
+        sourceName,
+        c.canonicalUrl,
+        c.publishedAt,
         tags,
-        (String) row.get("category"),
-        (boolean) row.get("important"),
+        c.category,
+        c.important,
         false,
         score,
         why,
-        contentRepo.findRepositoryMetadata(id),
-        contentRepo.findReleaseMetadata(id));
+        contentRepo.findRepositoryMetadata(c.id),
+        contentRepo.findReleaseMetadata(c.id));
   }
 
   public Item detail(UUID user, UUID id) {
-    var row = requireRow(id);
+    var entity = requireEntity(id);
     var p = preferences.get(user);
-    return map(row, p, preferences.related(p.technologies()));
+    return map(entity, resolveSourceName(entity.sourceId), p, preferences.related(p.technologies()));
   }
 
   // Reuse already-loaded reader preferences so callers do not query them twice.
   public Item detail(UUID id, PreferenceService.Preferences p) {
-    return map(requireRow(id), p, preferences.related(p.technologies()));
+    var entity = requireEntity(id);
+    return map(entity, resolveSourceName(entity.sourceId), p, preferences.related(p.technologies()));
   }
 
-  private Map<String, Object> requireRow(UUID id) {
+  private ContentEntity requireEntity(UUID id) {
     return contentRepo
-        .findByIdWithSource(id)
+        .findById(id)
+        .orElseThrow(() -> new ApiError.Failure(HttpStatus.NOT_FOUND, "Article not found."));
+  }
+
+  private String resolveSourceName(Long sourceId) {
+    return contentRepo
+        .findSourceName(sourceId)
         .orElseThrow(() -> new ApiError.Failure(HttpStatus.NOT_FOUND, "Article not found."));
   }
 
@@ -162,6 +171,7 @@ public class ContentService {
     contentRepo.saveForUser(user, id);
   }
 
+  @Transactional
   public void unsave(UUID user, UUID id) {
     contentRepo.unsaveForUser(user, id);
   }
@@ -175,6 +185,7 @@ public class ContentService {
   }
 
   // Reopening updates viewed_at instead of creating a duplicate history entry.
+  @Transactional
   public void viewed(UUID user, UUID id) {
     detail(user, id);
     contentRepo.recordView(user, id);

@@ -2,71 +2,50 @@ package com.devpulse;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.stereotype.Repository;
 
 /**
- * Parameterized JDBC repository for persisted weekly digests and ordered digest item snapshots.
+ * Domain repository facade for persisted weekly digests and ordered digest item snapshots,
+ * backed entirely by Spring Data JPA repositories.
  */
 @Repository
 public class DigestRepository {
 
-  private final DatabaseConnection db;
+  private final WeeklyDigestRepository digests;
+  private final DigestItemRepository digestItems;
 
-  public DigestRepository(DatabaseConnection db) {
-    this.db = db;
+  public DigestRepository(WeeklyDigestRepository digests, DigestItemRepository digestItems) {
+    this.digests = digests;
+    this.digestItems = digestItems;
   }
 
-  public Optional<Map<String, Object>> findByUserAndWeek(UUID userId, LocalDate weekStart) {
-    var rows = db.queryForList(
-        "SELECT id,is_read FROM weekly_digests WHERE user_id=? AND week_start=?",
-        userId,
-        weekStart);
-    return rows.isEmpty() ? Optional.empty() : Optional.of(rows.getFirst());
+  public Optional<WeeklyDigestEntity> findByUserAndWeek(UUID userId, LocalDate weekStart) {
+    return digests.findByUserIdAndWeekStart(userId, weekStart);
   }
 
   public void insertDigestIgnoreConflict(UUID id, UUID userId, LocalDate weekStart) {
-    db.update(
-        "INSERT INTO weekly_digests(id,user_id,week_start) VALUES (?,?,?) ON CONFLICT(user_id,week_start) DO NOTHING",
-        id,
-        userId,
-        weekStart);
+    digests.insertIgnoreConflict(id, userId, weekStart);
   }
 
   public UUID findIdByUserAndWeek(UUID userId, LocalDate weekStart) {
-    return db.queryForObject(
-        "SELECT id FROM weekly_digests WHERE user_id=? AND week_start=?",
-        UUID.class,
-        userId,
-        weekStart);
+    return digests.findByUserIdAndWeekStart(userId, weekStart).orElseThrow().id;
   }
 
   public void insertDigestItemIgnoreConflict(UUID digestId, UUID contentId, int position) {
-    db.update(
-        "INSERT INTO digest_items VALUES (?,?,?) ON CONFLICT DO NOTHING",
-        digestId,
-        contentId,
-        position);
+    digestItems.insertIgnoreConflict(digestId, contentId, position);
   }
 
   public List<UUID> findContentIdsByDigestId(UUID digestId) {
-    return db.queryForList(
-        "SELECT content_id FROM digest_items WHERE digest_id=? ORDER BY position",
-        UUID.class,
-        digestId);
+    return digestItems.findContentIdsByDigestId(digestId);
   }
 
   public boolean isRead(UUID digestId) {
-    return Boolean.TRUE.equals(
-        db.queryForObject("SELECT is_read FROM weekly_digests WHERE id=?", Boolean.class, digestId));
+    return digests.findById(digestId).orElseThrow().isRead;
   }
 
   public int markRead(UUID userId, UUID digestId) {
-    return db.update(
-        "UPDATE weekly_digests SET is_read=true WHERE id=? AND user_id=?",
-        digestId,
-        userId);
+    return digests.markRead(userId, digestId);
   }
 }

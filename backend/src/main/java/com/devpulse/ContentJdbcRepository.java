@@ -1,29 +1,55 @@
 package com.devpulse;
 
-import java.sql.Timestamp;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
 
 /**
- * Parameterized JDBC repository for content joins, feed filtering, saved/history
- * associations, tags, and source metadata. Single-entity JPA operations remain on
- * {@link ContentRepository}.
+ * Domain repository facade for content feeds, tags, metadata, bookmarks, read history,
+ * and ingestion persistence. Retained with its existing class name and backed entirely
+ * by Spring Data JPA repositories and Specifications (no JdbcTemplate).
  */
 @Repository
 public class ContentJdbcRepository {
 
-  private final DatabaseConnection db;
+  private final ContentRepository contentRepo;
+  private final ContentSourceRepository contentSources;
+  private final ContentTechnologyTagRepository contentTags;
+  private final GithubRepoRepository githubRepos;
+  private final TechnologyReleaseRepository technologyReleases;
+  private final UserSavedContentRepository savedContent;
+  private final UserReadHistoryRepository readHistory;
 
-  public ContentJdbcRepository(DatabaseConnection db) {
-    this.db = db;
+  public ContentJdbcRepository(
+      ContentRepository contentRepo,
+      ContentSourceRepository contentSources,
+      ContentTechnologyTagRepository contentTags,
+      GithubRepoRepository githubRepos,
+      TechnologyReleaseRepository technologyReleases,
+      UserSavedContentRepository savedContent,
+      UserReadHistoryRepository readHistory) {
+    this.contentRepo = contentRepo;
+    this.contentSources = contentSources;
+    this.contentTags = contentTags;
+    this.githubRepos = githubRepos;
+    this.technologyReleases = technologyReleases;
+    this.savedContent = savedContent;
+    this.readHistory = readHistory;
   }
 
-  public List<Map<String, Object>> findFeedCandidates(
+  public List<ContentEntity> findFeedCandidates(
       UUID userId,
       String search,
       String category,
@@ -32,113 +58,59 @@ public class ContentJdbcRepository {
       boolean saved,
       boolean history,
       Instant since) {
-    var params = new ArrayList<Object>();
-    var sql = new StringBuilder(
-        "SELECT c.*,s.name AS source_name FROM content_items c JOIN content_sources s ON s.id=c.source_id WHERE TRUE");
-    // EXISTS filters avoid duplicate content rows and isolate saved/history ownership.
-    if (saved) {
-      sql.append(
-          " AND EXISTS(SELECT 1 FROM user_saved_content b WHERE b.content_id=c.id AND b.user_id=?)");
-      params.add(userId);
-    }
-    if (history) {
-      sql.append(
-          " AND EXISTS(SELECT 1 FROM user_read_history h WHERE h.content_id=c.id AND h.user_id=?)");
-      params.add(userId);
-    }
-    if (category != null && !category.isBlank()) {
-      sql.append(" AND c.category=?");
-      params.add(category);
-    }
-    if (source != null && !source.isBlank()) {
-      sql.append(" AND s.name=?");
-      params.add(source);
-    }
-    if (importantOnly) {
-      sql.append(" AND c.important");
-    }
-    if (since != null) {
-      sql.append(" AND c.published_at>=?");
-      params.add(Timestamp.from(since));
-    }
-    // Every search word must match somewhere; escape LIKE wildcard characters and bind values.
-    if (search != null) {
-      for (String word : search.strip().split("\\s+")) {
-        if (!word.isBlank()) {
-          sql.append(
-              " AND (c.title ILIKE ? OR c.description ILIKE ? OR s.name ILIKE ? OR EXISTS(SELECT 1 FROM content_technology_tags ct JOIN technologies t ON t.id=ct.technology_id WHERE ct.content_id=c.id AND t.name ILIKE ?))");
-          String pattern =
-              "%" + word.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%";
-          for (int i = 0; i < 4; i++) {
-            params.add(pattern);
-          }
-        }
-      }
-    }
-    // Candidate window is bounded to avoid unbounded external-source growth.
-    sql.append(" ORDER BY c.published_at DESC LIMIT 1000");
-    return db.queryForList(sql.toString(), params.toArray());
+    Specification<ContentEntity> spec =
+        buildFeedSpec(userId, search, category, source, importantOnly, saved, history, since);
+    return contentRepo.findBy(
+        spec, q -> q.sortBy(Sort.by(Sort.Direction.DESC, "publishedAt")).limit(1000).all());
   }
 
-  public Optional<Map<String, Object>> findByIdWithSource(UUID id) {
-    var rows = db.queryForList(
-        "SELECT c.*,s.name AS source_name FROM content_items c JOIN content_sources s ON s.id=c.source_id WHERE c.id=?",
-        id);
-    return rows.isEmpty() ? Optional.empty() : Optional.of(rows.getFirst());
+  public Map<Long, String> findSourceNames() {
+    return contentSources.findAll().stream()
+        .collect(Collectors.toMap(s -> s.id, s -> s.name));
+  }
+
+  public Optional<String> findSourceName(Long sourceId) {
+    return contentSources.findById(sourceId).map(s -> s.name);
+  }
+
+  public Optional<ContentEntity> findById(UUID id) {
+    return contentRepo.findById(id);
   }
 
   public List<String> findTagsByContentId(UUID id) {
-    return db.queryForList(
-        "SELECT t.name FROM technologies t JOIN content_technology_tags ct ON ct.technology_id=t.id WHERE ct.content_id=?",
-        String.class,
-        id);
+    return contentTags.findTagNamesByContentId(id);
   }
 
   public Map<String, Object> findRepositoryMetadata(UUID contentId) {
-    return first(
-        "SELECT full_name,language,stars,forks,updated_at FROM github_repositories WHERE content_id=?",
-        contentId);
+    return githubRepos.findById(contentId)
+        .map(ContentJdbcRepository::toRepoMap)
+        .orElse(Map.of());
   }
 
   public Map<String, Object> findReleaseMetadata(UUID contentId) {
-    return first(
-        "SELECT technology,version FROM technology_releases WHERE content_id=?",
-        contentId);
+    return technologyReleases.findById(contentId)
+        .<Map<String, Object>>map(r -> Map.of("technology", r.technology, "version", r.version))
+        .orElse(Map.of());
   }
 
   public void saveForUser(UUID userId, UUID contentId) {
-    db.update(
-        "INSERT INTO user_saved_content(user_id,content_id) VALUES (?,?) ON CONFLICT DO NOTHING",
-        userId,
-        contentId);
+    savedContent.insertIgnoreConflict(userId, contentId);
   }
 
   public void unsaveForUser(UUID userId, UUID contentId) {
-    db.update(
-        "DELETE FROM user_saved_content WHERE user_id=? AND content_id=?",
-        userId,
-        contentId);
+    savedContent.deleteByUserAndContent(userId, contentId);
   }
 
   public List<UUID> findSavedIds(UUID userId) {
-    return db.queryForList(
-        "SELECT content_id FROM user_saved_content WHERE user_id=? ORDER BY created_at DESC",
-        UUID.class,
-        userId);
+    return savedContent.findContentIdsByUserId(userId);
   }
 
   public List<UUID> findHistoryIds(UUID userId) {
-    return db.queryForList(
-        "SELECT content_id FROM user_read_history WHERE user_id=? ORDER BY viewed_at DESC LIMIT 100",
-        UUID.class,
-        userId);
+    return readHistory.findRecentContentIdsByUserId(userId, PageRequest.of(0, 100));
   }
 
   public void recordView(UUID userId, UUID contentId) {
-    db.update(
-        "INSERT INTO user_read_history(user_id,content_id) VALUES (?,?) ON CONFLICT(user_id,content_id) DO UPDATE SET viewed_at=now()",
-        userId,
-        contentId);
+    readHistory.recordView(userId, contentId);
   }
 
   public int insertContentItem(
@@ -152,18 +124,8 @@ public class ContentJdbcRepository {
       String category,
       String author,
       boolean important) {
-    return db.update(
-        "INSERT INTO content_items(id,title,description,canonical_url,fingerprint,source_id,published_at,category,author,important) VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING",
-        id,
-        title,
-        description,
-        canonicalUrl,
-        fingerprint,
-        sourceId,
-        Timestamp.from(publishedAt),
-        category,
-        author,
-        important);
+    return contentRepo.insertIgnoreConflict(
+        id, title, description, canonicalUrl, fingerprint, sourceId, publishedAt, category, author, important);
   }
 
   public int refreshReleaseDescription(
@@ -171,50 +133,115 @@ public class ContentJdbcRepository {
       String canonicalUrl,
       Long sourceId,
       String fingerprint) {
-    return db.update(
-        """
-            UPDATE content_items
-            SET description = ?
-            WHERE canonical_url = ?
-              AND source_id = ?
-              AND fingerprint = ?
-              AND description IS DISTINCT FROM ?
-            """,
-        description,
-        canonicalUrl,
-        sourceId,
-        fingerprint,
-        description);
+    return contentRepo.refreshReleaseDescription(description, canonicalUrl, sourceId, fingerprint);
   }
 
   public void insertContentTag(UUID contentId, String technologyName) {
-    db.update(
-        "INSERT INTO content_technology_tags SELECT ?,id FROM technologies WHERE name=? ON CONFLICT DO NOTHING",
-        contentId,
-        technologyName);
+    contentTags.insertIgnoreConflict(contentId, technologyName);
   }
 
   public void insertGithubRepository(UUID contentId, Map<String, Object> repo) {
-    db.update(
-        "INSERT INTO github_repositories VALUES (?,?,?,?,?,?)",
+    githubRepos.save(new GithubRepositoryEntity(
         contentId,
-        repo.get("full_name"),
-        repo.get("language"),
-        repo.get("stars"),
-        repo.get("forks"),
-        Timestamp.from((Instant) repo.get("updated_at")));
+        (String) repo.get("full_name"),
+        (String) repo.get("language"),
+        ((Number) repo.get("stars")).longValue(),
+        ((Number) repo.get("forks")).longValue(),
+        (Instant) repo.get("updated_at")));
   }
 
   public void insertTechnologyRelease(UUID contentId, String technology, String version) {
-    db.update(
-        "INSERT INTO technology_releases VALUES (?,?,?)",
-        contentId,
-        technology,
-        version);
+    technologyReleases.save(new TechnologyReleaseEntity(contentId, technology, version));
   }
 
-  private Map<String, Object> first(String sql, UUID id) {
-    var rows = db.queryForList(sql, id);
-    return rows.isEmpty() ? Map.of() : rows.getFirst();
+  private static Specification<ContentEntity> buildFeedSpec(
+      UUID user,
+      String search,
+      String category,
+      String source,
+      boolean importantOnly,
+      boolean saved,
+      boolean history,
+      Instant since) {
+    return (root, query, cb) -> {
+      var predicates = new ArrayList<Predicate>();
+      // EXISTS subqueries avoid duplicate content rows and isolate saved/history ownership.
+      if (saved) {
+        var sub = query.subquery(Integer.class);
+        var b = sub.from(UserSavedContentEntity.class);
+        sub.select(cb.literal(1)).where(
+            cb.equal(b.get("id").get("contentId"), root.get("id")),
+            cb.equal(b.get("id").get("userId"), user));
+        predicates.add(cb.exists(sub));
+      }
+      if (history) {
+        var sub = query.subquery(Integer.class);
+        var h = sub.from(UserReadHistoryEntity.class);
+        sub.select(cb.literal(1)).where(
+            cb.equal(h.get("id").get("contentId"), root.get("id")),
+            cb.equal(h.get("id").get("userId"), user));
+        predicates.add(cb.exists(sub));
+      }
+      if (category != null && !category.isBlank()) {
+        predicates.add(cb.equal(root.get("category"), category));
+      }
+      if (source != null && !source.isBlank()) {
+        var sub = query.subquery(Integer.class);
+        var s = sub.from(ContentSourceEntity.class);
+        sub.select(cb.literal(1)).where(
+            cb.equal(s.get("id"), root.get("sourceId")),
+            cb.equal(s.get("name"), source));
+        predicates.add(cb.exists(sub));
+      }
+      if (importantOnly) {
+        predicates.add(cb.isTrue(root.get("important")));
+      }
+      if (since != null) {
+        predicates.add(cb.greaterThanOrEqualTo(root.get("publishedAt"), since));
+      }
+      // Every search word must match somewhere; escape LIKE wildcard characters.
+      if (search != null) {
+        for (String word : search.strip().split("\\s+")) {
+          if (!word.isBlank()) {
+            String pattern = "%"
+                + word.toLowerCase(Locale.ROOT)
+                    .replace("\\", "\\\\")
+                    .replace("%", "\\%")
+                    .replace("_", "\\_")
+                + "%";
+            var sourceSub = query.subquery(Integer.class);
+            var s = sourceSub.from(ContentSourceEntity.class);
+            sourceSub.select(cb.literal(1)).where(
+                cb.equal(s.get("id"), root.get("sourceId")),
+                cb.like(cb.lower(s.get("name")), pattern, '\\'));
+
+            var tagSub = query.subquery(Integer.class);
+            Root<ContentTechnologyTagEntity> ct = tagSub.from(ContentTechnologyTagEntity.class);
+            Root<TechnologyEntity> t = tagSub.from(TechnologyEntity.class);
+            tagSub.select(cb.literal(1)).where(
+                cb.equal(ct.get("id").get("contentId"), root.get("id")),
+                cb.equal(t.get("id"), ct.get("id").get("technologyId")),
+                cb.like(cb.lower(t.get("name")), pattern, '\\'));
+
+            predicates.add(cb.or(
+                cb.like(cb.lower(root.get("title")), pattern, '\\'),
+                cb.like(cb.lower(root.get("description")), pattern, '\\'),
+                cb.exists(sourceSub),
+                cb.exists(tagSub)));
+          }
+        }
+      }
+      return cb.and(predicates.toArray(Predicate[]::new));
+    };
+  }
+
+  private static Map<String, Object> toRepoMap(GithubRepositoryEntity r) {
+    var m = new LinkedHashMap<String, Object>();
+    m.put("full_name", r.fullName);
+    m.put("language", r.language);
+    m.put("stars", r.stars);
+    m.put("forks", r.forks);
+    m.put("updated_at", r.updatedAt);
+    return m;
   }
 }

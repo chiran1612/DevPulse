@@ -1,6 +1,5 @@
 package com.devpulse;
 
-import java.sql.Timestamp;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
@@ -8,89 +7,82 @@ import java.util.UUID;
 import org.springframework.stereotype.Repository;
 
 /**
- * Parameterized JDBC repository for account-adjacent relational tables (roles, settings,
- * revocable auth sessions, password reset tokens, and credential/ID helpers). Core user
- * entity CRUD stays on {@link UserRepository}.
+ * Domain repository facade for account-adjacent data (roles, settings, revocable auth
+ * sessions, password reset tokens, and credential/ID helpers), backed entirely by
+ * Spring Data JPA repositories. Core user entity CRUD stays on {@link UserRepository}.
  */
 @Repository
 public class AccountRepository {
 
-  private final DatabaseConnection db;
+  private final UserRepository users;
+  private final UserRoleRepository userRoles;
+  private final UserSettingsRepository userSettings;
+  private final AuthSessionRepository sessions;
+  private final PasswordResetTokenRepository resetTokens;
 
-  public AccountRepository(DatabaseConnection db) {
-    this.db = db;
+  public AccountRepository(
+      UserRepository users,
+      UserRoleRepository userRoles,
+      UserSettingsRepository userSettings,
+      AuthSessionRepository sessions,
+      PasswordResetTokenRepository resetTokens) {
+    this.users = users;
+    this.userRoles = userRoles;
+    this.userSettings = userSettings;
+    this.sessions = sessions;
+    this.resetTokens = resetTokens;
   }
 
   /** Always assigns the least-privilege USER role; admin grants remain DBA-only. */
   public void assignUserRole(UUID userId) {
-    db.update("INSERT INTO user_roles(user_id,role) VALUES (?,'USER')", userId);
+    userRoles.assignUserRole(userId);
   }
 
   public List<String> findRolesByUserId(UUID userId) {
-    return db.queryForList("SELECT role FROM user_roles WHERE user_id=?", String.class, userId);
+    return userRoles.findRolesByUserId(userId);
   }
 
   public void createDefaultSettings(UUID userId) {
-    db.update("INSERT INTO user_settings(user_id) VALUES (?)", userId);
+    userSettings.save(new UserSettingsEntity(userId, "strict", "Intermediate"));
   }
 
   public void createSettings(UUID userId, String discovery, String experience) {
-    db.update(
-        "INSERT INTO user_settings(user_id,discovery,experience) VALUES (?,?,?)",
-        userId,
-        discovery,
-        experience);
+    userSettings.save(new UserSettingsEntity(userId, discovery, experience));
   }
 
   public void createSession(UUID sessionId, UUID userId, Instant expiresAt) {
-    db.update(
-        "INSERT INTO auth_sessions(id,user_id,expires_at) VALUES (?,?,?)",
-        sessionId,
-        userId,
-        Timestamp.from(expiresAt));
+    sessions.save(new AuthSessionEntity(sessionId, userId, expiresAt));
   }
 
   public boolean hasActiveSession(UUID sessionId, UUID userId) {
-    Integer count = db.queryForObject(
-        "SELECT count(*) FROM auth_sessions WHERE id=? AND user_id=? AND expires_at>now()",
-        Integer.class,
-        sessionId,
-        userId);
-    return count != null && count == 1;
+    return sessions.countActiveSession(sessionId, userId) == 1;
   }
 
   public void deleteSession(UUID sessionId) {
-    db.update("DELETE FROM auth_sessions WHERE id=?", sessionId);
+    sessions.deleteById(sessionId);
   }
 
   public void deleteSessionsByUserId(UUID userId) {
-    db.update("DELETE FROM auth_sessions WHERE user_id=?", userId);
+    sessions.deleteByUserId(userId);
   }
 
   public void deletePasswordResetTokensByUserId(UUID userId) {
-    db.update("DELETE FROM password_reset_tokens WHERE user_id=?", userId);
+    resetTokens.deleteByUserId(userId);
   }
 
   public void insertPasswordResetToken(String tokenHash, UUID userId) {
-    db.update(
-        "INSERT INTO password_reset_tokens VALUES (?,?,now()+interval '20 minutes')",
-        tokenHash,
-        userId);
+    resetTokens.insertToken(tokenHash, userId);
   }
 
   public Optional<UUID> consumePasswordResetToken(String tokenHash) {
-    var ids = db.queryForList(
-        "DELETE FROM password_reset_tokens WHERE token_hash=? AND expires_at>now() RETURNING user_id",
-        UUID.class,
-        tokenHash);
-    return ids.isEmpty() ? Optional.empty() : Optional.of(ids.getFirst());
+    return resetTokens.consumeValidToken(tokenHash);
   }
 
   public void updatePasswordHash(UUID userId, String passwordHash) {
-    db.update("UPDATE users SET password_hash=? WHERE id=?", passwordHash, userId);
+    users.updatePasswordHash(userId, passwordHash);
   }
 
   public List<UUID> findAllUserIds() {
-    return db.queryForList("SELECT id FROM users", UUID.class);
+    return users.findAllIds();
   }
 }

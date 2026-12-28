@@ -16,15 +16,16 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.xml.sax.InputSource;
 import tools.jackson.databind.JsonNode;
 
 /**
  * Pipeline from configured remote sources to normalized PostgreSQL content. A scheduled
  * run or ADMIN request selects enabled sources, records each run, adapts source payloads
- * to Raw records, and delegates persistence to dedicated repositories inside a transaction
- * managed by {@link DatabaseConnection}. Never invents content or publication dates to
- * compensate for source failures.
+ * to Raw records, and delegates persistence to JPA-backed domain repositories inside a
+ * per-item transaction managed by {@link DatabaseConnection}. Never invents content or
+ * publication dates to compensate for source failures.
  */
 @Service
 public class IngestionService {
@@ -72,6 +73,7 @@ public class IngestionService {
     return sourceSync.findAllSources();
   }
 
+  @Transactional
   public void setSourceEnabled(Long id, boolean isEnabled) {
     if (sourceSync.setSourceEnabled(id, isEnabled) == 0) {
       throw new ApiError.Failure(HttpStatus.NOT_FOUND, "Source not found.");
