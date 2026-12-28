@@ -40,6 +40,9 @@ public class ContentService {
   public record Page(List<Item> items, int page, int size, int total) {
   }
 
+  private record Ranked(ContentEntity article, List<String> tags, double relevance) {
+  }
+
   private final ContentJdbcRepository contentRepo;
   private final PreferenceService preferences;
   private final RelevanceService relevance;
@@ -76,41 +79,41 @@ public class ContentService {
     var related = preferences.related(p.technologies());
     var candidates = contentRepo.findFeedCandidates(
         user, search, category, source, importantOnly, saved, history, since);
-    var sourceNames = contentRepo.findSourceNames();
-    var scored = new ArrayList<Item>();
+    if (candidates.isEmpty()) return new Page(List.of(), page, size, 0);
+    // Score all candidates before pagination, but fetch their tags in one database round trip.
+    var tags = contentRepo.findTagsByContentIds(candidates.stream().map(c -> c.id).toList());
+    var scored = new ArrayList<Ranked>();
+    var now = Instant.now();
     // Saved/history views bypass relevance exclusion so preference changes do not hide chosen items.
     for (var row : candidates) {
-      var item = map(row, sourceNames.get(row.sourceId), p, related);
+      var item = rank(row, tags.getOrDefault(row.id, List.of()), p, related, now);
       if (saved || history || item.relevance() >= 0) {
         scored.add(item);
       }
     }
-    Comparator<Item> cmp = switch (sort) {
-      case "latest" -> Comparator.comparing(Item::publishedAt).reversed();
-      case "important" -> Comparator.comparing(Item::important)
+    var newest = Comparator.comparing((Ranked r) -> r.article().publishedAt).reversed();
+    var mostRelevant = Comparator.comparingDouble(Ranked::relevance).reversed();
+    Comparator<Ranked> cmp = switch (sort) {
+      case "latest" -> newest;
+      case "important" -> Comparator.comparing((Ranked r) -> r.article().important)
           .reversed()
-          .thenComparing(Comparator.comparing(Item::relevance).reversed());
-      default -> Comparator.comparing(Item::relevance)
-          .reversed()
-          .thenComparing(Comparator.comparing(Item::publishedAt).reversed());
+          .thenComparing(mostRelevant);
+      default -> mostRelevant.thenComparing(newest);
     };
     scored.sort(cmp);
     // Use long multiplication before clamping to avoid page*size integer overflow.
     int start = (int) Math.min((long) page * size, scored.size());
-    return new Page(
-        scored.subList(start, Math.min(start + size, scored.size())),
-        page,
-        size,
-        scored.size());
+    var visible = scored.subList(start, Math.min(start + size, scored.size()));
+    if (visible.isEmpty()) return new Page(List.of(), page, size, scored.size());
+    return new Page(enrich(visible, contentRepo.findSourceNames(), p), page, size, scored.size());
   }
 
-  // Enrich one stored entity with tags, relevance, a deterministic reason, and optional metadata.
-  private Item map(
+  private Ranked rank(
       ContentEntity c,
-      String sourceName,
+      List<String> tags,
       PreferenceService.Preferences p,
-      Set<String> related) {
-    var tags = contentRepo.findTagsByContentId(c.id);
+      Set<String> related,
+      Instant now) {
     double score = relevance.score(
         tags,
         c.title + " " + c.description,
@@ -118,7 +121,31 @@ public class ContentService {
         c.important,
         p,
         related,
-        Instant.now());
+        now);
+    return new Ranked(c, tags, score);
+  }
+
+  // Repository and release details do not affect ranking. Load each only for the selected page.
+  private List<Item> enrich(
+      List<Ranked> page, Map<Long, String> sourceNames, PreferenceService.Preferences p) {
+    var ids = page.stream().map(r -> r.article().id).toList();
+    var repositories = contentRepo.findRepositoryMetadata(ids);
+    var releases = contentRepo.findReleaseMetadata(ids);
+    return page.stream().map(r -> {
+      var c = r.article();
+      return map(r, sourceNames.get(c.sourceId), p,
+          repositories.getOrDefault(c.id, Map.of()), releases.getOrDefault(c.id, Map.of()));
+    }).toList();
+  }
+
+  private Item map(
+      Ranked ranked,
+      String sourceName,
+      PreferenceService.Preferences p,
+      Map<String, Object> repository,
+      Map<String, Object> release) {
+    var c = ranked.article();
+    var tags = ranked.tags();
     var matched = tags.stream().filter(p.technologies()::contains).toList();
     String why = matched.isEmpty()
         ? "Related discovery or your keywords matched this item."
@@ -134,22 +161,22 @@ public class ContentService {
         c.category,
         c.important,
         false,
-        score,
+        ranked.relevance(),
         why,
-        contentRepo.findRepositoryMetadata(c.id),
-        contentRepo.findReleaseMetadata(c.id));
+        repository,
+        release);
   }
 
   public Item detail(UUID user, UUID id) {
-    var entity = requireEntity(id);
-    var p = preferences.get(user);
-    return map(entity, resolveSourceName(entity.sourceId), p, preferences.related(p.technologies()));
+    return detail(id, preferences.get(user));
   }
 
   // Reuse already-loaded reader preferences so callers do not query them twice.
   public Item detail(UUID id, PreferenceService.Preferences p) {
     var entity = requireEntity(id);
-    return map(entity, resolveSourceName(entity.sourceId), p, preferences.related(p.technologies()));
+    var tags = contentRepo.findTagsByContentIds(List.of(id)).getOrDefault(id, List.of());
+    var ranked = rank(entity, tags, p, preferences.related(p.technologies()), Instant.now());
+    return enrich(List.of(ranked), Map.of(entity.sourceId, resolveSourceName(entity.sourceId)), p).getFirst();
   }
 
   private ContentEntity requireEntity(UUID id) {

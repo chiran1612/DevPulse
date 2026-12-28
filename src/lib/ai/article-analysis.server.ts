@@ -28,6 +28,8 @@ const GENERIC_FAILURE = "Could not analyse this article. Please try again.";
 export async function generateArticleAnalysis(
   preview: ArticlePreview,
 ): Promise<{ analysis: ArticleAnalysisResult } | { error: string }> {
+  const configured = Boolean(process.env["LOVABLE_API_KEY"]?.trim());
+  console.log("[Article analysis] LOVABLE_API_KEY configured:", configured);
   try {
     // Streamed so a slow answer cannot outlast the request; the text is collected here.
     const stream = await streamResponse({

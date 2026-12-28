@@ -101,7 +101,7 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
   const [revision, setRevision] = useState(0);
   const posthog = usePostHogSafe();
   // Restore session first; then read preferences/bookmarks/history in parallel. Only a 401 means signed out.
-  // Other failures stay visible, and revision tells the dashboard to refresh after a successful read.
+  // Setting the account starts the feed in parallel with the other workspace reads.
   // Calculate or store reload for the following steps.
   const reload = async () => {
     // Check whether this is sample mode.
@@ -135,8 +135,7 @@ export function DevPulseProvider({ children }: { children: ReactNode }) {
       setHistory(h);
       // Update the visible status or failure message with this result.
       setError("");
-      // Update revision so React refreshes the affected view.
-      setRevision((value) => value + 1);
+      // The feed already uses saved server preferences. A revision here would request it twice.
       // Handle a failure from the preceding operation without pretending it succeeded.
     } catch (e) {
       // Check whether the session is missing or expired.

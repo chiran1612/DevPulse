@@ -77,20 +77,21 @@ public class ContentJdbcRepository {
     return contentRepo.findById(id);
   }
 
-  public List<String> findTagsByContentId(UUID id) {
-    return contentTags.findTagNamesByContentId(id);
+  public Map<UUID, List<String>> findTagsByContentIds(List<UUID> ids) {
+    return contentTags.findTagsByContentIds(ids).stream()
+        .collect(Collectors.groupingBy(
+            ContentTechnologyTagRepository.TagRow::getContentId,
+            Collectors.mapping(ContentTechnologyTagRepository.TagRow::getName, Collectors.toList())));
   }
 
-  public Map<String, Object> findRepositoryMetadata(UUID contentId) {
-    return githubRepos.findById(contentId)
-        .map(ContentJdbcRepository::toRepoMap)
-        .orElse(Map.of());
+  public Map<UUID, Map<String, Object>> findRepositoryMetadata(List<UUID> ids) {
+    return githubRepos.findAllById(ids).stream()
+        .collect(Collectors.toMap(r -> r.contentId, ContentJdbcRepository::toRepoMap));
   }
 
-  public Map<String, Object> findReleaseMetadata(UUID contentId) {
-    return technologyReleases.findById(contentId)
-        .<Map<String, Object>>map(r -> Map.of("technology", r.technology, "version", r.version))
-        .orElse(Map.of());
+  public Map<UUID, Map<String, Object>> findReleaseMetadata(List<UUID> ids) {
+    return technologyReleases.findAllById(ids).stream()
+        .collect(Collectors.toMap(r -> r.contentId, r -> Map.of("technology", r.technology, "version", r.version)));
   }
 
   public void saveForUser(UUID userId, UUID contentId) {
