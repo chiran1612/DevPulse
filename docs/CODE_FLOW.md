@@ -620,3 +620,7 @@ sequenceDiagram
 _All route files live in `src/routes/`. All components live in `src/components/`. Backend controllers, services, and filters live in `backend/src/main/java/com/devpulse/`._
 
 _See [design.md](design.md) for architecture decisions, [security.md](security.md) for the full security model, and [INTEGRATION.md](INTEGRATION.md) for running both tiers together._
+
+## AI analysis in preview mode
+
+With no Spring API configured, `ArticleAnalysis` (`src/components/article-analysis.tsx`) calls the `analyseArticle` server function in `src/lib/ai/article-analysis.functions.ts`, which runs `generateArticleAnalysis` in `src/lib/ai/article-analysis.server.ts` through the Lovable AI Gateway. In live mode it calls Spring `POST /content/{id}/analysis` (`ContentController` -> `ArticleAnalysisService`) instead.

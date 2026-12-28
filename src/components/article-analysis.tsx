@@ -1,38 +1,51 @@
 import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, LoaderCircle, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { useDevPulse } from "@/components/devpulse-context";
 import { Button } from "@/components/ui/button";
+import { analyseArticle } from "@/lib/ai/article-analysis.functions";
 import { ApiFailure, springApi } from "@/lib/spring-api";
 import type { ContentItem } from "@/lib/devpulse";
 
 export function ArticleAnalysis({ article }: { article: ContentItem }) {
-  const { live, account } = useDevPulse();
+  const { live, account, topics, preferences } = useDevPulse();
+  // The reader's first click sets this; no AI call is made before it.
   const [requested, setRequested] = useState(false);
+  // Preview mode has no Spring service, so the app's own server function asks the model.
+  const analyseInPreview = useServerFn(analyseArticle);
 
-  // Opening the article leaves the query idle. The first click sets requested to true.
   const {
     data: answer,
     isFetching,
     error,
     refetch,
   } = useQuery({
-    // Readers can get different answers for the same article, so both IDs belong in the cache key.
-    queryKey: ["article-analysis", account?.id, article.id],
-    // Closing the panel lets TanStack Query abort the browser's CSRF or analysis request.
-    queryFn: ({ signal }) => springApi.analyseArticle(article.id, signal),
-    enabled: requested && live && !!account,
-    // Each generation can cost credits. Only the reader can start a retry.
+    // One cached answer per mode, reader and article.
+    queryKey: ["article-analysis", live ? account?.id : "preview", article.id],
+    queryFn: async ({ signal }) => {
+      // Live mode: Spring builds the preview itself from the stored article and preferences.
+      if (live) return springApi.analyseArticle(article.id, signal);
+      // Preview mode: send only the visible preview fields and the reader's chosen topics.
+      const result = await analyseInPreview({
+        data: {
+          title: article.title,
+          description: article.description,
+          tags: article.tags,
+          topics,
+          experience: preferences.experience,
+        },
+      });
+      if ("error" in result) throw new ApiFailure(502, result.error);
+      return result.analysis;
+    },
+    // Live mode also needs a signed-in reader; preview mode needs only the click.
+    enabled: requested && (!live || !!account),
     retry: false,
-    // Keep the answer fresh while the panel is open and discard it when the panel closes.
     staleTime: Infinity,
     gcTime: 0,
     refetchOnWindowFocus: false,
   });
-
-  if (!live) {
-    return <p className="page-subtitle mt-5">AI analysis requires a live backend.</p>;
-  }
 
   return (
     <section className="mt-5" aria-label="AI Analysis">

@@ -1,7 +1,9 @@
+// Server function the browser calls for an AI analysis when no Spring Boot API is configured.
+// (With a live Spring API, the browser calls POST /content/{id}/analysis on Spring instead.)
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
-// This Zod schema defines which article fields and learning preferences the server accepts.
+// The only fields the model sees: the article preview plus the reader's topics and level.
 const preview = z.object({
   title: z.string().trim().min(1).max(1000),
   description: z.string().max(8000),
@@ -10,16 +12,13 @@ const preview = z.object({
   experience: z.enum(["Beginner", "Intermediate", "Advanced"]),
 });
 
-// Derive the TypeScript type from the same rules the server checks at runtime.
 export type ArticlePreview = z.infer<typeof preview>;
 
-// React calls analyseArticle({ data: preview, signal }) to send a POST request.
+// React calls analyseArticle({ data: preview }); the validator rejects malformed input first.
 export const analyseArticle = createServerFn({ method: "POST" })
-  // Check the incoming data against the Zod schema before running the handler.
-  .validator(preview)
+  .inputValidator((data) => preview.parse(data))
   .handler(async ({ data }) => {
-    // Load the AI code on the server so the prompt and gateway key stay private.
+    // Loaded inside the handler so the gateway code never reaches the browser bundle.
     const { generateArticleAnalysis } = await import("./article-analysis.server");
-    // Pass the validated preview to the AI and return the analysis or error to React.
     return generateArticleAnalysis(data);
   });
