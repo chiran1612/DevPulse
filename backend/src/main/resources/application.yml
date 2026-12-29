@@ -29,6 +29,8 @@ spring:
       chat:
         model: ${OLLAMA_MODEL:llama3.2}
         temperature: 0.7
+        num-ctx: ${OLLAMA_NUM_CTX:4096}
+        num-predict: ${OLLAMA_NUM_PREDICT:1024}
 app:
   jwt-secret: ${JWT_SECRET}
   cookie-secure: ${COOKIE_SECURE:true}
