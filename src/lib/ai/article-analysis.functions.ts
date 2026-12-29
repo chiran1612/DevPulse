@@ -16,7 +16,7 @@ export type ArticlePreview = z.infer<typeof preview>;
 
 // React calls analyseArticle({ data: preview }); the validator rejects malformed input first.
 export const analyseArticle = createServerFn({ method: "POST" })
-  .inputValidator((data) => preview.parse(data))
+  .validator((data) => preview.parse(data))
   .handler(async ({ data }) => {
     // Loaded inside the handler so the gateway code never reaches the browser bundle.
     const { generateArticleAnalysis } = await import("./article-analysis.server");
