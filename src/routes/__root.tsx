@@ -194,13 +194,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     // Define the links field, callback, or option in this contract.
     links: [
-      // Begin the next record or block.
       {
-        // Define the rel field, callback, or option in this contract.
+        rel: "preconnect",
+        href: "https://fonts.googleapis.com",
+      },
+      {
+        rel: "preconnect",
+        href: "https://fonts.gstatic.com",
+        crossOrigin: "anonymous",
+      },
+      {
         rel: "stylesheet",
-        // Define the href field, callback, or option in this contract.
-        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;650;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap",
-        // Close the preceding block or object.
+        href: "https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap",
       },
       // Begin the next record or block.
       {

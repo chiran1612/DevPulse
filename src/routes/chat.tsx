@@ -105,7 +105,6 @@ function ChatPage() {
   });
   const isPending = sendMutation.isPending;
 
-  // Auto-scroll to the bottom whenever messages update or the mutation is pending.
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isPending]);
@@ -114,13 +113,11 @@ function ChatPage() {
     const trimmed = text.trim();
     if (!trimmed || isPending) return;
 
-    // Snapshot the current messages as history before appending the new user turn.
     const history = messages.map((message) => ({
       role: message.role,
       content: message.content,
     }));
 
-    // Append the user message immediately so the UI feels responsive.
     const userMsg: ChatMessage = {
       id: crypto.randomUUID(),
       role: "user",
@@ -129,7 +126,6 @@ function ChatPage() {
     setMessages((prev) => [...prev, userMsg]);
     setInput("");
 
-    // Reserve a slot for the assistant reply; content will grow as tokens arrive.
     const assistantId = crypto.randomUUID();
     setMessages((prev) => [...prev, { id: assistantId, role: "assistant", content: "" }]);
     sendMutation.mutate({ text: trimmed, history, assistantId });
@@ -145,38 +141,37 @@ function ChatPage() {
     isPending && messages.length > 0 && messages[messages.length - 1]?.role === "assistant";
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="mx-auto flex min-h-screen max-w-3xl flex-col px-4 py-6">
-        {/* Header */}
-        <header className="mb-6 flex items-center gap-3">
+    <div className="min-h-dvh bg-card text-foreground">
+      <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 sm:px-6 py-6">
+        <header className="mb-8 flex items-center gap-3 pb-4 border-b border-border">
           <Link
             to="/"
-            className="rounded-md p-2 text-muted-foreground hover:bg-accent"
+            className="rounded-md p-2 text-muted-foreground hover:bg-secondary hover:text-foreground"
             aria-label="Back to feed"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </Link>
-          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-primary text-primary-foreground">
-            <Bot className="h-4 w-4" />
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-anchor text-anchor-accent">
+            <Bot className="h-4 w-4" aria-hidden="true" />
           </div>
           <div>
-            <h1 className="text-lg font-semibold">DevPulse AI Chat</h1>
-            <p className="text-xs text-muted-foreground">
-              Powered by Ollama (llama3.2:3b) running locally
+            <h1 className="font-serif text-xl font-semibold text-foreground">DevPulse AI Chat</h1>
+            <p className="text-sm text-muted-foreground">
+              Powered by Ollama (<code className="font-mono text-xs">llama3.2:3b</code>) running
+              locally
             </p>
           </div>
         </header>
 
-        {/* Message area */}
-        <main className="flex-1 space-y-5 pb-4">
-          {/* Suggestion chips shown when no conversation has started */}
+        <main className="flex-1 space-y-5 pb-6">
           {messages.length === 0 && !isPending && (
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="grid gap-2.5 sm:grid-cols-2">
               {suggestions.map((s) => (
                 <button
+                  type="button"
                   key={s}
                   onClick={() => sendMessage(s)}
-                  className="rounded-lg border border-border bg-card p-3 text-left text-sm text-card-foreground hover:bg-accent"
+                  className="rounded-lg border border-border bg-background p-3.5 text-left text-sm font-medium text-foreground hover:border-primary hover:bg-secondary"
                 >
                   {s}
                 </button>
@@ -184,20 +179,22 @@ function ChatPage() {
             </div>
           )}
 
-          {/* Conversation messages */}
           {messages.map((m) =>
             m.role === "user" ? (
               <div key={m.id} className="flex justify-end">
-                <div className="max-w-[85%] rounded-lg bg-primary px-3 py-2 text-sm text-primary-foreground">
+                <div className="max-w-[85%] rounded-lg bg-anchor px-4 py-2.5 text-sm text-anchor-foreground">
                   {m.content}
                 </div>
               </div>
             ) : (
-              <div key={m.id} className="whitespace-pre-wrap text-sm leading-relaxed">
+              <div
+                key={m.id}
+                className="max-w-[68ch] whitespace-pre-wrap text-sm leading-relaxed text-foreground pb-4 border-b border-border"
+              >
                 {m.content === "" &&
                 isLastMessageStreaming &&
                 m.id === messages[messages.length - 1]?.id ? (
-                  <span className="animate-pulse text-muted-foreground">...</span>
+                  <span className="motion-safe:animate-pulse text-muted-foreground">…</span>
                 ) : (
                   m.content || <span className="text-muted-foreground">Thinking…</span>
                 )}
@@ -205,27 +202,24 @@ function ChatPage() {
             ),
           )}
 
-          {/* Error display */}
           {error && (
             <p
               role="alert"
-              className="rounded-md border border-destructive/50 p-3 text-sm text-destructive"
+              className="rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive"
             >
               {error}
             </p>
           )}
 
-          {/* Scroll anchor */}
           <div ref={bottomRef} />
         </main>
 
-        {/* Sticky input form */}
         <form
           onSubmit={(e) => {
             e.preventDefault();
             sendMessage(input);
           }}
-          className="sticky bottom-4 flex items-end gap-2 rounded-lg border border-border bg-card p-2"
+          className="sticky bottom-4 flex items-end gap-2 rounded-lg border border-input bg-card p-2 shadow-sm"
         >
           <textarea
             value={input}
@@ -240,7 +234,7 @@ function ChatPage() {
             placeholder="Ask anything about software development…"
             aria-label="Your message"
             disabled={isPending}
-            className="flex-1 resize-none bg-transparent px-2 py-1 text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:opacity-60"
+            className="flex-1 resize-none bg-transparent px-2 py-1.5 text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:opacity-60"
           />
           <Button
             type="submit"
@@ -249,7 +243,7 @@ function ChatPage() {
             size="icon"
             className="shrink-0"
           >
-            <Send className="h-4 w-4" />
+            <Send className="h-4 w-4" aria-hidden="true" />
           </Button>
         </form>
       </div>

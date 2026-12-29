@@ -1,4 +1,3 @@
-// Ask the code-flow guide: questions about the documented frontend -> Spring Boot request flow.
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
@@ -34,12 +33,11 @@ const suggestions = [
 
 function AskPage() {
   const [input, setInput] = useState("");
-  // useChat sends the conversation to the TanStack Start route and updates messages as the reply streams in.
   const { messages, sendMessage, status, stop, error } = useChat({
     transport: new DefaultChatTransport({ api: "/api/code-flow-chat" }),
   });
   const busy = status === "submitted" || status === "streaming";
-  // Suggested questions, Enter and the Ask button all use this handler.
+
   const submit = (text: string) => {
     if (!text.trim() || busy) return;
     sendMessage({ text: text.trim() });
@@ -47,35 +45,36 @@ function AskPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="mx-auto flex min-h-screen max-w-3xl flex-col px-4 py-6">
-        <header className="mb-6 flex items-center gap-3">
+    <div className="min-h-dvh bg-card text-foreground">
+      <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 sm:px-6 py-6">
+        <header className="mb-8 flex items-center gap-3 pb-4 border-b border-border">
           <Link
             to="/"
-            className="rounded-md p-2 text-muted-foreground hover:bg-accent"
+            className="rounded-md p-2 text-muted-foreground hover:bg-secondary hover:text-foreground"
             aria-label="Back to feed"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </Link>
-          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-primary text-primary-foreground">
-            <GitBranch className="h-4 w-4" />
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-anchor text-anchor-accent">
+            <GitBranch className="h-4 w-4" aria-hidden="true" />
           </div>
           <div>
-            <h1 className="text-lg font-semibold">Ask the Code Flow</h1>
-            <p className="text-xs text-muted-foreground">
-              AI-powered answers grounded in DevPulse's documented frontend and Spring Boot flow.
+            <h1 className="font-serif text-xl font-semibold text-foreground">Ask the Code Flow</h1>
+            <p className="text-sm text-muted-foreground">
+              Grounded answers from DevPulse’s frontend and Spring Boot architecture docs.
             </p>
           </div>
         </header>
 
-        <main className="flex-1 space-y-5 pb-4">
+        <main className="flex-1 space-y-5 pb-6">
           {messages.length === 0 && (
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="grid gap-2.5 sm:grid-cols-2">
               {suggestions.map((s) => (
                 <button
+                  type="button"
                   key={s}
                   onClick={() => submit(s)}
-                  className="rounded-lg border border-border bg-card p-3 text-left text-sm text-card-foreground hover:bg-accent"
+                  className="rounded-lg border border-border bg-background p-3.5 text-left text-sm font-medium text-foreground hover:border-primary hover:bg-secondary"
                 >
                   {s}
                 </button>
@@ -83,16 +82,18 @@ function AskPage() {
             </div>
           )}
           {messages.map((m) => {
-            // Join the text received so far so each reply grows in place as new parts arrive.
             const text = m.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
             return m.role === "user" ? (
               <div key={m.id} className="flex justify-end">
-                <div className="max-w-[85%] rounded-lg bg-primary px-3 py-2 text-sm text-primary-foreground">
+                <div className="max-w-[85%] rounded-lg bg-anchor px-4 py-2.5 text-sm text-anchor-foreground">
                   {text}
                 </div>
               </div>
             ) : (
-              <div key={m.id} className="whitespace-pre-wrap text-sm leading-relaxed">
+              <div
+                key={m.id}
+                className="max-w-[68ch] whitespace-pre-wrap text-sm leading-relaxed text-foreground pb-4 border-b border-border"
+              >
                 {text || <span className="text-muted-foreground">Tracing the code path…</span>}
               </div>
             );
@@ -103,7 +104,7 @@ function AskPage() {
           {error && (
             <p
               role="alert"
-              className="rounded-md border border-destructive/50 p-3 text-sm text-destructive"
+              className="rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive"
             >
               {error.message || "The answer could not be generated."}
             </p>
@@ -115,7 +116,7 @@ function AskPage() {
             e.preventDefault();
             submit(input);
           }}
-          className="sticky bottom-4 flex items-end gap-2 rounded-lg border border-border bg-card p-2"
+          className="sticky bottom-4 flex items-end gap-2 rounded-lg border border-input bg-card p-2 shadow-sm"
         >
           <textarea
             value={input}
@@ -129,25 +130,25 @@ function AskPage() {
             rows={2}
             placeholder="e.g. Which classes run when I save an article?"
             aria-label="Your question"
-            className="flex-1 resize-none bg-transparent px-2 py-1 text-sm text-foreground outline-none placeholder:text-muted-foreground"
+            className="flex-1 resize-none bg-transparent px-2 py-1.5 text-sm text-foreground outline-none placeholder:text-muted-foreground"
           />
           {busy ? (
             <button
               type="button"
               onClick={stop}
               aria-label="Stop"
-              className="rounded-md bg-secondary p-2 text-secondary-foreground"
+              className="rounded-md bg-secondary p-2.5 text-secondary-foreground hover:bg-accent"
             >
-              <Square className="h-4 w-4" />
+              <Square className="h-4 w-4" aria-hidden="true" />
             </button>
           ) : (
             <button
               type="submit"
               aria-label="Ask"
               disabled={!input.trim()}
-              className="rounded-md bg-primary p-2 text-primary-foreground disabled:opacity-50"
+              className="rounded-md bg-primary p-2.5 text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
             >
-              <Send className="h-4 w-4" />
+              <Send className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
         </form>
