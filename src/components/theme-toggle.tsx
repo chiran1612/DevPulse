@@ -30,7 +30,14 @@ function readStoredPreference(): ThemePreference {
 function applyMetaContent(preference: ThemePreference) {
   const meta = getMetaTag();
   if (!meta) return;
+  const root = document.documentElement;
+  root.classList.add("theme-switching");
   meta.content = preference === "system" ? "light dark" : preference;
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+      root.classList.remove("theme-switching");
+    });
+  });
 }
 
 function writeStoredPreference(preference: ThemePreference) {

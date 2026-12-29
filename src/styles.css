@@ -621,9 +621,14 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 1.5rem;
+  gap: 1rem 1.5rem;
   flex-wrap: wrap;
   padding-block-end: 1.1rem;
+}
+
+.masthead > div {
+  flex: 1 1 20rem;
+  min-inline-size: 0;
 }
 
 .page-title {
@@ -1495,4 +1500,10 @@ input[type="checkbox"] {
     transition: none !important;
     animation: none !important;
   }
+}
+
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
 }
