@@ -3,6 +3,7 @@ import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import { useState } from "react";
 import { ArrowLeft, GitBranch, Send, Square } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export const Route = createFileRoute("/ask")({
   head: () => ({
@@ -58,12 +59,13 @@ function AskPage() {
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-anchor text-anchor-accent">
             <GitBranch className="h-4 w-4" aria-hidden="true" />
           </div>
-          <div>
+          <div className="flex-1">
             <h1 className="font-serif text-xl font-semibold text-foreground">Ask the Code Flow</h1>
             <p className="text-sm text-muted-foreground">
               Grounded answers from DevPulse’s frontend and Spring Boot architecture docs.
             </p>
           </div>
+          <ThemeToggle />
         </header>
 
         <main className="flex-1 space-y-5 pb-6">

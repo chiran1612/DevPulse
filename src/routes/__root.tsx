@@ -232,17 +232,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   // Close the preceding block or object.
 });
 
-// Define RootShell and the inputs used by this part of the application.
 function RootShell({ children }: { children: ReactNode }) {
-  // Begin the value returned by this function.
   return (
-    // Render html for this part of the workspace.
     <html lang="en">
-      {/* Render head for this part of the workspace. */}
       <head>
-        {/* Render HeadContent for this part of the workspace. */}
+        <meta name="color-scheme" content="light dark" />
+        <script
+          // Keep inline and synchronous to prevent a flash of the wrong color scheme before CSS paints.
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{var t=localStorage.getItem("color-scheme");if(t==="light"||t==="dark"){document.querySelector(\'meta[name="color-scheme"]\').content=t}}catch(e){}',
+          }}
+        />
         <HeadContent />
-        {/* Close the head element. */}
       </head>
       {/* Render body for this part of the workspace. */}
       <body>

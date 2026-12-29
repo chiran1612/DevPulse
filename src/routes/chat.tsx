@@ -4,6 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 import { ArrowLeft, Bot, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { apiOrigin } from "@/lib/spring-api";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export const Route = createFileRoute("/chat")({
   head: () => ({
@@ -154,13 +155,14 @@ function ChatPage() {
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-anchor text-anchor-accent">
             <Bot className="h-4 w-4" aria-hidden="true" />
           </div>
-          <div>
+          <div className="flex-1">
             <h1 className="font-serif text-xl font-semibold text-foreground">DevPulse AI Chat</h1>
             <p className="text-sm text-muted-foreground">
               Powered by Ollama (<code className="font-mono text-xs">llama3.2:3b</code>) running
               locally
             </p>
           </div>
+          <ThemeToggle />
         </header>
 
         <main className="flex-1 space-y-5 pb-6">

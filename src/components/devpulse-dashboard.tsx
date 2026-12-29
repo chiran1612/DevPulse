@@ -45,6 +45,7 @@ import {
 } from "@/lib/devpulse";
 import { api, springApi, type FeedPage, type WeeklyDigest } from "@/lib/spring-api";
 import { AccountForm } from "./devpulse-auth";
+import { AppearanceControl, ThemeToggle } from "./theme-toggle";
 
 export type View =
   | "For You"
@@ -497,6 +498,7 @@ export function Dashboard({ view = "For You" }: { view?: View }) {
               <span className="topic-dot" aria-hidden="true" />
               {state.live ? "Live workspace" : "Preview workspace"}
             </span>
+            <ThemeToggle />
             <IconButton
               icon={Bell}
               label="Notifications"
@@ -1377,6 +1379,14 @@ function SettingsPanel() {
 
   return (
     <div className="max-w-2xl">
+      <section className="py-6 border-b border-border">
+        <h2 className="font-serif text-xl font-semibold text-foreground">Appearance</h2>
+        <p className="page-subtitle mt-2">
+          Follow your device theme or pin light or dark mode on this browser.
+        </p>
+        <AppearanceControl />
+      </section>
+
       <section className="py-6 border-b border-border">
         <h2 className="font-serif text-xl font-semibold text-foreground">Content discovery</h2>
         <label className="flex items-center gap-3 mt-4 text-sm text-foreground cursor-pointer">

@@ -39,40 +39,226 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
-  /* Daylight technical reading room palette */
-  --background: #f5f7f9;
-  --sidebar-surface: #e7ecf0;
-  --card: #fcfdfe;
-  --secondary: #ebf0f4;
-  --accent: #e1e8ee;
-  --foreground: #13222e;
-  --muted-foreground: #4a5b6b;
+  /* Light tokens (Daylight technical reading room) */
+  --background-light: #f5f7f9;
+  --sidebar-surface-light: #e7ecf0;
+  --card-light: #fcfdfe;
+  --secondary-light: #ebf0f4;
+  --accent-light: #e1e8ee;
+  --foreground-light: #13222e;
+  --muted-foreground-light: #4a5b6b;
+  --primary-light: #0d5e6b;
+  --primary-foreground-light: #f6fbfc;
+  --primary-soft-light: #e3f0f2;
+  --border-light: #d4dce4;
+  --border-subtle-light: #e0e6ec;
+  --border-strong-light: #768697;
+  --destructive-light: #a32638;
+  --destructive-foreground-light: #fdf6f7;
+  --release-light: #1e4f8a;
+  --release-soft-light: #eaf1fa;
+  --security-light: #944d00;
+  --security-soft-light: #fbf1e4;
+  --github-light: #573680;
+  --github-soft-light: #f2ecf7;
+  --backdrop-light: rgb(15 47 62 / 0.52);
+  --shadow-modal-light: 0 24px 64px rgb(15 47 62 / 0.22);
+  --scrollbar-track-light: #eef2f5;
+  --scrollbar-thumb-light: #8d9cab;
 
-  /* Signature ink and Prussian-Petrol anchor */
-  --primary: #0d5e6b;
-  --primary-foreground: #f6fbfc;
-  --primary-soft: #e3f0f2;
+  /* Dark tokens (Twilight Prussian blueprint) */
+  --background-dark: #0c151d;
+  --sidebar-surface-dark: #091118;
+  --card-dark: #111c26;
+  --secondary-dark: #172531;
+  --accent-dark: #1d2e3d;
+  --foreground-dark: #e7eff4;
+  --muted-foreground-dark: #9db0c0;
+  --primary-dark: #63c7d3;
+  --primary-foreground-dark: #072229;
+  --primary-soft-dark: #123039;
+  --border-dark: #233443;
+  --border-subtle-dark: #1b2a37;
+  --border-strong-dark: #60778a;
+  --destructive-dark: #f0808f;
+  --destructive-foreground-dark: #2a090f;
+  --release-dark: #83b4eb;
+  --release-soft-dark: #162940;
+  --security-dark: #efb15e;
+  --security-soft-dark: #2e2212;
+  --github-dark: #c1a7ec;
+  --github-soft-dark: #241b35;
+  --backdrop-dark: rgb(4 10 15 / 0.72);
+  --shadow-modal-dark: 0 24px 64px rgb(0 0 0 / 0.55);
+  --scrollbar-track-dark: #0c151d;
+  --scrollbar-thumb-dark: #4f6477;
+
+  /* Active tokens default to light for browsers without light-dark() support */
+  --background: var(--background-light);
+  --sidebar-surface: var(--sidebar-surface-light);
+  --card: var(--card-light);
+  --secondary: var(--secondary-light);
+  --accent: var(--accent-light);
+  --foreground: var(--foreground-light);
+  --muted-foreground: var(--muted-foreground-light);
+  --primary: var(--primary-light);
+  --primary-foreground: var(--primary-foreground-light);
+  --primary-soft: var(--primary-soft-light);
+  --border: var(--border-light);
+  --border-subtle: var(--border-subtle-light);
+  --border-strong: var(--border-strong-light);
+  --destructive: var(--destructive-light);
+  --destructive-foreground: var(--destructive-foreground-light);
+  --release: var(--release-light);
+  --release-soft: var(--release-soft-light);
+  --security: var(--security-light);
+  --security-soft: var(--security-soft-light);
+  --github: var(--github-light);
+  --github-soft: var(--github-soft-light);
+  --backdrop: var(--backdrop-light);
+  --shadow-modal: var(--shadow-modal-light);
+  --scrollbar-track: var(--scrollbar-track-light);
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+
+  /* Signature Prussian-Petrol anchor (consistent across both themes) */
   --anchor: #0f2f3e;
   --anchor-foreground: #f4f8fa;
   --anchor-muted: #c2d6df;
   --anchor-accent: #7fd4dd;
 
-  /* Structural dividers vs high-contrast control borders (3:1+ on folio paper) */
-  --border: #d4dce4;
-  --border-subtle: #e0e6ec;
-  --border-strong: #768697;
+  /* Fallback for browsers without light-dark() support */
+  @media (prefers-color-scheme: dark) {
+    --background: var(--background-dark);
+    --sidebar-surface: var(--sidebar-surface-dark);
+    --card: var(--card-dark);
+    --secondary: var(--secondary-dark);
+    --accent: var(--accent-dark);
+    --foreground: var(--foreground-dark);
+    --muted-foreground: var(--muted-foreground-dark);
+    --primary: var(--primary-dark);
+    --primary-foreground: var(--primary-foreground-dark);
+    --primary-soft: var(--primary-soft-dark);
+    --border: var(--border-dark);
+    --border-subtle: var(--border-subtle-dark);
+    --border-strong: var(--border-strong-dark);
+    --destructive: var(--destructive-dark);
+    --destructive-foreground: var(--destructive-foreground-dark);
+    --release: var(--release-dark);
+    --release-soft: var(--release-soft-dark);
+    --security: var(--security-dark);
+    --security-soft: var(--security-soft-dark);
+    --github: var(--github-dark);
+    --github-soft: var(--github-soft-dark);
+    --backdrop: var(--backdrop-dark);
+    --shadow-modal: var(--shadow-modal-dark);
+    --scrollbar-track: var(--scrollbar-track-dark);
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+  }
 
-  /* Semantic categories (all WCAG AA+ on light paper and tinted pills) */
-  --destructive: #a32638;
-  --destructive-foreground: #fdf6f7;
-  --release: #1e4f8a;
-  --release-soft: #eaf1fa;
-  --security: #944d00;
-  --security-soft: #fbf1e4;
-  --github: #573680;
-  --github-soft: #f2ecf7;
+  /* Map <meta name="color-scheme"> override back onto CSS color-scheme */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Dynamic light-dark() resolution (follows manual override and system preference) */
+  @supports (color: light-dark(white, black)) {
+    --background: light-dark(var(--background-light), var(--background-dark));
+    --sidebar-surface: light-dark(var(--sidebar-surface-light), var(--sidebar-surface-dark));
+    --card: light-dark(var(--card-light), var(--card-dark));
+    --secondary: light-dark(var(--secondary-light), var(--secondary-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --foreground: light-dark(var(--foreground-light), var(--foreground-dark));
+    --muted-foreground: light-dark(var(--muted-foreground-light), var(--muted-foreground-dark));
+    --primary: light-dark(var(--primary-light), var(--primary-dark));
+    --primary-foreground: light-dark(
+      var(--primary-foreground-light),
+      var(--primary-foreground-dark)
+    );
+    --primary-soft: light-dark(var(--primary-soft-light), var(--primary-soft-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --destructive: light-dark(var(--destructive-light), var(--destructive-dark));
+    --destructive-foreground: light-dark(
+      var(--destructive-foreground-light),
+      var(--destructive-foreground-dark)
+    );
+    --release: light-dark(var(--release-light), var(--release-dark));
+    --release-soft: light-dark(var(--release-soft-light), var(--release-soft-dark));
+    --security: light-dark(var(--security-light), var(--security-dark));
+    --security-soft: light-dark(var(--security-soft-light), var(--security-soft-dark));
+    --github: light-dark(var(--github-light), var(--github-dark));
+    --github-soft: light-dark(var(--github-soft-light), var(--github-soft-dark));
+    --backdrop: light-dark(var(--backdrop-light), var(--backdrop-dark));
+    --shadow-modal: light-dark(var(--shadow-modal-light), var(--shadow-modal-dark));
+    --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+  }
+
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* CSS-only icon visibility so the theme button never flashes the wrong icon */
+.theme-toggle .icon-sun {
+  display: none;
+}
+.theme-toggle .icon-moon {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .icon-sun {
+    display: inline-flex;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .icon-moon {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .icon-sun {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .icon-moon {
+  display: none;
+}
+
+.appearance-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+}
+
+.appearance-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 2.35rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.appearance-option:hover {
+  border-color: var(--border-strong);
+  color: var(--foreground);
+}
+
+.appearance-option[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
 }
 
 @layer base {
@@ -1019,7 +1205,7 @@ dialog.dp-modal {
   color: var(--foreground);
   inline-size: min(38rem, calc(100dvw - 2rem));
   max-block-size: min(90dvh, 48rem);
-  box-shadow: 0 24px 64px rgb(15 47 62 / 0.22);
+  box-shadow: var(--shadow-modal);
   margin: auto;
   overflow: auto;
 }
@@ -1029,7 +1215,7 @@ dialog.dp-modal:modal {
 }
 
 dialog.dp-modal::backdrop {
-  background: rgb(15 47 62 / 0.52);
+  background: var(--backdrop);
   backdrop-filter: blur(2px);
   overflow: hidden;
   overscroll-behavior: contain;
