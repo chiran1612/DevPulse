@@ -70,12 +70,25 @@ export async function generateArticleAnalysis(
   } catch (error) {
     if (error instanceof GatewayError) {
       // Log the gateway detail for debugging; the reader only sees a safe message.
-      console.error("Article analysis failed", error.code, error.httpStatus, error.ids);
-      if (error.code === "rate_limited" || error.httpStatus === 429)
+      const gatewayError = error as GatewayError & {
+        code: string;
+        httpStatus: number;
+        ids: unknown;
+      };
+      console.error(
+        "Article analysis failed",
+        gatewayError.code,
+        gatewayError.httpStatus,
+        gatewayError.ids,
+      );
+      if (gatewayError.code === "rate_limited" || gatewayError.httpStatus === 429)
         return { error: "Too many requests. Wait a moment and try again." };
-      if (error.code === "payment_required" || error.httpStatus === 402)
+      if (gatewayError.code === "payment_required" || gatewayError.httpStatus === 402)
         return { error: "AI credits are used up for this workspace." };
-      if (error.code === "configuration_error" || error.code === "authentication_error")
+      if (
+        gatewayError.code === "configuration_error" ||
+        gatewayError.code === "authentication_error"
+      )
         return { error: "AI analysis is not configured on this server." };
     } else {
       console.error("Article analysis failed", error);
