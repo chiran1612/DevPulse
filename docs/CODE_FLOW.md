@@ -621,6 +621,6 @@ _All route files live in `src/routes/`. All components live in `src/components/`
 
 _See [design.md](design.md) for architecture decisions, [security.md](security.md) for the full security model, and [INTEGRATION.md](INTEGRATION.md) for running both tiers together._
 
-## AI analysis in preview mode
+## AI article analysis
 
-With no Spring API configured, `ArticleAnalysis` (`src/components/article-analysis.tsx`) calls the `analyseArticle` server function in `src/lib/ai/article-analysis.functions.ts`, which runs `generateArticleAnalysis` in `src/lib/ai/article-analysis.server.ts` through the Lovable AI Gateway. In live mode it calls Spring `POST /content/{id}/analysis` (`ContentController` -> `ArticleAnalysisService`) instead.
+`ArticleAnalysis` (`src/components/article-analysis.tsx`) is UI-only and runs only in live mode. Clicking **Analyse with AI** calls `POST /api/v1/content/{id}/analysis` (`springApi.analyseArticle` -> `ContentController` -> `ArticleAnalysisService`), which loads the stored article preview and reader preferences and calls the backend's shared Ollama-backed `ChatClient` (`ChatClientConfig`). With no Spring API configured, it displays `"AI analysis requires a live backend."`.

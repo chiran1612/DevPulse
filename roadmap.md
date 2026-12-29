@@ -13,4 +13,4 @@
 - [ ] Docker execution verification — Docker is unavailable in this sandbox; configuration and Java packaging were checked separately.
 - [x] AI "Ask the Code Flow" page grounded in the documented flow
 
-- [x] AI analysis ("Why this matters") works in preview mode without the Spring service
+- [x] AI article analysis runs solely in Spring Boot via the shared Ollama `ChatClient` (frontend is UI-only for this feature)

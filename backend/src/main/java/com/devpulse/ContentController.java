@@ -10,8 +10,6 @@ import org.springframework.security.core.Authentication;
 // Import org.springframework.web.bind.annotation.* for use in this class.
 import org.springframework.web.bind.annotation.*;
 
-import jakarta.servlet.http.HttpServletResponse;
-
 /**
  * Read/write API for feed, search, saved items, history, and content details.
  * Spring Security supplies the principal UUID; clients never choose the owner of a bookmark.
@@ -134,25 +132,10 @@ public class ContentController {
 
   // POST /api/v1/content/{id}/analysis: the URL identifies the article, and Spring Security
   // supplies the reader's UUID from the authenticated session.
- @PostMapping("/content/{id}/analysis")
-ArticleAnalysis analyse(
-    Authentication auth,
-    @PathVariable UUID id,
-    // The gateway can assign a tracking ID if the caller has none.
-    @RequestHeader(value = ArticleAnalysisService.RUN_ID_HEADER,
-                   required = false) String runId,
-    HttpServletResponse response
-) {
-    UUID userId = (UUID) auth.getPrincipal();
-
-    return analysisService.analyse(
-        userId,
-        id,
-        runId,
-        // The service calls this function with the tracking ID even if generation fails.
-        resultId -> response.setHeader(ArticleAnalysisService.RUN_ID_HEADER, resultId)
-    );
-}
+  @PostMapping("/content/{id}/analysis")
+  ArticleAnalysis analyse(Authentication auth, @PathVariable UUID id) {
+    return analysisService.analyse((UUID) auth.getPrincipal(), id);
+  }
   // Map POST requests /content/{id}/save.
   @PostMapping("/content/{id}/save")
   // Continue the surrounding expression with `void save(Authentication a, @PathVariable UUID id) {`.
