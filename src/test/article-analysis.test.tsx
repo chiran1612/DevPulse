@@ -12,14 +12,7 @@ const state = {
     email: string;
     roles: string[];
   } | null,
-  topics: ["Java"],
-  preferences: { experience: "Intermediate" },
 };
-
-// Stands in for the preview-mode server function so no real AI call is made in tests.
-const previewAnalysis = vi.hoisted(() => vi.fn());
-vi.mock("@tanstack/react-start", () => ({ useServerFn: () => previewAnalysis }));
-vi.mock("@/lib/ai/article-analysis.functions", () => ({ analyseArticle: {} }));
 
 vi.mock("@/lib/spring-api", async () => {
   const actual = await vi.importActual<typeof import("@/lib/spring-api")>("@/lib/spring-api");
@@ -89,38 +82,15 @@ it("allows a manual retry and displays ApiFailure messages", async () => {
   );
 });
 
-it("analyses a sample article in preview mode without calling Spring", async () => {
+it("requires a live backend when not in live mode", () => {
   state.live = false;
   state.account = null;
-  previewAnalysis.mockResolvedValue({
-    analysis: {
-      summary: "Preview summary.",
-      keyConcepts: ["Migration"],
-      whyItMatters: "It touches your Spring Boot stack.",
-      whatToLearnNext: "Read the migration guide.",
-    },
-  });
-  const article = openArticle();
-  expect(await screen.findByText("Preview summary.")).toBeVisible();
-  expect(previewAnalysis).toHaveBeenCalledTimes(1);
-  expect(previewAnalysis.mock.calls[0]?.[0]).toEqual({
-    data: {
-      title: article.title,
-      description: article.description,
-      tags: article.tags,
-      topics: ["Java"],
-      experience: "Intermediate",
-    },
-  });
-  expect(springApi.analyseArticle).not.toHaveBeenCalled();
-});
-
-it("shows the server's message when preview analysis fails", async () => {
-  state.live = false;
-  state.account = null;
-  previewAnalysis.mockResolvedValue({ error: "AI credits are used up for this workspace." });
-  openArticle();
-  expect(await screen.findByRole("alert")).toHaveTextContent(
-    "AI credits are used up for this workspace.",
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <ArticleAnalysis article={sampleContent[0]!} />
+    </QueryClientProvider>,
   );
+  expect(screen.getByText("AI analysis requires a live backend.")).toBeVisible();
+  expect(screen.queryByRole("button", { name: "Analyse with AI" })).not.toBeInTheDocument();
+  expect(springApi.analyseArticle).not.toHaveBeenCalled();
 });
