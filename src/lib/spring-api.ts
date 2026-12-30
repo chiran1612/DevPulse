@@ -40,17 +40,23 @@ export async function api<T>(
   // Fetch a fresh token before every mutation, including login/register. Spring validates the echoed header.
   // Check the following condition before continuing.
   if (method !== "GET") {
-    // Send and accept the HttpOnly session cookies without reading them in JavaScript.
-    const response = await fetch(`${apiOrigin}/api/v1/auth/csrf`, {
-      credentials: "include",
-      ...(signal ? { signal } : {}),
-    });
+    let csrfResponse: Response;
+    try {
+      // Send and accept the HttpOnly session cookies without reading them in JavaScript.
+      csrfResponse = await fetch(`${apiOrigin}/api/v1/auth/csrf`, {
+        credentials: "include",
+        ...(signal ? { signal } : {}),
+      });
+    } catch (e) {
+      if (signal?.aborted || (e instanceof Error && e.name === "AbortError")) throw e;
+      throw new ApiFailure(503, "Cannot reach the DevPulse service. Please try again.");
+    }
     // Check the following condition before continuing.
-    if (!response.ok)
+    if (!csrfResponse.ok)
       // Stop this operation with the specified validation or service error.
-      throw new ApiFailure(response.status, "Unable to establish a secure request.");
+      throw new ApiFailure(csrfResponse.status, "Unable to establish a secure request.");
     // Assign the computed value to csrf for use in the following steps.
-    csrf = ((await response.json()) as { token: string }).token;
+    csrf = ((await csrfResponse.json()) as { token: string }).token;
     // Close the preceding block or object.
   }
   // Calculate or store response for the following steps.

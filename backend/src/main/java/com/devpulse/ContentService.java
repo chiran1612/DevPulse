@@ -12,14 +12,18 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Builds API DTOs and personalized lists from stored real content. Persistence is delegated
- * to ContentJdbcRepository (backed by Spring Data JPA and Specifications); Java handles
- * scoring, sorting, and pagination. Bookmark/history associations are scoped by user UUID.
+ * Builds API DTOs and personalized lists from stored real content. Persistence
+ * is delegated
+ * to ContentJdbcRepository (backed by Spring Data JPA and Specifications); Java
+ * handles
+ * scoring, sorting, and pagination. Bookmark/history associations are scoped by
+ * user UUID.
  */
 @Service
 public class ContentService {
 
-  // API response shape, separate from entities; demo is false for imported real content.
+  // API response shape, separate from entities; demo is false for imported real
+  // content.
   public record Item(
       UUID id,
       String title,
@@ -56,7 +60,8 @@ public class ContentService {
     this.relevance = relevance;
   }
 
-  // Filter via JPA Specification -> load up to 1000 candidates -> score -> sort -> slice.
+  // Filter via JPA Specification -> load up to 1000 candidates -> score -> sort
+  // -> slice.
   public Page feed(
       UUID user,
       String search,
@@ -79,12 +84,15 @@ public class ContentService {
     var related = preferences.related(p.technologies());
     var candidates = contentRepo.findFeedCandidates(
         user, search, category, source, importantOnly, saved, history, since);
-    if (candidates.isEmpty()) return new Page(List.of(), page, size, 0);
-    // Score all candidates before pagination, but fetch their tags in one database round trip.
+    if (candidates.isEmpty())
+      return new Page(List.of(), page, size, 0);
+    // Score all candidates before pagination, but fetch their tags in one database
+    // round trip.
     var tags = contentRepo.findTagsByContentIds(candidates.stream().map(c -> c.id).toList());
     var scored = new ArrayList<Ranked>();
     var now = Instant.now();
-    // Saved/history views bypass relevance exclusion so preference changes do not hide chosen items.
+    // Saved/history views bypass relevance exclusion so preference changes do not
+    // hide chosen items.
     for (var row : candidates) {
       var item = rank(row, tags.getOrDefault(row.id, List.of()), p, related, now);
       if (saved || history || item.relevance() >= 0) {
@@ -104,7 +112,8 @@ public class ContentService {
     // Use long multiplication before clamping to avoid page*size integer overflow.
     int start = (int) Math.min((long) page * size, scored.size());
     var visible = scored.subList(start, Math.min(start + size, scored.size()));
-    if (visible.isEmpty()) return new Page(List.of(), page, size, scored.size());
+    if (visible.isEmpty())
+      return new Page(List.of(), page, size, scored.size());
     return new Page(enrich(visible, contentRepo.findSourceNames(), p), page, size, scored.size());
   }
 
@@ -125,7 +134,8 @@ public class ContentService {
     return new Ranked(c, tags, score);
   }
 
-  // Repository and release details do not affect ranking. Load each only for the selected page.
+  // Repository and release details do not affect ranking. Load each only for the
+  // selected page.
   private List<Item> enrich(
       List<Ranked> page, Map<Long, String> sourceNames, PreferenceService.Preferences p) {
     var ids = page.stream().map(r -> r.article().id).toList();
@@ -191,7 +201,8 @@ public class ContentService {
         .orElseThrow(() -> new ApiError.Failure(HttpStatus.NOT_FOUND, "Article not found."));
   }
 
-  // Check the article exists, then insert idempotently using the unique user/content pair.
+  // Check the article exists, then insert idempotently using the unique
+  // user/content pair.
   @Transactional
   public void save(UUID user, UUID id) {
     detail(user, id);
