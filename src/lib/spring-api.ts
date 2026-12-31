@@ -177,6 +177,7 @@ export const springApi = {
   // Define the detail field, callback, or option in this contract.
   detail: (id: string) => api<ContentItem>(`/content/${id}`),
   // GET /api/v1/content/{id}/analysis returns 204 when no saved analysis exists yet.
+  // api() returns undefined for 204. Convert it to null so React Query treats the lookup as successful.
   getArticleAnalysis: async (id: string, signal?: AbortSignal) =>
     (await api<ArticleAnalysisResult | undefined>(
       `/content/${id}/analysis`,

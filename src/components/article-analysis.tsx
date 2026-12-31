@@ -29,6 +29,7 @@ export function ArticleAnalysis({ article }: { article: ContentItem }) {
   const queryClient = useQueryClient();
   const abortRef = useRef<AbortController | null>(null);
   const [announcement, setAnnouncement] = useState("");
+  // Readers can have different analyses of the same article, so cache by both IDs.
   const queryKey = ["article-analysis", account?.id, article.id] as const;
 
   useEffect(() => {
@@ -40,7 +41,9 @@ export function ArticleAnalysis({ article }: { article: ContentItem }) {
   const savedQuery = useQuery({
     queryKey,
     queryFn: ({ signal }) => springApi.getArticleAnalysis(article.id, signal),
+    // Check for a saved analysis only when the reader is signed in and the backend is live.
     enabled: live && !!account,
+    // A failed lookup leaves us unsure whether an analysis exists. "Try again" repeats the GET.
     retry: false,
     staleTime: 0,
     refetchOnWindowFocus: false,
