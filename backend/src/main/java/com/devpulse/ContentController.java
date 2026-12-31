@@ -5,6 +5,7 @@ package com.devpulse;
 import java.time.Instant;
 // Import java.util.* for use in this class.
 import java.util.*;
+import org.springframework.http.ResponseEntity;
 // Import org.springframework.security.core.Authentication for use in this class.
 import org.springframework.security.core.Authentication;
 // Import org.springframework.web.bind.annotation.* for use in this class.
@@ -130,11 +131,21 @@ public class ContentController {
   // Close the preceding block or object.
   }
 
-  // POST /api/v1/content/{id}/analysis: the URL identifies the article, and Spring Security
-  // supplies the reader's UUID from the authenticated session.
+  // GET /api/v1/content/{id}/analysis: return the reader's saved analysis, or 204 when none exists.
+  @GetMapping("/content/{id}/analysis")
+  ResponseEntity<ArticleAnalysis.Saved> savedAnalysis(Authentication auth, @PathVariable UUID id) {
+    return analysisService.find((UUID) auth.getPrincipal(), id)
+        .map(ResponseEntity::ok)
+        .orElseGet(() -> ResponseEntity.noContent().build());
+  }
+
+  // POST /api/v1/content/{id}/analysis: reuse the saved row unless regenerate=true requests a fresh Ollama run.
   @PostMapping("/content/{id}/analysis")
-  ArticleAnalysis analyse(Authentication auth, @PathVariable UUID id) {
-    return analysisService.analyse((UUID) auth.getPrincipal(), id);
+  ArticleAnalysis.Saved analyse(
+      Authentication auth,
+      @PathVariable UUID id,
+      @RequestParam(defaultValue = "false") boolean regenerate) {
+    return analysisService.analyse((UUID) auth.getPrincipal(), id, regenerate);
   }
   // Map POST requests /content/{id}/save.
   @PostMapping("/content/{id}/save")

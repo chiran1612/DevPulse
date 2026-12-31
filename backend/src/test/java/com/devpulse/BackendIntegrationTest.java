@@ -52,6 +52,10 @@ public class BackendIntegrationTest {
   @Autowired
   ContentService content;
   @Autowired
+  ArticleAnalysisRepository articleAnalyses;
+  @Autowired
+  ArticleAnalysisService articleAnalysisService;
+  @Autowired
   IngestionService ingestion;
   @Autowired
   PasswordEncoder encoder;
@@ -130,6 +134,62 @@ public class BackendIntegrationTest {
     assertEquals(List.of(), content.savedIds(a));
     content.viewed(a, id);
     assertEquals(List.of(id), content.historyIds(a));
+  }
+
+  @Test
+  void savedArticleAnalysisPersistsUpsertsAndIsolatesOwners() {
+    UUID a = auth.register("analysis-a-" + UUID.randomUUID() + "@example.test", "test-password-123"),
+        b = auth.register("analysis-b-" + UUID.randomUUID() + "@example.test", "test-password-123");
+    preferences.put(a,
+        new PreferenceService.Preferences(
+            List.of("Java"), List.of(), "Intermediate", "strict", List.of()));
+    Long source = contentSources.findByName("DEV.to Java").orElseThrow().id;
+    String suffix = UUID.randomUUID().toString();
+    var raw = new IngestionService.Raw(
+        "Analysis persistence " + suffix,
+        "PostgreSQL JSONB round trip test",
+        "https://example.test/analysis/" + suffix,
+        Instant.now(),
+        "Tutorial",
+        null,
+        false,
+        Map.of(),
+        null);
+    var tx = new TransactionTemplate(manager);
+    assertEquals(true, tx.execute(s -> ingestion.persist(source, "Java", raw)));
+    var id = content.feed(a, suffix, null, null, false, "latest", 0, 20, false, false, null)
+        .items().getFirst().id();
+
+    assertTrue(articleAnalysisService.find(a, id).isEmpty());
+    assertThrows(ApiError.Failure.class, () -> articleAnalysisService.find(a, UUID.randomUUID()));
+
+    // First write succeeds; concurrent/repeat non-regenerate insert keeps the original saved row.
+    assertEquals(1, articleAnalyses.insertIgnoreConflict(
+        a, id, "First summary.", "[\"Java\",\"PostgreSQL\"]", "First why.", "First next."));
+    assertEquals(0, articleAnalyses.insertIgnoreConflict(
+        a, id, "Ignored summary.", "[\"Other\"]", "Ignored why.", "Ignored next."));
+
+    var savedA = articleAnalysisService.find(a, id).orElseThrow();
+    assertEquals("First summary.", savedA.summary());
+    assertEquals(List.of("Java", "PostgreSQL"), savedA.keyConcepts());
+    assertNotNull(savedA.generatedAt());
+    assertTrue(articleAnalysisService.find(b, id).isEmpty());
+
+    // Another reader's row does not overwrite reader A's saved analysis.
+    assertEquals(1, articleAnalyses.upsert(
+        b, id, "Reader B summary.", "[\"React\"]", "Reader B why.", "Reader B next."));
+    assertEquals("First summary.", articleAnalysisService.find(a, id).orElseThrow().summary());
+    assertEquals("Reader B summary.", articleAnalysisService.find(b, id).orElseThrow().summary());
+
+    // Regenerate upsert replaces reader A's row atomically.
+    assertEquals(1, articleAnalyses.upsert(
+        a, id, "Updated summary.", "[\"Spring Boot\",\"JSONB\"]", "Updated why.", "Updated next."));
+    var updatedA = articleAnalysisService.find(a, id).orElseThrow();
+    assertEquals("Updated summary.", updatedA.summary());
+    assertEquals(List.of("Spring Boot", "JSONB"), updatedA.keyConcepts());
+    assertEquals("Updated why.", updatedA.whyItMatters());
+    assertEquals("Updated next.", updatedA.whatToLearnNext());
+    assertFalse(updatedA.generatedAt().isBefore(savedA.generatedAt()));
   }
 
   @Test

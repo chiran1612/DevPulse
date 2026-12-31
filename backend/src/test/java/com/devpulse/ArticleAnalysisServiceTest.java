@@ -2,6 +2,7 @@ package com.devpulse;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -12,6 +13,7 @@ import java.net.SocketTimeoutException;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -41,6 +43,7 @@ public class ArticleAnalysisServiceTest {
   private ObjectMapper mapper;
   private ContentService content;
   private PreferenceService preferences;
+  private ArticleAnalysisRepository analyses;
   private ChatClient chatClient;
   private ChatClient.ChatClientRequestSpec requestSpec;
   private ChatClient.CallResponseSpec callSpec;
@@ -48,8 +51,10 @@ public class ArticleAnalysisServiceTest {
 
   private UUID userId;
   private UUID articleId;
+  private UserContentId analysisKey;
   private PreferenceService.Preferences reader;
   private ContentService.Item article;
+  private Instant savedAt;
 
   @BeforeEach
   void setUp() {
@@ -58,6 +63,7 @@ public class ArticleAnalysisServiceTest {
     mapper = new ObjectMapper();
     content = mock(ContentService.class);
     preferences = mock(PreferenceService.class);
+    analyses = mock(ArticleAnalysisRepository.class);
     chatClient = mock(ChatClient.class);
     requestSpec = mock(ChatClient.ChatClientRequestSpec.class, RETURNS_SELF);
     callSpec = mock(ChatClient.CallResponseSpec.class);
@@ -65,10 +71,12 @@ public class ArticleAnalysisServiceTest {
     when(chatClient.prompt()).thenReturn(requestSpec);
     when(requestSpec.call()).thenReturn(callSpec);
 
-    service = new ArticleAnalysisService(content, preferences, chatClient, mapper, validator);
+    service = new ArticleAnalysisService(content, preferences, analyses, chatClient, mapper, validator);
 
     userId = UUID.randomUUID();
     articleId = UUID.randomUUID();
+    analysisKey = new UserContentId(userId, articleId);
+    savedAt = Instant.parse("2026-12-30T17:00:00Z");
     reader = new PreferenceService.Preferences(
         List.of("Java", "Spring Boot"),
         List.of("Spring Boot"),
@@ -93,6 +101,7 @@ public class ArticleAnalysisServiceTest {
 
     when(preferences.get(userId)).thenReturn(reader);
     when(content.detail(articleId, reader)).thenReturn(article);
+    when(analyses.findById(analysisKey)).thenReturn(Optional.empty());
   }
 
   @AfterEach
@@ -109,6 +118,54 @@ public class ArticleAnalysisServiceTest {
     return new ChatResponse(List.of(generation), responseMetadata);
   }
 
+  private void stubInsertThenReturnSaved(
+      String summary, List<String> concepts, String why, String next, Instant timestamp) {
+    when(analyses.findById(analysisKey))
+        .thenReturn(Optional.empty())
+        .thenReturn(Optional.of(new ArticleAnalysisEntity(
+            userId, articleId, summary, concepts, why, next, timestamp)));
+  }
+
+  @Test
+  void returnsSavedAnalysisWithoutCallingOllama() {
+    var existing = new ArticleAnalysisEntity(
+        userId,
+        articleId,
+        "Saved summary.",
+        List.of("Java"),
+        "Saved relevance.",
+        "Saved next step.",
+        savedAt);
+    when(analyses.findById(analysisKey)).thenReturn(Optional.of(existing));
+
+    var found = service.find(userId, articleId).orElseThrow();
+    assertEquals("Saved summary.", found.summary());
+    assertEquals(List.of("Java"), found.keyConcepts());
+    assertEquals(savedAt, found.generatedAt());
+
+    var reused = service.analyse(userId, articleId, false);
+    assertEquals("Saved summary.", reused.summary());
+    assertEquals(savedAt, reused.generatedAt());
+
+    verify(content, never()).ensureExists(any());
+    verify(preferences, never()).get(any());
+    verify(content, never()).detail(any(), any(PreferenceService.Preferences.class));
+    verify(chatClient, never()).prompt();
+    verify(analyses, never()).insertIgnoreConflict(any(), any(), any(), any(), any(), any());
+    verify(analyses, never()).upsert(any(), any(), any(), any(), any(), any());
+  }
+
+  @Test
+  void findChecksArticleExistenceWhenNoSavedRowExists() {
+    assertTrue(service.find(userId, articleId).isEmpty());
+    verify(content).ensureExists(articleId);
+
+    doThrow(new ApiError.Failure(HttpStatus.NOT_FOUND, "Article not found."))
+        .when(content).ensureExists(articleId);
+    var missing = assertThrows(ApiError.Failure.class, () -> service.find(userId, articleId));
+    assertEquals(HttpStatus.NOT_FOUND, missing.status);
+  }
+
   @Test
   void returnsValidatedAnalysisAndReusesPreferences() {
     when(callSpec.chatResponse()).thenReturn(chatResponse("""
@@ -118,6 +175,12 @@ public class ArticleAnalysisServiceTest {
           "whyItMatters": "  Your Java services may need updates.  ",
           "whatToLearnNext": "  Run tests before and after upgrading.  "
         }""", "stop"));
+    stubInsertThenReturnSaved(
+        "Review the upgrade notes.",
+        List.of("Compatibility", "Spring Boot"),
+        "Your Java services may need updates.",
+        "Run tests before and after upgrading.",
+        savedAt);
 
     var result = service.analyse(userId, articleId);
 
@@ -125,6 +188,7 @@ public class ArticleAnalysisServiceTest {
     assertEquals(List.of("Compatibility", "Spring Boot"), result.keyConcepts());
     assertEquals("Your Java services may need updates.", result.whyItMatters());
     assertEquals("Run tests before and after upgrading.", result.whatToLearnNext());
+    assertEquals(savedAt, result.generatedAt());
 
     ArgumentCaptor<String> systemCaptor = ArgumentCaptor.forClass(String.class);
     ArgumentCaptor<String> userCaptor = ArgumentCaptor.forClass(String.class);
@@ -149,9 +213,57 @@ public class ArticleAnalysisServiceTest {
     assertTrue(input.path("url").isMissingNode());
     assertTrue(input.path("id").isMissingNode());
 
+    verify(analyses).insertIgnoreConflict(
+        userId,
+        articleId,
+        "Review the upgrade notes.",
+        "[\"Compatibility\",\"Spring Boot\"]",
+        "Your Java services may need updates.",
+        "Run tests before and after upgrading.");
+    verify(analyses, never()).upsert(any(), any(), any(), any(), any(), any());
     verify(preferences, times(1)).get(userId);
     verify(content, times(1)).detail(articleId, reader);
     verify(content, never()).detail(userId, articleId);
+  }
+
+  @Test
+  void regenerateCallsOllamaAndUpsertsFreshResult() {
+    Instant freshAt = savedAt.plusSeconds(900);
+    var oldEntity = new ArticleAnalysisEntity(
+        userId, articleId, "Old summary.", List.of("Old"), "Old why.", "Old next.", savedAt);
+    var newEntity = new ArticleAnalysisEntity(
+        userId, articleId, "Fresh summary.", List.of("New"), "Fresh why.", "Fresh next.", freshAt);
+    when(analyses.findById(analysisKey)).thenReturn(Optional.of(newEntity));
+    when(callSpec.chatResponse()).thenReturn(chatResponse("""
+        {
+          "summary": "Fresh summary.",
+          "keyConcepts": ["New"],
+          "whyItMatters": "Fresh why.",
+          "whatToLearnNext": "Fresh next."
+        }""", "stop"));
+
+    // Sanity check that an existing row does not block regenerate.
+    assertNotEquals(oldEntity.summary, newEntity.summary);
+    var result = service.analyse(userId, articleId, true);
+
+    assertEquals("Fresh summary.", result.summary());
+    assertEquals(List.of("New"), result.keyConcepts());
+    assertEquals(freshAt, result.generatedAt());
+    verify(chatClient).prompt();
+    verify(analyses).upsert(
+        userId, articleId, "Fresh summary.", "[\"New\"]", "Fresh why.", "Fresh next.");
+    verify(analyses, never()).insertIgnoreConflict(any(), any(), any(), any(), any(), any());
+  }
+
+  @Test
+  void failedRegenerationDoesNotOverwriteSavedAnalysis() {
+    when(callSpec.chatResponse()).thenThrow(new IllegalStateException("Ollama down"));
+
+    var failure = assertThrows(ApiError.Failure.class, () -> service.analyse(userId, articleId, true));
+    assertEquals(HttpStatus.BAD_GATEWAY, failure.status);
+    assertEquals("Could not analyse this article. Please try again.", failure.getMessage());
+    verify(analyses, never()).upsert(any(), any(), any(), any(), any(), any());
+    verify(analyses, never()).insertIgnoreConflict(any(), any(), any(), any(), any(), any());
   }
 
   @Test
@@ -190,6 +302,7 @@ public class ArticleAnalysisServiceTest {
           "whyItMatters": "Matters.",
           "whatToLearnNext": "Next."
         }""", "stop"));
+    stubInsertThenReturnSaved("Summary.", List.of("Java"), "Matters.", "Next.", savedAt);
 
     service.analyse(userId, articleId);
 
@@ -271,25 +384,45 @@ public class ArticleAnalysisServiceTest {
   }
 
   @Test
-  void controllerReturnsAnalysisAndPropagatesFailures() throws Exception {
+  void controllerReturnsSavedAnalysisNoContentAndPropagatesFailures() throws Exception {
     var analysisService = mock(ArticleAnalysisService.class);
     var mvc = MockMvcBuilders
         .standaloneSetup(new ContentController(content, analysisService))
         .setControllerAdvice(new ApiError())
         .build();
     var auth = new UsernamePasswordAuthenticationToken(userId, null, List.of());
+    var saved = new ArticleAnalysis.Saved("Summary", List.of("Java"), "Matters", "Next", savedAt);
 
-    when(analysisService.analyse(userId, articleId))
-        .thenReturn(new ArticleAnalysis("Summary", List.of("Java"), "Matters", "Next"));
-
-    mvc.perform(post("/api/v1/content/" + articleId + "/analysis").principal(auth))
+    when(analysisService.find(userId, articleId)).thenReturn(Optional.of(saved));
+    mvc.perform(get("/api/v1/content/" + articleId + "/analysis").principal(auth))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.summary").value("Summary"))
         .andExpect(jsonPath("$.keyConcepts[0]").value("Java"))
         .andExpect(jsonPath("$.whyItMatters").value("Matters"))
-        .andExpect(jsonPath("$.whatToLearnNext").value("Next"));
+        .andExpect(jsonPath("$.whatToLearnNext").value("Next"))
+        .andExpect(jsonPath("$.generatedAt").value(savedAt.toString()));
 
-    when(analysisService.analyse(userId, articleId))
+    when(analysisService.find(userId, articleId)).thenReturn(Optional.empty());
+    mvc.perform(get("/api/v1/content/" + articleId + "/analysis").principal(auth))
+        .andExpect(status().isNoContent());
+
+    when(analysisService.analyse(userId, articleId, false)).thenReturn(saved);
+    mvc.perform(post("/api/v1/content/" + articleId + "/analysis").principal(auth))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.summary").value("Summary"))
+        .andExpect(jsonPath("$.generatedAt").value(savedAt.toString()));
+
+    var fresh = new ArticleAnalysis.Saved(
+        "Fresh", List.of("Spring"), "Updated", "Build", savedAt.plusSeconds(60));
+    when(analysisService.analyse(userId, articleId, true)).thenReturn(fresh);
+    mvc.perform(post("/api/v1/content/" + articleId + "/analysis")
+            .param("regenerate", "true")
+            .principal(auth))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.summary").value("Fresh"))
+        .andExpect(jsonPath("$.keyConcepts[0]").value("Spring"));
+
+    when(analysisService.analyse(userId, articleId, false))
         .thenThrow(new ApiError.Failure(
             HttpStatus.GATEWAY_TIMEOUT,
             "Could not analyse this article. Please try again."));

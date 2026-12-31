@@ -189,6 +189,10 @@ public class ContentService {
     return enrich(List.of(ranked), Map.of(entity.sourceId, resolveSourceName(entity.sourceId)), p).getFirst();
   }
 
+  public void ensureExists(UUID id) {
+    requireEntity(id);
+  }
+
   private ContentEntity requireEntity(UUID id) {
     return contentRepo
         .findById(id)

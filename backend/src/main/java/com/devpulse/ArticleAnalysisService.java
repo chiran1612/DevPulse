@@ -8,6 +8,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.TimeoutException;
@@ -25,9 +26,10 @@ import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
 /**
- * Generates a personalised analysis from a stored article preview and the signed-in reader's
- * preferences using the backend's shared Ollama-backed ChatClient. All AI logic stays in Spring
- * Boot so the frontend remains UI-only.
+ * Generates and persists a personalised analysis from a stored article preview and the signed-in
+ * reader's preferences using the backend's shared Ollama-backed ChatClient. Saved rows are
+ * returned by default so reopening an article does not re-run Ollama unless regeneration is
+ * requested. All AI logic stays in Spring Boot so the frontend remains UI-only.
  */
 @Service
 public class ArticleAnalysisService {
@@ -90,6 +92,7 @@ public class ArticleAnalysisService {
 
   private final ContentService content;
   private final PreferenceService preferences;
+  private final ArticleAnalysisRepository analyses;
   private final ChatClient chatClient;
   private final ObjectMapper mapper;
   private final Validator validator;
@@ -97,11 +100,13 @@ public class ArticleAnalysisService {
   public ArticleAnalysisService(
       ContentService content,
       PreferenceService preferences,
+      ArticleAnalysisRepository analyses,
       ChatClient chatClient,
       ObjectMapper mapper,
       Validator validator) {
     this.content = content;
     this.preferences = preferences;
+    this.analyses = analyses;
     this.chatClient = chatClient;
     this.mapper = mapper;
     this.validator = validator;
@@ -116,7 +121,28 @@ public class ArticleAnalysisService {
       String experience) {
   }
 
-  public ArticleAnalysis analyse(UUID userId, UUID articleId) {
+  public Optional<ArticleAnalysis.Saved> find(UUID userId, UUID articleId) {
+    var existing = analyses.findById(new UserContentId(userId, articleId));
+    if (existing.isPresent()) {
+      return existing.map(ArticleAnalysisService::toSaved);
+    }
+    content.ensureExists(articleId);
+    return Optional.empty();
+  }
+
+  public ArticleAnalysis.Saved analyse(UUID userId, UUID articleId) {
+    return analyse(userId, articleId, false);
+  }
+
+  public ArticleAnalysis.Saved analyse(UUID userId, UUID articleId, boolean regenerate) {
+    var key = new UserContentId(userId, articleId);
+    if (!regenerate) {
+      var existing = analyses.findById(key);
+      if (existing.isPresent()) {
+        return toSaved(existing.get());
+      }
+    }
+
     // Load preferences once and reuse them for both the article lookup and the personalised prompt.
     var reader = preferences.get(userId);
     var article = content.detail(articleId, reader);
@@ -131,7 +157,49 @@ public class ArticleAnalysisService {
         relevantTopics,
         reader.experience());
 
-    return generateArticleAnalysis(preview);
+    // Call Ollama outside any DB transaction so slow inference never holds a connection or wipes saved data.
+    ArticleAnalysis generated = generateArticleAnalysis(preview);
+    String keyConceptsJson = serializeKeyConcepts(generated.keyConcepts());
+    if (regenerate) {
+      analyses.upsert(
+          userId,
+          articleId,
+          generated.summary(),
+          keyConceptsJson,
+          generated.whyItMatters(),
+          generated.whatToLearnNext());
+    } else {
+      analyses.insertIgnoreConflict(
+          userId,
+          articleId,
+          generated.summary(),
+          keyConceptsJson,
+          generated.whyItMatters(),
+          generated.whatToLearnNext());
+    }
+
+    // Re-read the persisted row so generatedAt and concurrent non-regenerate winners match PostgreSQL.
+    return analyses.findById(key)
+        .map(ArticleAnalysisService::toSaved)
+        .orElseThrow(() -> new ApiError.Failure(HttpStatus.NOT_FOUND, "Article not found."));
+  }
+
+  private String serializeKeyConcepts(List<String> keyConcepts) {
+    try {
+      return mapper.writeValueAsString(keyConcepts);
+    } catch (JacksonException e) {
+      log.warn("Failed to serialize article analysis key concepts (error={})", e.getClass().getSimpleName());
+      throw new ApiError.Failure(HttpStatus.INTERNAL_SERVER_ERROR, GENERIC_FAILURE);
+    }
+  }
+
+  private static ArticleAnalysis.Saved toSaved(ArticleAnalysisEntity entity) {
+    return new ArticleAnalysis.Saved(
+        entity.summary,
+        List.copyOf(entity.keyConcepts),
+        entity.whyItMatters,
+        entity.whatToLearnNext,
+        entity.generatedAt);
   }
 
   private ArticleAnalysis generateArticleAnalysis(Preview preview) {

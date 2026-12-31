@@ -145,12 +145,13 @@ export interface WeeklyDigest {
   items: ContentItem[];
   // Close the preceding block or object.
 }
-// Match the four JSON fields Spring serializes from its ArticleAnalysis record.
+// Match the JSON fields Spring serializes from ArticleAnalysis.Saved.
 export interface ArticleAnalysisResult {
   summary: string;
   keyConcepts: string[];
   whyItMatters: string;
   whatToLearnNext: string;
+  generatedAt: string;
 }
 // Feature-level helpers keep endpoint paths and save-vs-unsave HTTP methods out of UI components.
 // Continue the surrounding expression with `export const springApi = {`.
@@ -175,9 +176,22 @@ export const springApi = {
   logout: () => api<void>("/auth/logout", "POST"),
   // Define the detail field, callback, or option in this contract.
   detail: (id: string) => api<ContentItem>(`/content/${id}`),
-  // POST /api/v1/content/{id}/analysis has no body. Spring loads the preview and identifies the reader.
-  analyseArticle: (id: string, signal?: AbortSignal) =>
-    api<ArticleAnalysisResult>(`/content/${id}/analysis`, "POST", undefined, signal),
+  // GET /api/v1/content/{id}/analysis returns 204 when no saved analysis exists yet.
+  getArticleAnalysis: async (id: string, signal?: AbortSignal) =>
+    (await api<ArticleAnalysisResult | undefined>(
+      `/content/${id}/analysis`,
+      "GET",
+      undefined,
+      signal,
+    )) ?? null,
+  // POST /api/v1/content/{id}/analysis has no body. regenerate=true forces a fresh Ollama run.
+  analyseArticle: (id: string, signal?: AbortSignal, regenerate = false) =>
+    api<ArticleAnalysisResult>(
+      `/content/${id}/analysis${regenerate ? "?regenerate=true" : ""}`,
+      "POST",
+      undefined,
+      signal,
+    ),
   // Define the save field, callback, or option in this contract.
   save: (id: string, saved: boolean) => api<void>(`/content/${id}/save`, saved ? "DELETE" : "POST"),
   // Define the viewed field, callback, or option in this contract.
