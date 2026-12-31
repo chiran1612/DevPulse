@@ -116,6 +116,7 @@ public class SecurityConfig {
             "/api/v1/auth/**",
             // Supply this literal value to the surrounding call or catalogue entry.
             "/api/v1/health",
+            "/actuator/health",
             // Supply this literal value to the surrounding call or catalogue entry.
             "/v3/api-docs/**",
             // Supply this literal value to the surrounding call or catalogue entry.
