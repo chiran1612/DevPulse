@@ -1,0 +1,54 @@
+# Deployment template only. Creating these resources on Render incurs charges.
+# Review the displayed estimate before applying this Blueprint.
+services:
+  - type: web
+    name: devpulse-api
+    runtime: docker
+    plan: 1c-2g
+    region: singapore
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: render
+      - key: DATABASE_HOST
+        fromDatabase:
+          name: devpulse-postgres
+          property: host
+      - key: DATABASE_NAME
+        fromDatabase:
+          name: devpulse-postgres
+          property: database
+      - key: DATABASE_USER
+        fromDatabase:
+          name: devpulse-postgres
+          property: user
+      - key: DATABASE_PASSWORD
+        fromDatabase:
+          name: devpulse-postgres
+          property: password
+      # The application requires at least 64 characters. Render's default
+      # generateValue is shorter, so supply a password-manager-generated value.
+      - key: JWT_SECRET
+        sync: false
+      - key: FRONTEND_URL
+        value: https://getdevpulse.xyz
+      - key: FRONTEND_ORIGINS
+        value: https://getdevpulse.xyz,https://www.getdevpulse.xyz
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DEMO_USER_ENABLED
+        value: "false"
+      - key: MAIL_ENABLED
+        value: "false"
+      - key: JAVA_TOOL_OPTIONS
+        value: -XX:MaxRAMPercentage=60.0
+databases:
+  - name: devpulse-postgres
+    plan: 0.1c-256mb
+    region: singapore
+    postgresMajorVersion: "17"
+    databaseName: devpulse
+    user: devpulse
+    ipAllowList: []

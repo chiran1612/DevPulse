@@ -84,6 +84,8 @@ Each source has synchronization history, inserted/fetched counts and safe failur
 
 ## Deployment and limitations
 
+For the Render deployment template and step-by-step setup, see [`docs/RENDER.md`](../docs/RENDER.md). Adding the template does not provision or pay for hosting.
+
 Deploy the container to a Java-capable host with managed PostgreSQL. Configure private runtime secrets there, exact comma-separated `FRONTEND_ORIGINS`, and the published `FRONTEND_URL`. Configure the frontend's public `VITE_API_BASE_URL` to your deployed HTTPS origin. This repository does not provision an external host. Lovable hosting cannot run this Java service, and sandbox Java/PostgreSQL processes are temporary. Browser third-party cookie restrictions may require same-site domains or a trusted reverse proxy.
 
 Passwords use BCrypt; session rows allow immediate logout/revocation. Sessions expire after one hour and require sign-in again; refresh-token rotation is not implemented. CSRF and role checks are server-side. Auth rate limiting is in-memory per instance; production multi-instance deployments need shared gateway limits. Production security review, load testing and Docker execution are not verified here.

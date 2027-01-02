@@ -1,0 +1,4 @@
+# Activate only on Render. Both resources must share a region/private network.
+spring:
+  datasource:
+    url: jdbc:postgresql://${DATABASE_HOST}:5432/${DATABASE_NAME}

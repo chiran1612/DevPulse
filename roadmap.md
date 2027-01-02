@@ -8,7 +8,9 @@
 - [x] Implement server-side personalization, search, bookmarks, releases, security and deterministic weekly reading-list digests.
 - [x] Connect frontend authentication and live views without redesigning the interface; live-origin mode verified locally.
 - [x] Execute 15 Java tests and an authenticated end-to-end flow; provide Windows setup, Docker configuration and served OpenAPI documentation.
-- [ ] Production hosting — requires a separate Java-capable deployment, not supplied by Lovable hosting.
+- [x] Prepare Render Blueprint and setup instructions for the separate Java service and private PostgreSQL.
+- [x] Explain website publishing versus separate Java deployment.
+- [ ] Production hosting — waits for the user to connect their repository in Render, approve hosting charges, and supply a private signing secret; then verify the service and connect the website.
 - [ ] SMTP delivery verification — requires externally configured mail credentials and explicit activation.
 - [ ] Docker execution verification — Docker is unavailable in this sandbox; configuration and Java packaging were checked separately.
 - [x] AI "Ask the Code Flow" page grounded in the documented flow
