@@ -10,7 +10,8 @@
 - [x] Execute 15 Java tests and an authenticated end-to-end flow; provide Windows setup, Docker configuration and served OpenAPI documentation.
 - [x] Prepare Render Blueprint and setup instructions for the separate Java service and private PostgreSQL.
 - [x] Explain website publishing versus separate Java deployment.
-- [ ] Production hosting — waits for the user to connect their repository in Render, approve hosting charges, and supply a private signing secret; then verify the service and connect the website.
+- [x] Switch the deployment template to Render Free + Supabase Free (user chose Supabase over Neon); migrations checked in a private schema.
+- [ ] Production hosting — waits for the user to create a Supabase Free project, connect their repository in Render, and type the database values and a private signing secret into Render; then verify the service and connect the website.
 - [ ] SMTP delivery verification — requires externally configured mail credentials and explicit activation.
 - [ ] Docker execution verification — Docker is unavailable in this sandbox; configuration and Java packaging were checked separately.
 - [x] AI "Ask the Code Flow" page grounded in the documented flow

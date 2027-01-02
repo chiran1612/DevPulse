@@ -1,10 +1,11 @@
-# Deployment template only. Creating these resources on Render incurs charges.
-# Review the displayed estimate before applying this Blueprint.
+# Free-tier deployment template: Render Free web service + a Supabase Free
+# PostgreSQL database that you create yourself. Nothing here selects a paid plan.
+# Review the Blueprint screen before applying; it must show $0.
 services:
   - type: web
     name: devpulse-api
     runtime: docker
-    plan: 1c-2g
+    plan: free
     region: singapore
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
@@ -12,22 +13,19 @@ services:
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: render
+      # Supabase "Session pooler" values (port 5432). Typed into Render only.
+      # The direct connection is IPv6-only and the transaction pooler (6543)
+      # breaks Hibernate prepared statements, so neither is used.
       - key: DATABASE_HOST
-        fromDatabase:
-          name: devpulse-postgres
-          property: host
-      - key: DATABASE_NAME
-        fromDatabase:
-          name: devpulse-postgres
-          property: database
+        sync: false
       - key: DATABASE_USER
-        fromDatabase:
-          name: devpulse-postgres
-          property: user
+        sync: false
       - key: DATABASE_PASSWORD
-        fromDatabase:
-          name: devpulse-postgres
-          property: password
+        sync: false
+      - key: DATABASE_PORT
+        value: "5432"
+      - key: DATABASE_NAME
+        value: postgres
       # The application requires at least 64 characters. Render's default
       # generateValue is shorter, so supply a password-manager-generated value.
       - key: JWT_SECRET
@@ -42,15 +40,6 @@ services:
         value: "false"
       - key: MAIL_ENABLED
         value: "false"
+      # Sized for the 512 MB free instance; untested on Render.
       - key: JAVA_TOOL_OPTIONS
-        value: -XX:MaxRAMPercentage=60.0
-databases:
-  - name: devpulse-postgres
-    plan: 0.1c-256mb
-    # Explicit so the storage charge is known up front (1 GB).
-    diskSizeGB: 1
-    region: singapore
-    postgresMajorVersion: "17"
-    databaseName: devpulse
-    user: devpulse
-    ipAllowList: []
+        value: -XX:MaxRAMPercentage=45.0 -XX:+UseSerialGC -Xss512k

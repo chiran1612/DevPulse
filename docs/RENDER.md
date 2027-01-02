@@ -1,43 +1,66 @@
-# Deploy the Java service on Render
+# Deploy the Java service for free: Render Free + Supabase Free
 
-This is a deployment template, not an already running deployment. Your website remains hosted on Lovable at https://getdevpulse.xyz; Render runs the separate Java API and PostgreSQL. Publishing the website does not deploy Java.
+This is a deployment template, not an already running deployment. Your website remains hosted on Lovable at https://getdevpulse.xyz. Render runs the separate Java API; a Supabase project that you own holds its PostgreSQL database. Publishing the website does not deploy Java.
 
-## Connections and expected cost (review before applying)
+## Cost and limits (review before deploying)
 
-Prices are from render.com/pricing as read on 2 Jan 2027, in USD, before tax; Render's own estimate on the Blueprint review screen is authoritative.
+Read from render.com/docs/free, render.com/pricing and supabase.com/pricing on 2 Jan 2027. Both are $0/month; the providers' own pages are authoritative and can change.
 
-| Item | Plan in `render.yaml` | Monthly |
+| Service | Plan | Limits that affect DevPulse |
 | --- | --- | --- |
-| Workspace | Hobby | $0 |
-| Java web service | `1c-2g` (1 CPU, 2 GB) | $25 |
-| PostgreSQL compute | `0.1c-256mb` | $6 |
-| PostgreSQL storage | 1 GB at $0.30/GB | $0.30 |
-| **Total** | | **about $31.30** |
+| Render web service | `free` | 512 MB RAM. Spins down after 15 minutes without requests and takes about a minute to wake. 750 instance hours per workspace per month. Render may restart it at any time and says not to use free instances for production. Custom domains and HTTPS are included. |
+| Render workspace | Hobby | $0. 5 GB outbound bandwidth included per month. No card required for free services. |
+| Supabase database | Free | 500 MB database, shared CPU, 500 MB RAM, 5 GB egress. Paused after 1 week of inactivity (restore it from the Supabase dashboard). At most 2 active free projects per account. No automatic backups on Free. |
 
-Bandwidth beyond the Hobby allowance is billed separately. Changing the web service to `0.5c-512mb` ($7) lowers the total to about $13.30, but 512 MB is tight for this Spring Boot service and has not been tested.
+What these limits mean in practice:
 
-Connections, in order: (1) this project synced to a GitHub repository, (2) Render granted access to that one repository, (3) a payment card in Render, (4) `JWT_SECRET` typed into Render, (5) web service to PostgreSQL, linked automatically and privately by the Blueprint, (6) one DNS record for `api.getdevpulse.xyz` at the domain provider, (7) the website pointed at that address and republished.
+- The first visit after a quiet period waits about a minute while the Java service wakes; the website shows its loading or error state during that time.
+- Hourly source ingestion and the Monday digest only run while the service is awake.
+- If nobody uses the site for a week, the database pauses and sign-in fails until you restore it in Supabase.
+- 512 MB is tight for this Spring Boot service. `JAVA_TOOL_OPTIONS` in `render.yaml` is sized for it, but this has not been run on Render. An out-of-memory restart means the free instance is too small.
 
-## Create the services
+## Connections, in order
 
-1. Sign in at https://dashboard.render.com and connect the GitHub repository containing this project. Keep the repository private if it contains private source; do not make it public to deploy.
-2. Choose **New → Blueprint**, select the repository and branch containing `render.yaml`, and review the resources. The template uses paid plans (2 GB Java service and 256 MB PostgreSQL) in Singapore. Review Render's displayed monthly estimate before applying; no purchase or deployment is performed by adding these files.
-3. When prompted for `JWT_SECRET`, use a password manager to generate a random value of at least 64 characters. Enter it only in Render, never in chat or committed files. Database credentials are linked automatically over Render's private network; external database access is blocked.
-4. Apply the Blueprint. The Dockerfile compiles Java 21 and starts the application with the `render` profile. Do not select the `local` profile: it enables a public demo account and insecure local cookies.
-5. Read the build and runtime logs. Startup must complete Flyway migrations and the `/actuator/health` check must pass before connecting the website. This template has not been built in Docker or deployed here.
+1. **Lovable → GitHub:** this project synced to a GitHub repository (already your existing repository).
+2. **Supabase account → new project:** you create it and choose the database password. Region: Singapore, to match Render.
+3. **Render → GitHub:** grant Render access to that one repository only.
+4. **Render → Supabase database:** three values typed into Render (`DATABASE_HOST`, `DATABASE_USER`, `DATABASE_PASSWORD`), taken from Supabase's **Session pooler** connection details. Traffic is encrypted (`sslmode=require`).
+5. **Render signing secret:** `JWT_SECRET` typed into Render.
+6. **Domain provider → Render:** one DNS record for `api.getdevpulse.xyz`.
+7. **Website → API:** the website's `VITE_API_BASE_URL` set to that address, then republished.
 
-## Connect the website
+No payment card is part of this list. If any screen asks for one or shows a price above $0, stop.
 
-1. In the Render web service settings, add **api.getdevpulse.xyz** as a custom domain. Enter only the DNS records Render displays in your domain provider. Leave the existing website DNS records unchanged.
-2. Wait for Render to verify the domain and HTTPS. Use this same-site address rather than the default `onrender.com` URL for browser sign-in; third-party cookie restrictions can break sign-in across unrelated sites.
-3. Set the website's public `VITE_API_BASE_URL` to `https://api.getdevpulse.xyz` (no `/api/v1` suffix). This setting is not a secret. Then publish the website changes in Lovable. Do not enable it before the API is healthy: live failures intentionally do not fall back to sample content.
-4. Verify registration, sign-in, selecting topics, loading the feed, saving an article, and logout on the published website. Also check a private browser window. The production site may initially have no feed items while source ingestion runs.
+## 1. Create the Supabase database
+
+1. Sign in at https://supabase.com, create a project on the **Free** plan in **Southeast Asia (Singapore)**, and generate the database password with a password manager.
+2. Open **Connect** and choose **Session pooler** (port 5432). Note the host (looks like `aws-0-ap-southeast-1.pooler.supabase.com`) and the user (looks like `postgres.<project-ref>`). Do not use **Direct connection** (IPv6-only; Render is IPv4-only) or **Transaction pooler** (port 6543; breaks Hibernate prepared statements).
+3. Do not create tables. On first start the Java service creates a private `devpulse` schema and runs its Flyway migrations there. Keeping tables out of `public` matters: Supabase's Data API exposes `public` to the internet. Do not add `devpulse` to the Data API's exposed schemas.
+
+## 2. Create the Render service
+
+1. Sign in at https://dashboard.render.com and connect the GitHub repository. Keep it private if it holds private source.
+2. Choose **New → Blueprint**, select the repository and the branch containing `render.yaml`. The review screen must list one web service, `devpulse-api`, on the **Free** instance type, and no database.
+3. Enter the prompted values in Render only, never in chat or committed files:
+   - `DATABASE_HOST`: the Session pooler host
+   - `DATABASE_USER`: the Session pooler user, including the `.project-ref` part
+   - `DATABASE_PASSWORD`: the Supabase database password
+   - `JWT_SECRET`: a new random value of at least 64 characters
+4. Apply. The Dockerfile compiles Java 21 and starts with the `render` profile. Never select the `local` profile: it enables a public demo account and insecure cookies.
+5. Read the logs. Startup must finish the Flyway migrations and `/actuator/health` must pass before you connect the website.
+
+## 3. Connect the website
+
+1. In the Render service settings add **api.getdevpulse.xyz** as a custom domain and enter only the DNS record Render displays at your domain provider. Leave the existing website records unchanged.
+2. Wait for Render to verify the domain and HTTPS. Use this same-site address, not the `onrender.com` URL: browsers can block sign-in cookies across unrelated sites.
+3. Set the website's public `VITE_API_BASE_URL` to `https://api.getdevpulse.xyz` (no `/api/v1` suffix; not a secret) and publish in Lovable. Do this only once the API is healthy: live failures intentionally do not fall back to sample content.
+4. Verify registration, sign-in, topic selection, the feed, saving an article and logout on the published site, including in a private window. The feed can be empty until the first ingestion run finishes.
 
 ## What this template does not provide
 
-- **Article AI:** current Spring code uses Ollama. Render's Java container does not install Ollama or a model. To enable this feature, separately supply a reachable Ollama service with the selected model and configure `OLLAMA_BASE_URL` and `OLLAMA_MODEL` on Render. Do not expose an unauthenticated Ollama service publicly. No Ollama deployment or model hosting cost is included here.
-- **Password-reset email:** delivery remains disabled until SMTP settings are supplied and delivery is verified.
-- **Java packaging verification:** Maven and Docker execution have not been verified in this preparation step. If the Render build fails, share the non-secret error lines; do not share environment-variable values.
-- **Production acceptance:** schema validation of the template is not a runtime or security certification. Confirm build, health, authentication, ingestion and AI separately.
+- **Article AI in live mode:** the Spring code uses Ollama, which is not hosted here and does not fit a 512 MB free instance. The feature stays unavailable in live mode until a reachable Ollama service is configured (`OLLAMA_BASE_URL`, `OLLAMA_MODEL`).
+- **Password-reset email:** disabled until SMTP settings are supplied and delivery is verified.
+- **Verification:** the YAML is syntactically valid and the migrations were run against a non-`public` schema in a local PostgreSQL. The Docker build, the 512 MB memory fit, and the Supabase connection have not been run. If the Render build or start fails, share the non-secret error lines, never environment values.
+- **Production readiness:** both providers describe these free plans as for hobby and testing use.
 
-References: [Render Blueprints](https://render.com/docs/blueprint-spec), [compute plans](https://render.com/docs/compute-plans), [health checks](https://render.com/docs/health-checks).
+References: [Render free](https://render.com/docs/free), [Render Blueprints](https://render.com/docs/blueprint-spec), [Supabase pricing](https://supabase.com/pricing), [Supabase connections](https://supabase.com/docs/guides/database/connecting-to-postgres), [Supabase IPv4/IPv6](https://supabase.com/kb/troubleshooting/supabase--your-network-ipv4-and-ipv6-compatibility-cHe3BP).

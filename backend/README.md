@@ -84,7 +84,7 @@ Each source has synchronization history, inserted/fetched counts and safe failur
 
 ## Deployment and limitations
 
-For the Render deployment template and step-by-step setup, see [`docs/RENDER.md`](../docs/RENDER.md). Adding the template does not provision or pay for hosting.
+For the free deployment template (Render Free web service + Supabase Free PostgreSQL) and step-by-step setup, see [`docs/RENDER.md`](../docs/RENDER.md). Adding the template does not provision hosting.
 
 Deploy the container to a Java-capable host with managed PostgreSQL. Configure private runtime secrets there, exact comma-separated `FRONTEND_ORIGINS`, and the published `FRONTEND_URL`. Configure the frontend's public `VITE_API_BASE_URL` to your deployed HTTPS origin. This repository does not provision an external host. Lovable hosting cannot run this Java service, and sandbox Java/PostgreSQL processes are temporary. Browser third-party cookie restrictions may require same-site domains or a trusted reverse proxy.
 
