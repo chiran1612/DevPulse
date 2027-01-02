@@ -47,6 +47,8 @@ services:
 databases:
   - name: devpulse-postgres
     plan: 0.1c-256mb
+    # Explicit so the storage charge is known up front (1 GB).
+    diskSizeGB: 1
     region: singapore
     postgresMajorVersion: "17"
     databaseName: devpulse

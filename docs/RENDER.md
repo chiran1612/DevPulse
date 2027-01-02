@@ -2,6 +2,22 @@
 
 This is a deployment template, not an already running deployment. Your website remains hosted on Lovable at https://getdevpulse.xyz; Render runs the separate Java API and PostgreSQL. Publishing the website does not deploy Java.
 
+## Connections and expected cost (review before applying)
+
+Prices are from render.com/pricing as read on 2 Jan 2027, in USD, before tax; Render's own estimate on the Blueprint review screen is authoritative.
+
+| Item | Plan in `render.yaml` | Monthly |
+| --- | --- | --- |
+| Workspace | Hobby | $0 |
+| Java web service | `1c-2g` (1 CPU, 2 GB) | $25 |
+| PostgreSQL compute | `0.1c-256mb` | $6 |
+| PostgreSQL storage | 1 GB at $0.30/GB | $0.30 |
+| **Total** | | **about $31.30** |
+
+Bandwidth beyond the Hobby allowance is billed separately. Changing the web service to `0.5c-512mb` ($7) lowers the total to about $13.30, but 512 MB is tight for this Spring Boot service and has not been tested.
+
+Connections, in order: (1) this project synced to a GitHub repository, (2) Render granted access to that one repository, (3) a payment card in Render, (4) `JWT_SECRET` typed into Render, (5) web service to PostgreSQL, linked automatically and privately by the Blueprint, (6) one DNS record for `api.getdevpulse.xyz` at the domain provider, (7) the website pointed at that address and republished.
+
 ## Create the services
 
 1. Sign in at https://dashboard.render.com and connect the GitHub repository containing this project. Keep the repository private if it contains private source; do not make it public to deploy.
