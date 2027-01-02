@@ -8,10 +8,7 @@
 - [x] Implement server-side personalization, search, bookmarks, releases, security and deterministic weekly reading-list digests.
 - [x] Connect frontend authentication and live views without redesigning the interface; live-origin mode verified locally.
 - [x] Execute 15 Java tests and an authenticated end-to-end flow; provide Windows setup, Docker configuration and served OpenAPI documentation.
-- [x] Prepare Render Blueprint and setup instructions for the separate Java service and private PostgreSQL.
-- [x] Explain website publishing versus separate Java deployment.
-- [x] Switch the deployment template to Render Free + Supabase Free (user chose Supabase over Neon); migrations checked in a private schema.
-- [ ] Production hosting — waits for the user to create a Supabase Free project, connect their repository in Render, and type the database values and a private signing secret into Render; then verify the service and connect the website.
+- [ ] Production hosting — requires a separate Java-capable deployment, not supplied by Lovable hosting.
 - [ ] SMTP delivery verification — requires externally configured mail credentials and explicit activation.
 - [ ] Docker execution verification — Docker is unavailable in this sandbox; configuration and Java packaging were checked separately.
 - [x] AI "Ask the Code Flow" page grounded in the documented flow
